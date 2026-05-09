@@ -131,8 +131,14 @@ module tb;
     interrupt_i = 1'b0;
     sys_reset();
 
-    // Inject an interrupt mid-execution, after initial fib terms are written.
-    repeat (80) wait_posedge;
+    // Inject an interrupt after fib[4] is actually visible in DMEM.
+    timeout = 0;
+    while ((u_apb_slave_bfm_0.dmem[196] !== 32'd3) && (timeout < 400)) begin
+      wait_posedge;
+      timeout = timeout + 1;
+    end
+    `ASSERT_EQ(u_apb_slave_bfm_0.dmem[196], 32'd3,
+               "fib[4] should be written before interrupt injection");
     @(negedge clk_i);
     interrupt_i = 1'b1;
     wait_posedge;
@@ -140,7 +146,7 @@ module tb;
     interrupt_i = 1'b0;
 
     interrupt_wait = 0;
-    while (!interrupt_vector_hit && (interrupt_wait < 20)) begin
+    while (!interrupt_vector_hit && (interrupt_wait < 40)) begin
       wait_posedge;
       interrupt_wait = interrupt_wait + 1;
     end
@@ -150,7 +156,7 @@ module tb;
                "Interrupt should save interrupted PC into x1");
 
     interrupt_wait = 0;
-    while ((pc_debug !== dut.u_regfile_0.reg_array[1]) && (interrupt_wait < 20)) begin
+    while ((pc_debug !== dut.u_regfile_0.reg_array[1]) && (interrupt_wait < 80)) begin
       wait_posedge;
       interrupt_wait = interrupt_wait + 1;
     end
@@ -193,8 +199,13 @@ module tb;
   end
 
   initial begin
-    $dumpfile("waveform.vcd");
+`ifdef VERILATOR
+    $dumpfile("tb.vcd");
     $dumpvars(0, tb);
+`else
+    $fsdbDumpfile("tb.fsdb");
+    $fsdbDumpvars(0, tb, "+all");
+`endif
   end
 
 endmodule

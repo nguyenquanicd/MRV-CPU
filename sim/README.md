@@ -1,19 +1,31 @@
 # Simulation Quick Start
 
 ## Available tests
-- `instructions_test`: RV32I instruction sanity (ALU, load/store, branch/jump, interrupt return path).
-- `fibonacci`: Generates first 10 Fibonacci numbers to DMEM; ISR overwrites `fib[0]` with `fib[2]+fib[4]`.
-- `sort_dmem`: Writes unsorted values to DMEM, counts frequencies, and writes sorted output to DMEM.
+- `instructions_test`
+- `fibonacci`
+- `sort_dmem`
 
-## Run simulation
-
-### Optional: rebuild imem.hex from source (test.S/test.c)
+## 1) Run with Verilator
 ```bash
+export MRV_CPU_HOME=$(pwd)
+cd sim/verilator
+
+# Optional: rebuild imem.hex from source (test.S/test.c)
 make hex TEST=instructions_test
+
+# Build and run selected test
+make run TEST=instructions_test
 ```
 
-### Build and run selected test
+## 2) Run with VCS
 ```bash
+export MRV_CPU_HOME=$(pwd)
+cd sim/vcs
+
+# Optional: rebuild imem.hex from source (test.S/test.c)
+make hex TEST=instructions_test
+
+# Build and run selected test
 make run TEST=instructions_test
 ```
 

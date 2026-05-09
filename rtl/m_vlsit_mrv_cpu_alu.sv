@@ -14,13 +14,16 @@ module m_vlsit_mrv_cpu_alu (
     output logic [31:0] o_data
 );
 
+  /* verilator lint_off UNUSEDSIGNAL */
+  logic        w_addsub_carry;
+  /* verilator lint_on UNUSEDSIGNAL */
   logic [31:0] w_addsub_result;
   logic [31:0] w_addsub_b;
   logic [31:0] w_a_or_b;
   logic [31:0] w_a_and_b;
 
   assign w_addsub_b      = i_sel[3] ? (~i_data_b + 1'b1) : i_data_b;
-  assign w_addsub_result = i_data_a + w_addsub_b;
+  assign {w_addsub_carry, w_addsub_result} = {1'b0, i_data_a} + {1'b0, w_addsub_b};
 
   assign w_a_or_b        = i_data_a | i_data_b;
   assign w_a_and_b       = i_data_a & i_data_b;

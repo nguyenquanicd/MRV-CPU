@@ -2,7 +2,7 @@
 
 ## Overview
 
-This document specifies a simple single-cycle RISC-V CPU with a minimal instruction set and single interrupt support. Based on the single-cycle datapath architecture.
+This document specifies a simple RISC-V CPU with a minimal instruction set and single interrupt support. The datapath is organized as a 5-stage multi-cycle machine with explicit instruction-fetch, decode, execute, memory, and writeback states.
 
 ## Architecture
 
@@ -13,6 +13,7 @@ This document specifies a simple single-cycle RISC-V CPU with a minimal instruct
 - **Memory**: Harvard architecture (separate Instruction and Data memory)
 - **Endianness**: Little-endian
 - **Clock**: Single system clock
+- **Instruction sequencing**: instructions advance through IF, ID, EX, MEM, and WB states
 - **Reset**: Active-low synchronous reset
 
 ![Single-Cycle CPU Architecture Diagram](images/architecture.png)
@@ -26,6 +27,8 @@ This document specifies a simple single-cycle RISC-V CPU with a minimal instruct
 |------|-------|-----------|-------------|
 | addr | 32-bit | Input | Instruction address |
 | instr | 32-bit | Output | Instruction data (combinational read) |
+
+The CPU captures the IMEM output in an instruction register during the fetch state. Decode/execute then happens in a later cycle, relaxing the `PC -> IMEM -> decode/execute` path.
 
 ### BIU (Bus Interface Unit)
 
@@ -61,7 +64,7 @@ The BIU implements the APB3 master interface for data memory and peripheral acce
 
 | Port | Width | Direction | Description |
 |------|-------|-----------|-------------|
-| BIU_stall | 1-bit | Output | Stall request (1=busy, 0=ready) |
+| BIU_stall | 1-bit | Output | Busy indication while the memory state waits for APB completion |
 
 #### BIU State Machine
 
@@ -99,21 +102,24 @@ The BIU implements the APB3 master interface for data memory and peripheral acce
 
 #### Stall Logic
 
-The BIU asserts `BIU_stall=1` during memory accesses to hold the CPU pipeline.
-
-**When BIU_stall=1, CPU control signals are overridden:**
-
-| Signal | Value | Effect |
-|--------|-------|--------|
-| PCSel[1] | 1 | Hold PC (don't update) |
-| RegWEn | 0 | Disable register write |
-| All other signals | Unchanged | Hold constant |
+The BIU asserts `BIU_stall=1` while an APB transfer is in progress. The CPU stays in its memory state until this signal deasserts, then completes the load/store and returns to fetch.
 
 ### Registers
 
 #### PC (Program Counter)
 - 32-bit register holding current instruction address
-- Updates on each clock cycle (gated by `BIU_stall`)
+- Updates when execute decides the next sequential or control-flow target address
+
+#### Instruction Register
+- 32-bit register capturing IMEM output in the IF state
+- Feeds decode in the following cycle
+
+#### Multi-Cycle Control
+- `IF`: present `PC` to ROM and latch the instruction
+- `ID`: read register operands and latch decoded control
+- `EX`: run ALU/branch logic and capture the ALU result in a register
+- `MEM`: hold BIU request until APB completes and capture load data
+- `WB`: update `PC` and write the selected result into the register file
 
 #### RegFile (Register File)
 
@@ -184,19 +190,12 @@ The BIU asserts `BIU_stall=1` during memory accesses to hold the CPU pipeline.
 ### Interrupt Logic
 
 - **interrupt**: External interrupt signal (active high)
-- Interrupt is synchronized via a rising edge detector
-- On interrupt (rising edge detected):
-  - `x1 ← PC` (save current PC as return address)
+- Interrupt is synchronized and latched as a pending request
+- The CPU services the pending interrupt at the next fetch boundary
+  - `x1 ← PC` (save the next instruction address as return address)
   - `PC ← INT_VECTOR` (jump to interrupt vector, default 0x100)
 - On reset:
   - `PC ← RESET_VECTOR` (default 0x1000)
-- Interrupt and reset have highest priority over normal PC update
-
-**Hardware implementation:**
-
-- Reuses existing datapath (ASel=0, BSel=1, imm=INT_VECTOR, ALU ADD)
-- RegWEn=1, rsW=x1, WBSel=11 (PC value to x1)
-- PCSel=01 loads ALU result (INT_VECTOR)
 
 ---
 

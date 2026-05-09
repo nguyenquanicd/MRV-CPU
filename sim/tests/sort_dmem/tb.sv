@@ -8,42 +8,42 @@ module tb;
   localparam PARA_RESET_VECTOR = 32'h00001000;
   localparam [11:0] PARA_INT_VECTOR = 12'h100;
 
-  reg            clk_i;
-  reg            rst_ni;
-  reg            interrupt_i;
+  reg         clk_i;
+  reg         rst_ni;
+  reg         interrupt_i;
 
-  wire    [31:0] imem_addr;
-  wire    [31:0] imem_data;
-  wire    [31:0] paddr;
-  wire    [31:0] pwdata;
-  wire    [31:0] prdata;
-  wire           pwrite;
-  wire           psel;
-  wire           penable;
-  wire           pready;
+  wire [31:0] imem_addr;
+  wire [31:0] imem_data;
+  wire [31:0] paddr;
+  wire [31:0] pwdata;
+  wire [31:0] prdata;
+  wire        pwrite;
+  wire        psel;
+  wire        penable;
+  wire        pready;
 
-  wire    [31:0] pc_debug;
+  wire [31:0] pc_debug;
 
-  integer        timeout;
-  integer        tests_passed = 0;
-  integer        tests_failed = 0;
+  integer timeout;
+  integer tests_passed = 0;
+  integer tests_failed = 0;
 
   m_vlsit_mrv_cpu #(
       .PARA_RESET_VECTOR(PARA_RESET_VECTOR),
       .PARA_INT_VECTOR  (PARA_INT_VECTOR)
   ) dut (
-      .i_clk      (clk_i),
-      .i_rst_n    (rst_ni),
+      .i_clk    (clk_i),
+      .i_rst_n  (rst_ni),
       .i_interrupt(interrupt_i),
       .o_imem_addr(imem_addr),
       .i_imem_data(imem_data),
-      .o_paddr    (paddr),
-      .o_pwdata   (pwdata),
-      .i_prdata   (prdata),
-      .o_pwrite   (pwrite),
-      .o_psel     (psel),
-      .o_penable  (penable),
-      .i_pready   (pready)
+      .o_paddr  (paddr),
+      .o_pwdata (pwdata),
+      .i_prdata (prdata),
+      .o_pwrite(pwrite),
+      .o_psel  (psel),
+      .o_penable(penable),
+      .i_pready (pready)
   );
 
   assign pc_debug = dut.reg_pc;
@@ -112,13 +112,12 @@ module tb;
 
     // Wait until program sets x31=1 (done flag) or timeout
     timeout = 0;
-    while ((dut.u_regfile_0.reg_array[31] !== 32'h00000001) && (timeout < 1200)) begin
+    while ((dut.u_regfile_0.reg_array[31] !== 32'h00000001) && (timeout < 4000)) begin
       wait_posedge;
       timeout = timeout + 1;
     end
 
-    `ASSERT((dut.u_regfile_0.reg_array[31] == 32'h00000001),
-            "Program should complete and set x31=1");
+    `ASSERT((dut.u_regfile_0.reg_array[31] == 32'h00000001), "Program should complete and set x31=1");
     `ASSERT((pc_debug[1:0] == 2'b00), "PC should stay word-aligned");
 
     // Input writes at DMEM 0x100..0x124
@@ -158,8 +157,13 @@ module tb;
   end
 
   initial begin
-    $dumpfile("waveform.vcd");
+`ifdef VERILATOR
+    $dumpfile("tb.vcd");
     $dumpvars(0, tb);
+`else
+    $fsdbDumpfile("tb.fsdb");
+    $fsdbDumpvars(0, tb, "+all");
+`endif
   end
 
 endmodule

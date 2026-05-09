@@ -11,61 +11,61 @@ module tb;
   localparam END_PC = 32'h0000109c;
 
   // Clock and reset
-  reg            clk_i;
-  reg            rst_ni;
+  reg         clk_i;
+  reg         rst_ni;
 
   // Interrupt
-  reg            interrupt_i;
+  reg         interrupt_i;
 
   // APB3 interface
-  wire    [31:0] imem_addr;
-  wire    [31:0] imem_data;
-  wire    [31:0] paddr;
-  wire    [31:0] pwdata;
-  wire    [31:0] prdata;
-  wire           pwrite;
-  wire           psel;
-  wire           penable;
-  wire           pready;
+  wire [31:0] imem_addr;
+  wire [31:0] imem_data;
+  wire [31:0] paddr;
+  wire [31:0] pwdata;
+  wire [31:0] prdata;
+  wire        pwrite;
+  wire        psel;
+  wire        penable;
+  wire        pready;
 
   // Debug
-  wire    [31:0] pc_debug;
+  wire [31:0] pc_debug;
 
-  reg     [31:0] pc_after_100;
-  reg     [31:0] pc_prev;
-  reg     [31:0] interrupt_return_pc_expected;
-  integer        timeout;
-  integer        interrupt_wait;
+  reg  [31:0] pc_after_100;
+  reg  [31:0] pc_prev;
+  reg  [31:0] interrupt_return_pc_expected;
+  integer     timeout;
+  integer     interrupt_wait;
 
   // Control-flow check flags
-  reg            branch_taken_pc_ok;
-  reg            branch_not_taken_pc_ok;
-  reg            jal_pc_ok;
-  reg            jalr_pc_ok;
-  reg            interrupt_vector_hit;
-  reg            interrupt_entry_captured;
-  reg            hit_beq_taken_fallthrough;
-  reg            hit_jal_fallthrough_1;
-  reg            hit_jal_fallthrough_2;
-  reg            hit_jalr_fallthrough;
+  reg branch_taken_pc_ok;
+  reg branch_not_taken_pc_ok;
+  reg jal_pc_ok;
+  reg jalr_pc_ok;
+  reg interrupt_vector_hit;
+  reg interrupt_entry_captured;
+  reg hit_beq_taken_fallthrough;
+  reg hit_jal_fallthrough_1;
+  reg hit_jal_fallthrough_2;
+  reg hit_jalr_fallthrough;
 
   // DUT instantiation
   m_vlsit_mrv_cpu #(
       .PARA_RESET_VECTOR(PARA_RESET_VECTOR),
       .PARA_INT_VECTOR  (PARA_INT_VECTOR)
   ) dut (
-      .i_clk      (clk_i),
-      .i_rst_n    (rst_ni),
+      .i_clk    (clk_i),
+      .i_rst_n  (rst_ni),
       .i_interrupt(interrupt_i),
       .o_imem_addr(imem_addr),
       .i_imem_data(imem_data),
-      .o_paddr    (paddr),
-      .o_pwdata   (pwdata),
-      .i_prdata   (prdata),
-      .o_pwrite   (pwrite),
-      .o_psel     (psel),
-      .o_penable  (penable),
-      .i_pready   (pready)
+      .o_paddr  (paddr),
+      .o_pwdata (pwdata),
+      .i_prdata (prdata),
+      .o_pwrite(pwrite),
+      .o_psel  (psel),
+      .o_penable(penable),
+      .i_pready (pready)
   );
 
   assign pc_debug = dut.reg_pc;
@@ -200,17 +200,16 @@ module tb;
     `ASSERT((pc_after_100[1:0] == 2'b00), "PC should stay word-aligned");
 
     // Test 3: Probe RegFile results from sim/tests/instructions_test/test.S
-    $display(
-        "\n--- Test 3: RegFile Probe (sim/tests/instructions_test/test.S expected results) ---");
-    `ASSERT_REG_EQ(1, 32'h0000000f, "x1 should be 0x0000000f");
-    `ASSERT_REG_EQ(2, 32'h000000ff, "x2 should be 0x000000ff");
-    `ASSERT_REG_EQ(3, 32'h00000000, "x3 should be 0x00000000");
-    `ASSERT_REG_EQ(4, 32'h12345000, "x4 should be 0x12345000");
-    `ASSERT_REG_EQ(5, 32'h00000100, "x5 should be 0x00000100");
-    `ASSERT_REG_EQ(6, 32'h0abcd000, "x6 should be 0x0abcd000");
-    `ASSERT_REG_EQ(7, 32'h0abcd000, "x7 should be 0x0abcd000");
-    `ASSERT_REG_EQ(8, 32'h000000ff, "x8 should be 0x000000ff");
-    `ASSERT_REG_EQ(9, 32'h0000000f, "x9 should be 0x0000000f");
+    $display("\n--- Test 3: RegFile Probe (sim/tests/instructions_test/test.S expected results) ---");
+    `ASSERT_REG_EQ(1,  32'h0000000f, "x1 should be 0x0000000f");
+    `ASSERT_REG_EQ(2,  32'h000000ff, "x2 should be 0x000000ff");
+    `ASSERT_REG_EQ(3,  32'h00000000, "x3 should be 0x00000000");
+    `ASSERT_REG_EQ(4,  32'h12345000, "x4 should be 0x12345000");
+    `ASSERT_REG_EQ(5,  32'h00000100, "x5 should be 0x00000100");
+    `ASSERT_REG_EQ(6,  32'h0abcd000, "x6 should be 0x0abcd000");
+    `ASSERT_REG_EQ(7,  32'h0abcd000, "x7 should be 0x0abcd000");
+    `ASSERT_REG_EQ(8,  32'h000000ff, "x8 should be 0x000000ff");
+    `ASSERT_REG_EQ(9,  32'h0000000f, "x9 should be 0x0000000f");
     `ASSERT_REG_EQ(10, 32'h0000000f, "x10 should be 0x0000000f");
     `ASSERT_REG_EQ(11, 32'h000000ff, "x11 should be 0x000000ff");
     `ASSERT_REG_EQ(12, 32'h00000005, "x12 should be 0x00000005");
@@ -273,8 +272,7 @@ module tb;
       wait_posedge;
       interrupt_wait = interrupt_wait + 1;
     end
-    `ASSERT((pc_debug == dut.u_regfile_0.reg_array[1]),
-            "Handler should return to saved interrupted PC");
+    `ASSERT((pc_debug == dut.u_regfile_0.reg_array[1]), "Handler should return to saved interrupted PC");
     `ASSERT_REG_EQ(3, 32'h00000001, "Interrupt handler should execute side-effect (x3 += 1)");
 
     // Summary
@@ -296,8 +294,13 @@ module tb;
 
   // Waveform dump
   initial begin
-    $dumpfile("waveform.vcd");
+`ifdef VERILATOR
+    $dumpfile("tb.vcd");
     $dumpvars(0, tb);
+`else
+    $fsdbDumpfile("tb.fsdb");
+    $fsdbDumpvars(0, tb, "+all");
+`endif
   end
 
 endmodule
