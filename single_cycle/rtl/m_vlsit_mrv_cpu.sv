@@ -53,10 +53,14 @@ module m_vlsit_mrv_cpu #(
   logic [ 4:0] w_imm_sel;
   logic [ 1:0] w_wb_sel;
   logic        w_biu_stall;
+  logic        w_biu_busy;
   logic        reg_interrupt_meta;
   logic        reg_interrupt_sync;
   logic        reg_interrupt_sync_d;
   logic        w_interrupt_edge;
+  logic        reg_irq_pending;
+  logic        w_interrupt_take;
+  logic        w_jalr;
   logic [31:0] w_alu_in_a;
   logic [31:0] w_alu_in_b;
 
@@ -74,15 +78,26 @@ module m_vlsit_mrv_cpu #(
     end
   end
 
+  // PSEL covers SETUP/ACCESS. The BIU still owns completion during DONE.
+  assign w_interrupt_take = reg_irq_pending && !w_biu_busy;
+  assign w_jalr = (w_inst[6:0] == 7'b1100111);
+
+  always_ff @(posedge i_clk or negedge i_rst_n) begin
+    if (!i_rst_n) reg_irq_pending <= 1'b0;
+    else if (w_interrupt_edge) reg_irq_pending <= 1'b1;
+    else if (w_interrupt_take) reg_irq_pending <= 1'b0;
+  end
+
   assign w_alu_in_a = w_a_sel ? reg_pc : w_data_r1;
   assign w_alu_in_b = w_b_sel ? w_imm : w_data_r2;
   assign w_pc_plus_four = reg_pc + 32'd4;
 
   // PCSel: [1]=hold (stall/interrupt), [0]=jump/branch
   // Priority: interrupt > stall > branch/jump > PC+4
-  assign w_pc_new = w_pc_sel[1] ? reg_pc :  // Hold PC (stall)
-      w_pc_sel[0] ? w_alu_out :  // Jump/branch target
-      w_pc_plus_four;  // Sequential
+  assign w_pc_new = w_interrupt_take ? {20'b0, PARA_INT_VECTOR[11:2], 2'b00} :
+                    w_pc_sel[1] ? reg_pc :
+                    w_pc_sel[0] ? (w_jalr ? {w_alu_out[31:2], 2'b00} : w_alu_out) :
+                    w_pc_plus_four;
 
   assign w_data_w = (w_wb_sel == 2'b01) ? w_alu_out :
                     (w_wb_sel == 2'b10) ? w_pc_plus_four :
@@ -90,7 +105,7 @@ module m_vlsit_mrv_cpu #(
       w_mem_data;
 
   assign o_imem_addr = reg_pc;
-  assign w_inst = w_interrupt_edge ? {PARA_INT_VECTOR, 20'b00000000000011100111} : i_imem_data;
+  assign w_inst = w_interrupt_take ? {PARA_INT_VECTOR, 20'b00000000000011100111} : i_imem_data;
 
   always_ff @(posedge i_clk or negedge i_rst_n) begin
     if (~i_rst_n) begin
@@ -107,7 +122,7 @@ module m_vlsit_mrv_cpu #(
       .i_rs_r1  (w_inst[19:15]),
       .i_rs_r2  (w_inst[24:20]),
       .i_data_w (w_data_w),
-      .i_reg_wen(w_reg_wen),
+      .i_reg_wen(w_reg_wen && !w_biu_stall),
       .o_data_r1(w_data_r1),
       .o_data_r2(w_data_r2)
   );
@@ -122,7 +137,7 @@ module m_vlsit_mrv_cpu #(
       .i_inst     (w_inst),
       .i_br_eq    (w_br_eq),
       .i_biu_stall(w_biu_stall),
-      .i_interrupt(w_interrupt_edge),
+      .i_interrupt(w_interrupt_take),
       .o_imm_sel  (w_imm_sel),
       .o_alu_sel  (w_alu_sel),
       .o_pc_sel   (w_pc_sel),
@@ -162,7 +177,8 @@ module m_vlsit_mrv_cpu #(
       .o_psel   (o_psel),
       .o_penable(o_penable),
       .i_pready (i_pready),
-      .o_stall  (w_biu_stall)
+      .o_stall  (w_biu_stall),
+      .o_busy   (w_biu_busy)
   );
 
 endmodule

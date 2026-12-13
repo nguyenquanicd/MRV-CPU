@@ -23,6 +23,7 @@ module m_vlsit_mrv_cpu_multicycle_reg #(
     input  logic [ 4:0] i_id_rd,
     input  logic [ 3:0] i_ctrl_alu_sel,
     input  logic        i_ctrl_pc_sel,
+    input  logic        i_ctrl_jalr,
     input  logic [ 1:0] i_ctrl_wb_sel,
     input  logic        i_ctrl_a_sel,
     input  logic        i_ctrl_b_sel,
@@ -60,6 +61,7 @@ module m_vlsit_mrv_cpu_multicycle_reg #(
   logic [31:0] reg_if_pc;
   logic [4:0]  reg_id_rd;
   logic        reg_id_pc_sel;
+  logic        reg_id_jalr;
   logic [1:0]  reg_id_wb_sel;
   logic        reg_id_mem_r;
   logic        reg_id_mem_w;
@@ -108,6 +110,7 @@ module m_vlsit_mrv_cpu_multicycle_reg #(
       reg_id_rd           <= 5'b0;
       o_id_alu_sel        <= 4'b0;
       reg_id_pc_sel       <= 1'b0;
+      reg_id_jalr         <= 1'b0;
       reg_id_wb_sel       <= 2'b0;
       o_id_a_sel          <= 1'b0;
       o_id_b_sel          <= 1'b0;
@@ -141,6 +144,7 @@ module m_vlsit_mrv_cpu_multicycle_reg #(
           reg_id_rd           <= i_id_rd;
           o_id_alu_sel        <= i_ctrl_alu_sel;
           reg_id_pc_sel       <= i_ctrl_pc_sel;
+          reg_id_jalr         <= i_ctrl_jalr;
           reg_id_wb_sel       <= i_ctrl_wb_sel;
           o_id_a_sel          <= i_ctrl_a_sel;
           o_id_b_sel          <= i_ctrl_b_sel;
@@ -153,7 +157,8 @@ module m_vlsit_mrv_cpu_multicycle_reg #(
           o_ex_alu_out <= i_ex_alu_out;
           o_ex_store_data <= o_id_data_r2;
           reg_ex_pc_next         <= (reg_id_wb_sel == 2'b11) ? {20'b0, PARA_INT_VECTOR} :
-                                    (reg_id_pc_sel ? i_ex_alu_out : (o_id_pc + 32'd4));
+                                    (reg_id_pc_sel ? (reg_id_jalr ? {i_ex_alu_out[31:2], 2'b00} :
+                                                     i_ex_alu_out) : (o_id_pc + 32'd4));
           reg_ex_pc_save         <= o_id_pc;
           reg_ex_rd              <= reg_id_rd;
           reg_ex_wb_sel          <= reg_id_wb_sel;

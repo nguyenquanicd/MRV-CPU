@@ -195,6 +195,7 @@ module m_vlsit_mrv_cpu #(
       .i_id_rd             (w_id_inst[11:7]),
       .i_ctrl_alu_sel      (w_ctrl_alu_sel),
       .i_ctrl_pc_sel       (w_ctrl_pc_sel),
+      .i_ctrl_jalr         (w_id_inst[6:0] == 7'b1100111),
       .i_ctrl_wb_sel       (w_ctrl_wb_sel),
       .i_ctrl_a_sel        (w_ctrl_a_sel),
       .i_ctrl_b_sel        (w_ctrl_b_sel),

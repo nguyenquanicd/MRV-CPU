@@ -104,7 +104,7 @@ module m_vlsit_mrv_cpu_biu (
       o_paddr  <= 32'b0;
       o_pwdata <= 32'b0;
       o_pwrite <= 1'b0;
-    end else begin
+    end else if (reg_state == ST_IDLE) begin
       casez ({
         i_mem_r, i_mem_w
       })
@@ -146,7 +146,7 @@ module m_vlsit_mrv_cpu_biu (
 
   always_ff @(posedge i_clk or negedge i_rst_n) begin
     if (~i_rst_n) reg_data_r <= 32'b0;
-    else if (reg_state == ST_ACCESS && i_pready && i_mem_r) reg_data_r <= i_prdata;
+    else if (reg_state == ST_ACCESS && i_pready && !o_pwrite) reg_data_r <= i_prdata;
   end
 
   assign o_data_r = reg_data_r;
