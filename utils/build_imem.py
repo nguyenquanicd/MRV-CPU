@@ -30,8 +30,13 @@ SUPPORTED_INSTR = {
     "jal",
     "jalr",
     "beq",
+    "bne",
+    "auipc",
     "lui",
 }
+
+
+BIT_IMMEDIATE_INSTR = {"bseti", "bclri", "binvi", "bexti"}
 
 
 def run_cmd(cmd: list[str], cwd: pathlib.Path | None = None) -> str:
@@ -69,10 +74,14 @@ def parse_disasm_for_instr(disasm_text: str) -> list[tuple[str, str]]:
     return entries
 
 
-def check_supported(entries: Iterable[tuple[str, str]]) -> list[tuple[str, str]]:
+def check_supported(
+    entries: Iterable[tuple[str, str]], supported: set[str] | None = None
+) -> list[tuple[str, str]]:
+    if supported is None:
+        supported = SUPPORTED_INSTR
     bad: list[tuple[str, str]] = []
     for addr, mnemonic in entries:
-        if mnemonic not in SUPPORTED_INSTR:
+        if mnemonic not in supported:
             bad.append((addr, mnemonic))
     return bad
 
@@ -144,6 +153,8 @@ def main() -> int:
         help="Toolchain prefix (default: riscv64-unknown-elf-)",
     )
     parser.add_argument("--march", default="rv32i", help="ISA string (default: rv32i)")
+    parser.add_argument("--optimize", choices=("0", "1", "2", "3", "s"), default="0",
+                        help="GCC optimization level (use s to optimize for size)")
     parser.add_argument("--mabi", default="ilp32", help="ABI (default: ilp32)")
     parser.add_argument(
         "--base-addr",
@@ -190,7 +201,7 @@ def main() -> int:
     objdump = f"{args.prefix}objdump"
 
     common_flags = [
-        "-O0",
+        f"-O{args.optimize}",
         f"-march={args.march}",
         f"-mabi={args.mabi}",
         "-ffreestanding",
@@ -209,13 +220,16 @@ def main() -> int:
     dump_path.write_text(disasm, encoding="utf-8")
 
     entries = parse_disasm_for_instr(disasm)
-    bad = check_supported(entries)
+    supported = SUPPORTED_INSTR
+    if "zbs" in args.march.lower().split("_"):
+        supported = supported | BIT_IMMEDIATE_INSTR
+    bad = check_supported(entries, supported)
     if bad:
         print("Unsupported instructions found:")
         for addr, instr in bad:
             print(f"  0x{addr}: {instr}")
         print("\nSupported instruction set:")
-        print("  " + ", ".join(sorted(SUPPORTED_INSTR)))
+        print("  " + ", ".join(sorted(supported)))
         return 2
 
     if args.base_addr.lower() == "auto":

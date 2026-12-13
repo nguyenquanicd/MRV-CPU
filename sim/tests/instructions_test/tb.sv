@@ -1,6 +1,6 @@
 `timescale 1ns / 1ps
 
-module tb;
+module tb #(parameter bit MULTI_CYCLE = 1'b0);
 
   // Parameters
   localparam PARA_IMEM_SIZE = 8192;
@@ -52,6 +52,7 @@ module tb;
   // DUT instantiation
   m_vlsit_mrv_cpu #(
       .PARA_RESET_VECTOR(PARA_RESET_VECTOR),
+      .PARA_MULTI_CYCLE(MULTI_CYCLE),
       .PARA_INT_VECTOR  (PARA_INT_VECTOR)
   ) dut (
       .i_clk      (clk_i),
@@ -170,7 +171,7 @@ module tb;
     end
 
   `define ASSERT_REG_EQ(reg_idx, expected, msg) \
-    `ASSERT_EQ(dut.u_regfile_0.reg_array[reg_idx], expected, msg)
+    `ASSERT_EQ(dut.u_regfile_0.read_register(5'(reg_idx)), expected, msg)
 
   //============================================================
   // Continuous Run With Precompiled IMEM
@@ -190,7 +191,7 @@ module tb;
     // Test 2: Continuous execution from precompiled imem.hex
     $display("\n--- Test 2: Continuous Program Run (imem.hex) ---");
     timeout = 0;
-    while ((pc_debug !== END_PC) && (timeout < 300)) begin
+    while ((pc_debug !== END_PC) && (timeout < (MULTI_CYCLE ? 1200 : 300))) begin
       wait_posedge;
       timeout = timeout + 1;
     end
@@ -258,22 +259,22 @@ module tb;
 
     // Wait for interrupt vector entry (sync + edge detection adds latency).
     interrupt_wait = 0;
-    while (!interrupt_vector_hit && (interrupt_wait < 20)) begin
+    while (!interrupt_vector_hit && (interrupt_wait < (MULTI_CYCLE ? 80 : 20))) begin
       wait_posedge;
       interrupt_wait = interrupt_wait + 1;
     end
     `ASSERT(interrupt_vector_hit, "Interrupt handler at PARA_INT_VECTOR should be executed");
     `ASSERT(interrupt_entry_captured, "Interrupt entry return PC should be captured");
-    `ASSERT_EQ(dut.u_regfile_0.reg_array[1], interrupt_return_pc_expected,
+    `ASSERT_EQ(dut.u_regfile_0.read_register(5'(1)), interrupt_return_pc_expected,
                "Interrupt should save interrupted PC into x1");
 
     // Wait until handler returns to the saved PC at least once.
     interrupt_wait = 0;
-    while ((pc_debug !== dut.u_regfile_0.reg_array[1]) && (interrupt_wait < 20)) begin
+    while ((pc_debug !== dut.u_regfile_0.read_register(5'(1))) && (interrupt_wait < (MULTI_CYCLE ? 80 : 20))) begin
       wait_posedge;
       interrupt_wait = interrupt_wait + 1;
     end
-    `ASSERT((pc_debug == dut.u_regfile_0.reg_array[1]),
+    `ASSERT((pc_debug == dut.u_regfile_0.read_register(5'(1))),
             "Handler should return to saved interrupted PC");
     `ASSERT_REG_EQ(3, 32'h00000001, "Interrupt handler should execute side-effect (x3 += 1)");
 
@@ -287,7 +288,7 @@ module tb;
     if (tests_failed == 0) begin
       $display("ALL TESTS PASSED!");
     end else begin
-      $display("SOME TESTS FAILED!");
+      $fatal(1, "SOME TESTS FAILED!");
     end
     $display("========================================");
 

@@ -19,6 +19,7 @@ module m_vlsit_mrv_cpu_biu (
     input  logic        i_mem_r,
     input  logic        i_mem_w,
     output logic        o_stall,
+    output logic        o_busy,
 
     // APB interface
     output logic [31:0] o_paddr,
@@ -41,13 +42,13 @@ module m_vlsit_mrv_cpu_biu (
   state_t w_next_state;
   logic [31:0] reg_data_r;
 
-  always_ff @(posedge i_clk or negedge i_rst_n) begin
+  always_ff @(posedge i_clk) begin
     if (~i_rst_n) reg_state <= ST_IDLE;
     else reg_state <= w_next_state;
   end
 
   // Register APB handshake outputs.
-  always_ff @(posedge i_clk or negedge i_rst_n) begin
+  always_ff @(posedge i_clk) begin
     if (~i_rst_n) begin
       o_psel    <= 1'b0;
       o_penable <= 1'b0;
@@ -99,28 +100,16 @@ module m_vlsit_mrv_cpu_biu (
     endcase
   end
 
-  always_ff @(posedge i_clk or negedge i_rst_n) begin
+  always_ff @(posedge i_clk) begin
     if (~i_rst_n) begin
       o_paddr  <= 32'b0;
       o_pwdata <= 32'b0;
       o_pwrite <= 1'b0;
-    end else begin
-      casez ({
-        i_mem_r, i_mem_w
-      })
-        2'b?1: begin
-          o_paddr  <= i_addr;
-          o_pwdata <= i_data_w;
-          o_pwrite <= 1'b1;
-        end
-        2'b10: begin
-          o_paddr  <= i_addr;
-          o_pwrite <= 1'b0;
-        end
-        default: begin
-          // Hold previous APB command fields.
-        end
-      endcase
+    end else if (reg_state == ST_IDLE && (i_mem_r || i_mem_w)) begin
+      // Hold the accepted command through SETUP, ACCESS, and any wait cycles.
+      o_paddr  <= i_addr;
+      if (i_mem_w) o_pwdata <= i_data_w;
+      o_pwrite <= i_mem_w;
     end
   end
 
@@ -144,11 +133,13 @@ module m_vlsit_mrv_cpu_biu (
     endcase
   end
 
-  always_ff @(posedge i_clk or negedge i_rst_n) begin
+  always_ff @(posedge i_clk) begin
     if (~i_rst_n) reg_data_r <= 32'b0;
-    else if (reg_state == ST_ACCESS && i_pready && i_mem_r) reg_data_r <= i_prdata;
+    else if (reg_state == ST_ACCESS && i_pready && !o_pwrite) reg_data_r <= i_prdata;
   end
 
   assign o_data_r = reg_data_r;
+  // DONE still owns the instruction until its writeback edge.
+  assign o_busy = reg_state != ST_IDLE;
 
 endmodule

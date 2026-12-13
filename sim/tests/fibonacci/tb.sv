@@ -1,10 +1,10 @@
 `timescale 1ns / 1ps
 
-module tb;
+module tb #(parameter bit MULTI_CYCLE = 1'b0);
 
   localparam PARA_IMEM_SIZE = 8192;
   localparam PARA_DMEM_DEPTH = 256;
-  localparam PARA_APB_WAIT_STATES = 0;
+  localparam PARA_APB_WAIT_STATES = 3;
   localparam PARA_RESET_VECTOR = 32'h00001000;
   localparam [11:0] PARA_INT_VECTOR = 12'h100;
 
@@ -34,6 +34,7 @@ module tb;
 
   m_vlsit_mrv_cpu #(
       .PARA_RESET_VECTOR(PARA_RESET_VECTOR),
+      .PARA_MULTI_CYCLE(MULTI_CYCLE),
       .PARA_INT_VECTOR  (PARA_INT_VECTOR)
   ) dut (
       .i_clk      (clk_i),
@@ -131,8 +132,13 @@ module tb;
     interrupt_i = 1'b0;
     sys_reset();
 
-    // Inject an interrupt mid-execution, after initial fib terms are written.
-    repeat (80) wait_posedge;
+    // The ISR reads fib[2] and fib[4]. Wait for the same program milestone in both modes.
+    timeout = 0;
+    while ((u_apb_slave_bfm_0.dmem[196] !== 32'd3) && (timeout < 1200)) begin
+      wait_posedge;
+      timeout = timeout + 1;
+    end
+    if (u_apb_slave_bfm_0.dmem[196] !== 32'd3) $fatal(1, "Timed out waiting for fib[4]");
     @(negedge clk_i);
     interrupt_i = 1'b1;
     wait_posedge;
@@ -140,30 +146,30 @@ module tb;
     interrupt_i = 1'b0;
 
     interrupt_wait = 0;
-    while (!interrupt_vector_hit && (interrupt_wait < 20)) begin
+    while (!interrupt_vector_hit && (interrupt_wait < 80)) begin
       wait_posedge;
       interrupt_wait = interrupt_wait + 1;
     end
     `ASSERT(interrupt_vector_hit, "Interrupt should jump to PARA_INT_VECTOR during run");
     `ASSERT(interrupt_entry_captured, "Interrupt entry should capture return PC");
-    `ASSERT_EQ(dut.u_regfile_0.reg_array[1], interrupt_return_pc_expected,
+    `ASSERT_EQ(dut.u_regfile_0.read_register(5'(1)), interrupt_return_pc_expected,
                "Interrupt should save interrupted PC into x1");
 
     interrupt_wait = 0;
-    while ((pc_debug !== dut.u_regfile_0.reg_array[1]) && (interrupt_wait < 20)) begin
+    while ((pc_debug !== dut.u_regfile_0.read_register(5'(1))) && (interrupt_wait < 80)) begin
       wait_posedge;
       interrupt_wait = interrupt_wait + 1;
     end
-    `ASSERT((pc_debug == dut.u_regfile_0.reg_array[1]),
+    `ASSERT((pc_debug == dut.u_regfile_0.read_register(5'(1))),
             "Interrupt handler should return to saved PC");
 
     timeout = 0;
-    while ((dut.u_regfile_0.reg_array[31] !== 32'h00000001) && (timeout < 600)) begin
+    while ((dut.u_regfile_0.read_register(5'(31)) !== 32'h00000001) && (timeout < (MULTI_CYCLE ? 2400 : 600))) begin
       wait_posedge;
       timeout = timeout + 1;
     end
 
-    `ASSERT((dut.u_regfile_0.reg_array[31] == 32'h00000001),
+    `ASSERT((dut.u_regfile_0.read_register(5'(31)) == 32'h00000001),
             "Program should complete and set x31=1");
     `ASSERT((pc_debug[1:0] == 2'b00), "PC should stay word-aligned");
 
@@ -187,7 +193,7 @@ module tb;
     $display("Tests Passed: %0d", tests_passed);
     $display("Tests Failed: %0d", tests_failed);
     if (tests_failed == 0) $display("ALL TESTS PASSED!");
-    else $display("SOME TESTS FAILED!");
+    else $fatal(1, "SOME TESTS FAILED!");
     $display("========================================");
     $finish;
   end

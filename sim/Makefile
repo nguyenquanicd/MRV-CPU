@@ -1,4 +1,4 @@
-# Makefile for RISC-V RV32I Single-Cycle CPU Testbench (Verilator)
+# Makefile for RISC-V RV32I CPU Testbench (Verilator)
 
 # Directories
 RTL_DIR    := $(MRV_CPU_HOME)/rtl
@@ -15,9 +15,14 @@ SW_SRC     ?= $(firstword $(wildcard $(TEST_DIR)/test.S $(SW_DIR)/test.S $(TEST_
 SW_LINKER  ?= $(MRV_CPU_HOME)/utils/linker.ld
 IMEM_HEX   ?= $(TEST_DIR)/imem.hex
 IMEM_BASE  ?= auto
+SW_MARCH   ?= rv32i
+SW_MABI    ?= ilp32
+SW_OPTIMIZE ?= 0
 
 # Tool
 VERILATOR ?= verilator
+VL_EXTRA_FLAGS ?=
+CPU_MULTI_CYCLE ?= 0
 
 # Source file lists
 RTL_FILELIST  = $(RTL_DIR)/filelist.f
@@ -41,7 +46,7 @@ all: simv
 
 simv: sync_tb $(RTL_FILELIST) $(TB_LIB_SRCS)
 	@mkdir -p $(SIM_DIR)
-	MRV_CPU_HOME=$(MRV_CPU_HOME) $(VERILATOR) $(VL_FLAGS) -f $(RTL_FILELIST) $(TB_BUILD_SRCS) -o $(SIM_DIR)/simv
+	MRV_CPU_HOME=$(MRV_CPU_HOME) $(VERILATOR) $(VL_FLAGS) -GMULTI_CYCLE=$(CPU_MULTI_CYCLE) $(VL_EXTRA_FLAGS) -f $(RTL_FILELIST) $(TB_BUILD_SRCS) -o $(SIM_DIR)/simv
 
 sync_hex:
 	cp $(IMEM_HEX) $(SIM_DIR)/imem.hex
@@ -52,12 +57,16 @@ sync_tb:
 		cp "$(TB_SRC)" "$(TB_LOCAL)"; \
 	fi
 
-run: sync_hex simv
+# control_bits drives instructions directly from its testbench.
+ifneq ($(TEST),control_bits)
+run: sync_hex
+endif
+run: simv
 	cd $(SIM_DIR) && ./simv
 
 # Build imem.hex from source (requires riscv64-unknown-elf-gcc)
 hex: $(SW_SRC)
-	python3 $(MRV_CPU_HOME)/utils/build_imem.py $(SW_SRC) --linker $(SW_LINKER) --out-hex $(IMEM_HEX) --work-dir $(TEST_DIR) --base-addr $(IMEM_BASE)
+	python3 $(MRV_CPU_HOME)/utils/build_imem.py $(SW_SRC) --linker $(SW_LINKER) --out-hex $(IMEM_HEX) --work-dir $(TEST_DIR) --base-addr $(IMEM_BASE) --march $(SW_MARCH) --mabi $(SW_MABI) --optimize $(SW_OPTIMIZE)
 	cp $(IMEM_HEX) $(SIM_DIR)/imem.hex
 
 wave:

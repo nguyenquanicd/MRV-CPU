@@ -1,6 +1,6 @@
 `timescale 1ns / 1ps
 
-module tb;
+module tb #(parameter bit MULTI_CYCLE = 1'b0);
 
   localparam PARA_IMEM_SIZE = 8192;
   localparam PARA_DMEM_DEPTH = 256;
@@ -30,6 +30,7 @@ module tb;
 
   m_vlsit_mrv_cpu #(
       .PARA_RESET_VECTOR(PARA_RESET_VECTOR),
+      .PARA_MULTI_CYCLE(MULTI_CYCLE),
       .PARA_INT_VECTOR  (PARA_INT_VECTOR)
   ) dut (
       .i_clk      (clk_i),
@@ -112,12 +113,12 @@ module tb;
 
     // Wait until program sets x31=1 (done flag) or timeout
     timeout = 0;
-    while ((dut.u_regfile_0.reg_array[31] !== 32'h00000001) && (timeout < 1200)) begin
+    while ((dut.u_regfile_0.read_register(5'(31)) !== 32'h00000001) && (timeout < (MULTI_CYCLE ? 4800 : 1200))) begin
       wait_posedge;
       timeout = timeout + 1;
     end
 
-    `ASSERT((dut.u_regfile_0.reg_array[31] == 32'h00000001),
+    `ASSERT((dut.u_regfile_0.read_register(5'(31)) == 32'h00000001),
             "Program should complete and set x31=1");
     `ASSERT((pc_debug[1:0] == 2'b00), "PC should stay word-aligned");
 
@@ -152,7 +153,7 @@ module tb;
     $display("Tests Passed: %0d", tests_passed);
     $display("Tests Failed: %0d", tests_failed);
     if (tests_failed == 0) $display("ALL TESTS PASSED!");
-    else $display("SOME TESTS FAILED!");
+    else $fatal(1, "SOME TESTS FAILED!");
     $display("========================================");
     $finish;
   end

@@ -2,24 +2,60 @@
 
 ## Overview
 
-This document specifies a simple single-cycle RISC-V CPU with a minimal instruction set and single interrupt support. Based on the single-cycle datapath architecture.
+This document specifies a small RISC-V CPU with selectable single-cycle and multi-cycle instruction timing, a shared datapath, and one external interrupt input.
 
 ## Architecture
 
 - **ISA**: RISC-V RV32I subset
 - **Data Width**: 32-bit
 - **Address Width**: 32-bit
-- **Registers**: 32 general-purpose registers (x0-x31), x0 is hardwired to 0
+- **Registers**: 32 general-purpose register addresses by default (x0–x31), with x0 hardwired to zero. The compact profile exposes x0–x15.
 - **Memory**: Harvard architecture (separate Instruction and Data memory)
 - **Endianness**: Little-endian
 - **Clock**: Single system clock
 - **Reset**: Active-low synchronous reset
 
-![Single-Cycle CPU Architecture Diagram](images/architecture.png)
+![Single-cycle datapath reference](images/architecture.png)
 
 ---
 
 ## Hardware Components
+
+### Top-level interface
+
+| Signal | Direction | Width | Contract |
+|---|---|---:|---|
+| `i_clk` | In | 1 | CPU and APB clock |
+| `i_rst_n` | In | 1 | Active-low synchronous reset |
+| `i_interrupt` | In | 1 | Active-high interrupt input, synchronized internally |
+| `o_imem_addr` | Out | 32 | Byte address of the current instruction |
+| `i_imem_data` | In | 32 | Combinational instruction response to `o_imem_addr` |
+| `o_paddr`, `o_pwdata` | Out | 32 each | APB byte address and write data |
+| `o_pwrite`, `o_psel`, `o_penable` | Out | 1 each | APB command and phase |
+| `i_prdata` | In | 32 | APB read data for completed reads |
+| `i_pready` | In | 1 | APB completion in ACCESS |
+
+| Parameter | Width | Default | Contract |
+|---|---:|---|---|
+| `PARA_RESET_VECTOR` | 32 | `0x1000` | Word-aligned boot entry |
+| `PARA_INT_VECTOR` | 12 | `0x100` | Word-aligned interrupt entry, zero-extended |
+| `PARA_BIT_IMM` | 1 | 1 | Enable the four immediate single-bit instructions |
+| `PARA_COMPACT_REGS` | 1 | 0 | Implement x0–x15 only when set |
+| `PARA_MULTI_CYCLE` | 1 | 0 | 0 selects single-cycle timing. 1 selects multi-cycle timing, with one instruction in flight. |
+
+### Instruction timing modes
+
+| Instruction | Single-cycle | Multi-cycle |
+|---|---:|---:|
+| ALU, branch, jump, and upper immediate | 1 cycle | 4 cycles |
+| APB load or store with zero wait states | 4 cycles | 7 cycles |
+
+Each APB wait state adds one cycle in either mode. Multi-cycle captures the ROM word in **Fetch**, captures operands and controls in **Decode**, captures the ALU result in **Execute**, and updates PC and register state in **Complete**. Complete waits for APB when required. In multi-cycle mode, an interrupt can enter at Fetch. Any interrupt received while an instruction is in flight remains pending until the next boundary.
+
+`PARA_MULTI_CYCLE` is an elaboration-time parameter. Both modes instantiate one register file, decoder, immediate generator, ALU, comparator, and BIU. This lets the same ROM image run in either mode. Software and peripherals that use cycle-based timing must account for the different instruction latency.
+
+See the [measured critical path comparison](timing-modes.md) for both register profiles.
+
 
 ### IMEM (Instruction Memory - ROM) (external)
 | Port | Width | Direction | Description |
@@ -99,14 +135,14 @@ The BIU implements the APB3 master interface for data memory and peripheral acce
 
 #### Stall Logic
 
-The BIU asserts `BIU_stall=1` during memory accesses to hold the CPU pipeline.
+The BIU asserts `BIU_stall=1` while an APB request must wait. The top-level completion logic holds the PC and suppresses register writeback until the stall clears.
 
-**When BIU_stall=1, CPU control signals are overridden:**
+**Effects while BIU_stall is asserted:**
 
 | Signal | Value | Effect |
 |--------|-------|--------|
-| PCSel[1] | 1 | Hold PC (don't update) |
-| RegWEn | 0 | Disable register write |
+| PC update | Disabled | Hold the current instruction address |
+| Register-file write | Disabled | Delay writeback until instruction completion |
 | All other signals | Unchanged | Hold constant |
 
 ### Registers
@@ -122,7 +158,7 @@ The BIU asserts `BIU_stall=1` during memory accesses to hold the CPU pipeline.
 - 32 x 32-bit registers
 - Two read ports (rsR1, rsR2)
 - One write port (rsW, dataW, RegWEn)
-- x0 always reads as 0
+- x0 always reads as 0. Reset clears per-register validity bits. Each other register reads as zero until its first write after reset.
 
 ### ALU (Arithmetic Logic Unit)
 
@@ -183,20 +219,12 @@ The BIU asserts `BIU_stall=1` during memory accesses to hold the CPU pipeline.
 
 ### Interrupt Logic
 
-- **interrupt**: External interrupt signal (active high)
-- Interrupt is synchronized via a rising edge detector
-- On interrupt (rising edge detected):
-  - `x1 ← PC` (save current PC as return address)
-  - `PC ← INT_VECTOR` (jump to interrupt vector, default 0x100)
-- On reset:
-  - `PC ← RESET_VECTOR` (default 0x1000)
-- Interrupt and reset have highest priority over normal PC update
+- The active-high external interrupt passes through two synchronizer stages and a rising edge detector.
+- At an instruction boundary, an interrupt takes priority over the next instruction. The CPU saves its address in `x1` and loads `PC` with the zero-extended `INT_VECTOR` (default `0x100`).
+- If an APB transfer has already started, the CPU records the interrupt in a single pending bit. The memory instruction completes before interrupt entry, so `x1` receives the address of the following instruction. Multiple edges while the pending slot is occupied coalesce into one request.
+- Synchronous reset takes priority over interrupt entry. It clears the pending bit and loads `PC` with `RESET_VECTOR` (default `0x1000`).
 
-**Hardware implementation:**
-
-- Reuses existing datapath (ASel=0, BSel=1, imm=INT_VECTOR, ALU ADD)
-- RegWEn=1, rsW=x1, WBSel=11 (PC value to x1)
-- PCSel=01 loads ALU result (INT_VECTOR)
+Interrupt entry selects the vector and the `x1` write directly in the top module. It also prevents the displaced instruction from starting an APB transfer.
 
 ---
 
@@ -204,7 +232,7 @@ The BIU asserts `BIU_stall=1` during memory accesses to hold the CPU pipeline.
 
 | Signal | Width | Description |
 |--------|-------|-------------|
-| PCSel | 2-bit | PC source (00=PC+4, 01=jump/branch/interrupt, 1x=hold PC) |
+| PCSel | 2-bit | PC source (00=PC+4, 01=jump/branch, 1x=hold PC) |
 | RegWEn | 1-bit | Register write enable |
 | ImmSel | 5-bit | Immediate type selector |
 | ASel | 1-bit | ALU input A source (0=rs1, 1=PC) |
@@ -221,13 +249,13 @@ The BIU asserts `BIU_stall=1` during memory accesses to hold the CPU pipeline.
 | 00 | BIU dataR (load) |
 | 01 | ALU result |
 | 10 | PC + 4 (jal/jalr) |
-| 11 | PC |
+| 11 | Reserved |
 
 ---
 
 ## Supported Instructions
 
-**Instruction Set**: RV32I subset (13 instructions)
+**Instruction set**: 15 base RV32I instructions, plus four optional immediate instructions from Zbs.
 
 | Mnemonic | Format | Description |
 |----------|--------|-------------|
@@ -244,6 +272,27 @@ The BIU asserts `BIU_stall=1` during memory accesses to hold the CPU pipeline.
 | `jalr rd, rs1, imm` | I | rd = PC+4; PC = (rs1 + imm) & ~3 |
 | `beq rs1, rs2, imm` | B | if (rs1 == rs2) PC = PC + imm |
 | `lui rd, imm` | U | rd = imm << 12 |
+| `auipc rd, imm` | U | rd = PC + (imm << 12) |
+| `bne rs1, rs2, imm` | B | if (rs1 != rs2) PC = PC + imm |
+
+### Immediate bit operations
+
+With `PARA_BIT_IMM=1`, `bseti`, `bclri`, and `binvi` set, clear, or toggle one bit of `rs1` and write the result to `rd`. `bexti` extracts the selected bit into bit zero and clears the other result bits. Each bit index is an immediate from 0 to 31. These are the [RISC-V Zbs immediate encodings](https://docs.riscv.org/reference/isa/unpriv/b-st-ext.html).
+
+The instructions operate on registers. Firmware can use them between an APB read and write only when the peripheral supports read-modify-write. Use peripheral set/clear aliases or its documented write protocol for shared or side-effecting registers.
+
+Build an assembly ROM with `python utils/build_imem.py path/to/sequence.S --march rv32i_zbs --out-hex sequence.hex --work-dir build/sequence`. The whitelist accepts the immediate forms and rejects variable-index Zbs instructions. For freestanding C, `--optimize s` requests size optimization while keeping the same whitelist.
+
+A one-off set of bit 19 is **4 bytes** with `bseti t0,t0,19`, versus **8 bytes** for `lui t1,0x80` followed by `or t0,t0,t1`. Both forms still need the peripheral read and write if the register has no set alias. Actual ROM savings depend on mask reuse and the production sequence.
+
+For a smaller register file, set `PARA_COMPACT_REGS=1` and build firmware with `--march rv32e_zbs --mabi ilp32e` when the bit instructions are enabled, or `--march rv32e --mabi ilp32e` when they are disabled. The resulting core supports the instructions listed here using the reduced register set. With this profile, an instruction that names x16–x31 as a register operand advances the PC without a register write, branch, or bus access.
+
+### Clock, reset, and power integration
+
+Run the CPU, instruction ROM, and APB completion path from the always-on domain when they are responsible for restoring the switched domains. A local power or clock controller should sequence isolation, reset release, and acknowledgement in the affected domain. Complete APB transactions through an always-on register or bridge even when the target is unavailable. An APB request with no completion holds the CPU and defers interrupt entry indefinitely.
+
+The single-cycle timing budget includes ROM access, decode, register reads, and execute through register writeback or the next PC. The multi-cycle budget checks each stage separately, including the ROM access during Fetch. Establish frequency with the actual ROM macro, target library, and interface delays. The reset validity scheme reduces directly reset register-file bits from 992 to 31 in the full profile while preserving zero reads after reset. The compact profile has 480 data bits and 15 validity bits.
+
 
 **Notes:**
 
@@ -364,10 +413,15 @@ The BIU asserts `BIU_stall=1` during memory accesses to hold the CPU pipeline.
 | lw | 0000011 | 00000 | 010 | 0 | 0 | 00 | 00001 | 0 | 1 | 0000 | 1 | 0 | 1 | 00 |
 | sw | 0100011 | 01000 | 010 | 0 | 0 | 00 | 00010 | 0 | 1 | 0000 | 0 | 1 | 0 | - |
 | jal | 1101111 | 11011 | - | - | - | 01 | 10000 | 1 | 1 | 0000 | 0 | 0 | 1 | 10 |
-| jalr | 1100111 | 11001 | - | - | - | 01 | 00001 | 0 | 1 | 0000 | 0 | 0 | 1 | 10 |
-| beq | 1100011 | 11000 | 000 | 0 | BrEq | 00/01 | 00100 | 1 | 1 | 0000 | 0 | 0 | 0 | - |
+| jalr | 1100111 | 11001 | 000 | - | - | 01 | 00001 | 0 | 1 | 0000 | 0 | 0 | 1 | 10 |
+| beq | 1100011 | 11000 | 000 | - | BrEq | 00/01 | 00100 | 1 | 1 | 0000 | 0 | 0 | 0 | - |
+| bne | 1100011 | 11000 | 001 | - | !BrEq | 00/01 | 00100 | 1 | 1 | 0000 | 0 | 0 | 0 | - |
 | lui | 0110111 | 01101 | - | - | - | 00 | 01000 | 0 | 1 | 1001 | 0 | 0 | 1 | 01 |
-| interrupt | - | - | - | - | - | 01 | 00001 | 0 | 1 | 0000 | 0 | 0 | 1 | 11 |
+| auipc | 0010111 | 00101 | - | - | - | 00 | 01000 | 1 | 1 | 0000 | 0 | 0 | 1 | 01 |
+| bseti | 0010011 | 00100 | 001 | 0 | - | 00 | 00001 | 0 | 1 | 0010 | 0 | 0 | 1 | 01 |
+| bclri | 0010011 | 00100 | 001 | 1 | - | 00 | 00001 | 0 | 1 | 0011 | 0 | 0 | 1 | 01 |
+| binvi | 0010011 | 00100 | 001 | 1 | - | 00 | 00001 | 0 | 1 | 0100 | 0 | 0 | 1 | 01 |
+| bexti | 0010011 | 00100 | 101 | 1 | - | 00 | 00001 | 0 | 1 | 0101 | 0 | 0 | 1 | 01 |
 | stall | - | - | - | - | - | 1x | - | - | - | - | - | - | 0 | - |
 
 ---
