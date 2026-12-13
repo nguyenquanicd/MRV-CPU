@@ -1,0 +1,64 @@
+{
+  "head": {
+    "text": "BIU fetch / combinational ROM"
+  },
+  "config": {
+    "hscale": 2
+  },
+  "signal": [
+    {
+      "name": "i_clk",
+      "wave": "p......."
+    },
+    {
+      "name": "Sampled edge",
+      "wave": "========",
+      "data": [
+        "E0",
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6",
+        "E7"
+      ]
+    },
+    {
+      "name": "i_rst_n",
+      "wave": "1.01...."
+    },
+    {
+      "name": "IRQ pending at boundary",
+      "wave": "0...1010"
+    },
+    {
+      "name": "w_irq_take",
+      "wave": "0...10.."
+    },
+    {
+      "name": "BIU ROM request",
+      "wave": "x=x=x==x",
+      "data": [
+        "A",
+        "Reset PC",
+        "Trap PC",
+        "D"
+      ]
+    },
+    {
+      "name": "w_inst_take",
+      "wave": "010101.0"
+    },
+    {
+      "name": "Accepted instruction",
+      "wave": "x=x=x==x",
+      "data": [
+        "A",
+        "Boot",
+        "ISR",
+        "D"
+      ]
+    }
+  ]
+}

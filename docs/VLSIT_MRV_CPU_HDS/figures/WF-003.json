@@ -1,0 +1,41 @@
+{
+  "head": {
+    "text": "BIU ROM lane: sampled macro request and Core acceptance"
+  },
+  "config": {
+    "hscale": 2
+  },
+  "signal": [
+    {
+      "name": "i_clk",
+      "wave": "p........."
+    },
+    {
+      "name": "Core fetch request",
+      "wave": "0.10......"
+    },
+    {
+      "name": "BIU ROM request",
+      "wave": "0.10......"
+    },
+    {
+      "name": "ROM word address",
+      "wave": "x.=x......",
+      "data": [
+        "PC A"
+      ]
+    },
+    {
+      "name": "Macro data valid",
+      "wave": "0..10....."
+    },
+    {
+      "name": "Core accepts BIU word",
+      "wave": "0...10...."
+    },
+    {
+      "name": "External APB PSEL",
+      "wave": "0........."
+    }
+  ]
+}

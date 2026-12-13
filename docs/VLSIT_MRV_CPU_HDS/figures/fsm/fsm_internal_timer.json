@@ -1,0 +1,103 @@
+{
+  "page_name": "FSM_INTERNAL_TIMER",
+  "out_name": "fsm_internal_timer.drawio",
+  "function": "Internal one-shot timer",
+  "initial": "ENUM_ST_TMR_IDLE",
+  "reset": {
+    "signal": "i_rst_n",
+    "active_level": "low"
+  },
+  "states": [
+    {
+      "name": "ENUM_ST_TMR_IDLE",
+      "conditional_exit": true,
+      "hold_conditions": [
+        "Disarmed"
+      ]
+    },
+    {
+      "name": "ENUM_ST_TMR_COUNT",
+      "conditional_exit": true,
+      "hold_conditions": [
+        "Count or hold"
+      ]
+    },
+    {
+      "name": "ENUM_ST_TMR_EXPIRE",
+      "conditional_exit": true,
+      "hold_conditions": [
+        "Expiry held"
+      ]
+    }
+  ],
+  "transitions": [
+    {
+      "src": "ENUM_ST_TMR_IDLE",
+      "dst": "ENUM_ST_TMR_IDLE",
+      "label": "Disarmed",
+      "route_type": "curved"
+    },
+    {
+      "src": "ENUM_ST_TMR_COUNT",
+      "dst": "ENUM_ST_TMR_COUNT",
+      "label": "Count or hold",
+      "route_type": "curved"
+    },
+    {
+      "src": "ENUM_ST_TMR_COUNT",
+      "dst": "ENUM_ST_TMR_EXPIRE",
+      "label": "Last prescaled tick",
+      "route_type": "straight"
+    },
+    {
+      "src": "ENUM_ST_TMR_EXPIRE",
+      "dst": "ENUM_ST_TMR_EXPIRE",
+      "label": "Expiry held",
+      "route_type": "curved"
+    }
+  ],
+  "condition_aliases": [
+    {
+      "label": "Disarmed",
+      "expression": "i_rst_n && !w_timer_write"
+    },
+    {
+      "label": "Count or hold",
+      "expression": "i_rst_n && !w_timer_write && !(w_tick && w_count_is_one)"
+    },
+    {
+      "label": "Last prescaled tick",
+      "expression": "i_rst_n && !w_timer_write && w_tick && w_count_is_one"
+    },
+    {
+      "label": "Expiry held",
+      "expression": "i_rst_n && !w_timer_write"
+    }
+  ],
+  "global_overrides": [
+    {
+      "id": "G1",
+      "source": "ANY STATE",
+      "destination": "ENUM_ST_TMR_IDLE",
+      "expression": "!i_rst_n",
+      "note": "Clear divider, count and expiry."
+    },
+    {
+      "id": "G2",
+      "source": "ANY STATE",
+      "destination": "ENUM_ST_TMR_COUNT",
+      "expression": "i_rst_n && w_timer_write && w_ticks_nonzero",
+      "note": "Load count and restart divider before applying a tick."
+    },
+    {
+      "id": "G3",
+      "source": "ANY STATE",
+      "destination": "ENUM_ST_TMR_IDLE",
+      "expression": "i_rst_n && w_timer_write && !w_ticks_nonzero",
+      "note": "Cancel and clear expiry before applying a tick."
+    }
+  ],
+  "layout": {
+    "margin": 150
+  }
+}

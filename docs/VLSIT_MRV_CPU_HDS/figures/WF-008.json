@@ -1,0 +1,61 @@
+{
+  "head": {
+    "text": "WF-008: APB error, precise CPU halt, reset recovery"
+  },
+  "config": {
+    "hscale": 2
+  },
+  "signal": [
+    {
+      "name": "i_clk",
+      "wave": "p............."
+    },
+    {
+      "name": "i_rst_n",
+      "wave": "1.........0.1."
+    },
+    {
+      "name": "o_psel",
+      "wave": "0.1...0......."
+    },
+    {
+      "name": "o_penable",
+      "wave": "0..1..0......."
+    },
+    {
+      "name": "i_pready",
+      "wave": "0....10......."
+    },
+    {
+      "name": "i_pslverr",
+      "wave": "x....1x......."
+    },
+    {
+      "name": "BIU error response",
+      "wave": "0.....10......"
+    },
+    {
+      "name": "o_fault",
+      "wave": "0......1...0.."
+    },
+    {
+      "name": "PC",
+      "wave": "=..........=..",
+      "data": [
+        "Faulting PC",
+        "Reset PC"
+      ]
+    },
+    {
+      "name": "Normal retire / rd write",
+      "wave": "0............."
+    },
+    {
+      "name": "o_imem_req",
+      "wave": "0...........1."
+    }
+  ],
+  "foot": {
+    "text": "Ready and PSLVERR sampled at E6. Core consumes BIU status at E7. Reset sampled at E11."
+  }
+}

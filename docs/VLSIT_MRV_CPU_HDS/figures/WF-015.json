@@ -1,0 +1,30 @@
+{
+  "head": {
+    "text": "IRQ pending when nesting budget exhausted; grant after unwind"
+  },
+  "config": {
+    "hscale": 2
+  },
+  "signal": [
+    {
+      "name": "i_clk",
+      "wave": "p........."
+    },
+    {
+      "name": "Raw IRQ pending",
+      "wave": "0..1....0."
+    },
+    {
+      "name": "Depth limit",
+      "wave": "0.1...0..."
+    },
+    {
+      "name": "IRQ admitted",
+      "wave": "0......10."
+    },
+    {
+      "name": "MRET / unwind",
+      "wave": "0....10..."
+    }
+  ]
+}

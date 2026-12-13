@@ -1,0 +1,82 @@
+{
+  "page_name": "FSM_IRQ_WINDOW",
+  "out_name": "fsm_irq_window.drawio",
+  "function": "Nested interrupt admission window",
+  "initial": "ENUM_ST_IRQ_THREAD",
+  "reset": {
+    "signal": "i_rst_n",
+    "active_level": "low"
+  },
+  "states": [
+    {
+      "name": "ENUM_ST_IRQ_THREAD",
+      "conditional_exit": true,
+      "hold_conditions": [
+        "Thread window unchanged"
+      ]
+    },
+    {
+      "name": "ENUM_ST_IRQ_HANDLER",
+      "conditional_exit": true,
+      "hold_conditions": [
+        "Hold or update handler window"
+      ]
+    }
+  ],
+  "transitions": [
+    {
+      "src": "ENUM_ST_IRQ_THREAD",
+      "dst": "ENUM_ST_IRQ_THREAD",
+      "label": "Thread window unchanged",
+      "route_type": "curved"
+    },
+    {
+      "src": "ENUM_ST_IRQ_THREAD",
+      "dst": "ENUM_ST_IRQ_HANDLER",
+      "label": "Open handler window",
+      "route_type": "curved"
+    },
+    {
+      "src": "ENUM_ST_IRQ_HANDLER",
+      "dst": "ENUM_ST_IRQ_HANDLER",
+      "label": "Hold or update handler window",
+      "route_type": "curved"
+    },
+    {
+      "src": "ENUM_ST_IRQ_HANDLER",
+      "dst": "ENUM_ST_IRQ_THREAD",
+      "label": "Restore thread window",
+      "route_type": "curved"
+    }
+  ],
+  "condition_aliases": [
+    {
+      "label": "Thread window unchanged",
+      "expression": "i_rst_n && !w_window_write_nonzero"
+    },
+    {
+      "label": "Open handler window",
+      "expression": "i_rst_n && w_window_write_nonzero"
+    },
+    {
+      "label": "Hold or update handler window",
+      "expression": "i_rst_n && !w_window_write_zero"
+    },
+    {
+      "label": "Restore thread window",
+      "expression": "i_rst_n && w_window_write_zero"
+    }
+  ],
+  "global_overrides": [
+    {
+      "id": "G1",
+      "source": "ANY STATE",
+      "destination": "ENUM_ST_IRQ_THREAD",
+      "expression": "!i_rst_n",
+      "note": "Clear the window, raw pending bits and synchronizer state."
+    }
+  ],
+  "layout": {
+    "margin": 150
+  }
+}

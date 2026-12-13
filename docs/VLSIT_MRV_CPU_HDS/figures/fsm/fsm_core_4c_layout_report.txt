@@ -1,0 +1,16 @@
+FSM: Core 4-cycle schedule (FETCH / DECODE / EXEC / COMMIT)
+STATES: 6, TRANSITIONS: 11
+GLOBAL CONTROLS: 2 (notation panel; exact guards in CONDITION_MAPPING)
+RESET ENTRY: 1, CONTINUATION ENTRIES: 0
+LAYOUT: flow-lr-snake-3-g180
+CROSSINGS: 0
+CONNECTOR CONFLICTS: 0 (minimum clearance 50 px)
+LABEL CONFLICTS: 0
+MAX LABEL DISTANCE: 60.0 px (maximum 120 px)
+NODE HITS: 0
+BENDS: 11
+MINIMUM GAP: 140.0 px (minimum 140 px)
+TEXT FIT: PASS (worst fill ratio 0.71)
+DISTRIBUTION: PASS (3 x-centers, 4 y-centers)
+PAGE: 971 x 727 px
+RESULT: PASS

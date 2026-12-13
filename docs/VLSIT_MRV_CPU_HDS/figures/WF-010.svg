@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1323" height="160" viewBox="0 0 1323 160" font-family="Helvetica,Arial,sans-serif">
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="12" y="20" font-size="14" font-weight="bold">Additional edge while an interrupt is pending</text>
+<line x1="167" y1="30" x2="167" y2="150" stroke="#ccc" stroke-dasharray="2,3"/>
+<line x1="271" y1="30" x2="271" y2="150" stroke="#ccc" stroke-dasharray="2,3"/>
+<line x1="375" y1="30" x2="375" y2="150" stroke="#ccc" stroke-dasharray="2,3"/>
+<line x1="479" y1="30" x2="479" y2="150" stroke="#ccc" stroke-dasharray="2,3"/>
+<line x1="583" y1="30" x2="583" y2="150" stroke="#ccc" stroke-dasharray="2,3"/>
+<line x1="687" y1="30" x2="687" y2="150" stroke="#ccc" stroke-dasharray="2,3"/>
+<line x1="791" y1="30" x2="791" y2="150" stroke="#ccc" stroke-dasharray="2,3"/>
+<line x1="895" y1="30" x2="895" y2="150" stroke="#ccc" stroke-dasharray="2,3"/>
+<line x1="999" y1="30" x2="999" y2="150" stroke="#ccc" stroke-dasharray="2,3"/>
+<line x1="1103" y1="30" x2="1103" y2="150" stroke="#ccc" stroke-dasharray="2,3"/>
+<line x1="1207" y1="30" x2="1207" y2="150" stroke="#ccc" stroke-dasharray="2,3"/>
+<line x1="1311" y1="30" x2="1311" y2="150" stroke="#ccc" stroke-dasharray="2,3"/>
+<text x="159" y="49" font-size="12" text-anchor="end">i_clk</text>
+<polyline points="167.0,51.0 167.0,33.0 219.0,33.0 219.0,51.0 271.0,51.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="271.0,51.0 271.0,33.0 323.0,33.0 323.0,51.0 375.0,51.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="375.0,51.0 375.0,33.0 427.0,33.0 427.0,51.0 479.0,51.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="479.0,51.0 479.0,33.0 531.0,33.0 531.0,51.0 583.0,51.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="583.0,51.0 583.0,33.0 635.0,33.0 635.0,51.0 687.0,51.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="687.0,51.0 687.0,33.0 739.0,33.0 739.0,51.0 791.0,51.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="791.0,51.0 791.0,33.0 843.0,33.0 843.0,51.0 895.0,51.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="895.0,51.0 895.0,33.0 947.0,33.0 947.0,51.0 999.0,51.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="999.0,51.0 999.0,33.0 1051.0,33.0 1051.0,51.0 1103.0,51.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="1103.0,51.0 1103.0,33.0 1155.0,33.0 1155.0,51.0 1207.0,51.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="1207.0,51.0 1207.0,33.0 1259.0,33.0 1259.0,51.0 1311.0,51.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<text x="159" y="79" font-size="12" text-anchor="end">Synchronized IRQ edge</text>
+<polyline points="167.0,81.0 271.0,81.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="271.0,81.0 375.0,81.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="375.0,81.0 375.0,63.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="375.0,63.0 479.0,63.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="479.0,63.0 479.0,81.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="479.0,81.0 583.0,81.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="583.0,81.0 687.0,81.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="687.0,81.0 687.0,63.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="687.0,63.0 791.0,63.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="791.0,63.0 791.0,81.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="791.0,81.0 895.0,81.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="895.0,81.0 999.0,81.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="999.0,81.0 1103.0,81.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="1103.0,81.0 1207.0,81.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="1207.0,81.0 1311.0,81.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<text x="159" y="109" font-size="12" text-anchor="end">Interrupt pending</text>
+<polyline points="167.0,111.0 271.0,111.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="271.0,111.0 375.0,111.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="375.0,111.0 479.0,111.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="479.0,111.0 479.0,93.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="479.0,93.0 583.0,93.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="583.0,93.0 687.0,93.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="687.0,93.0 791.0,93.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="791.0,93.0 895.0,93.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="895.0,93.0 999.0,93.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="999.0,93.0 999.0,111.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="999.0,111.0 1103.0,111.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="1103.0,111.0 1207.0,111.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="1207.0,111.0 1311.0,111.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<text x="159" y="139" font-size="12" text-anchor="end">IRQ entry</text>
+<polyline points="167.0,141.0 271.0,141.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="271.0,141.0 375.0,141.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="375.0,141.0 479.0,141.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="479.0,141.0 583.0,141.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="583.0,141.0 687.0,141.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="687.0,141.0 791.0,141.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="791.0,141.0 895.0,141.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="895.0,141.0 999.0,141.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="999.0,141.0 999.0,123.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="999.0,123.0 1103.0,123.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="1103.0,123.0 1103.0,141.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="1103.0,141.0 1207.0,141.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="1207.0,141.0 1311.0,141.0" stroke="#000" stroke-width="1.4" fill="none"/>
+</svg>

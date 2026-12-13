@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1290" height="460" viewBox="250 330 1290 460" font-family="Arial, Helvetica, sans-serif" font-size="18">
+<rect x="250" y="330" width="1290" height="460" fill="#FFFFFF"/>
+<rect x="460" y="360" width="880" height="300" fill="#FFFFFF" stroke="#000000" stroke-width="2"/>
+<rect x="540" y="500" width="320" height="80" fill="#FFFFFF" stroke="#000000" stroke-width="2"/>
+<text x="700" y="536" text-anchor="middle">u_core</text>
+<text x="700" y="558" text-anchor="middle">(m_vlsit_mrv_cpu_core)</text>
+<rect x="980" y="500" width="280" height="80" fill="#FFFFFF" stroke="#000000" stroke-width="2"/>
+<text x="1120" y="536" text-anchor="middle">u_biu</text>
+<text x="1120" y="558" text-anchor="middle">(m_vlsit_mrv_cpu_biu)</text>
+<text x="345" y="536" text-anchor="middle">IRQ</text>
+<text x="345" y="558" text-anchor="middle">i_interrupt</text>
+<text x="1318" y="401" text-anchor="end">MRV-CPU</text>
+<text x="1318" y="423" text-anchor="end">(m_vlsit_mrv_cpu)</text>
+<text x="900" y="526" text-anchor="middle">CBIU</text>
+<text x="1120" y="731" text-anchor="middle">APB</text>
+<text x="1120" y="753" text-anchor="middle">cmd/rsp</text>
+<text x="1450" y="536" text-anchor="middle">ROM</text>
+<text x="1450" y="558" text-anchor="middle">req / word</text>
+<text x="700" y="731" text-anchor="middle">FLT</text>
+<text x="700" y="753" text-anchor="middle">o_fault</text>
+<path d="M 1120 580 L 1120 710" fill="none" stroke="#000000" stroke-width="2.0"/>
+<polygon points="1120,710 1114,698 1126,698" fill="#000000" stroke="#000000" stroke-width="1"/>
+<path d="M 1390 540 L 1260 540" fill="none" stroke="#000000" stroke-width="2.0"/>
+<polygon points="1260,540 1272,534 1272,546" fill="#000000" stroke="#000000" stroke-width="1"/>
+<path d="M 700 580 L 700 710" fill="none" stroke="#000000" stroke-width="2.0"/>
+<polygon points="700,710 694,698 706,698" fill="#000000" stroke="#000000" stroke-width="1"/>
+<path d="M 410 540 L 540 540" fill="none" stroke="#000000" stroke-width="2.0"/>
+<polygon points="540,540 528,546 528,534" fill="#000000" stroke="#000000" stroke-width="1"/>
+<path d="M 860 540 L 980 540" fill="none" stroke="#000000" stroke-width="2.0"/>
+<polygon points="980,540 968,546 968,534" fill="#000000" stroke="#000000" stroke-width="1"/>
+</svg>

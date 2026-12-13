@@ -1,0 +1,122 @@
+{
+  "page_name": "BLOCK_DIAGRAM",
+  "out_name": "logic_biu.drawio",
+  "layout": {
+    "gap_h": 120,
+    "gap_v": 100,
+    "margin": 60,
+    "block_h": 60
+  },
+  "top": {
+    "frame_label": [
+      "APB",
+      "(m_vlsit_mrv_cpu_biu)"
+    ],
+    "block_label": [
+      "APB",
+      "(m_vlsit_mrv_cpu_biu)"
+    ],
+    "block_row": [
+      "APB (m_vlsit_mrv_cpu_biu)",
+      "Capture one memory command and drive stable APB setup and access signals. Detect qualified completion; return read data and error once through the selected handoff.",
+      "Module architecture and TOP \u00a7\u00a75, 10 and 14.2"
+    ]
+  },
+  "frame_row": [
+    "APB frame",
+    "Capture one memory command and drive stable APB setup and access signals. Detect qualified completion; return read data and error once through the selected handoff.",
+    "Module architecture and TOP \u00a7\u00a75, 10 and 14.2"
+  ],
+  "frame_interfaces": [
+    "IN",
+    "OUT"
+  ],
+  "blocks": [
+    {
+      "key": "A",
+      "label": [
+        "Capture and phase",
+        "(function)"
+      ],
+      "row": 0,
+      "col": 0,
+      "width": 200,
+      "block_type": "function",
+      "row_name": "Capture and phase",
+      "function": "Capture one memory command and drive stable APB setup and access signals.",
+      "source": "Module architecture and TOP \u00a7\u00a75, 10 and 14.2"
+    },
+    {
+      "key": "B",
+      "label": [
+        "Response handoff",
+        "(function)"
+      ],
+      "row": 0,
+      "col": 1,
+      "width": 200,
+      "block_type": "function",
+      "row_name": "Response handoff",
+      "function": "Detect qualified completion; return read data and error once through the selected handoff.",
+      "source": "Module architecture and TOP \u00a7\u00a75, 10 and 14.2"
+    }
+  ],
+  "connectors": [
+    {
+      "id": "DAT",
+      "src": "A",
+      "src_side": "R",
+      "dst": "B",
+      "dst_side": "L"
+    }
+  ],
+  "externals": [
+    {
+      "id": "IN",
+      "block": "A",
+      "side": "L",
+      "dir": "in",
+      "pos": 0,
+      "text": [
+        "IN",
+        "Input"
+      ]
+    },
+    {
+      "id": "OUT",
+      "block": "B",
+      "side": "B",
+      "dir": "out",
+      "pos": 0,
+      "text": [
+        "OUT",
+        "Result"
+      ]
+    }
+  ],
+  "interfaces": [
+    {
+      "id": "IN",
+      "name": "Input",
+      "category": "custom",
+      "active": "Parent -> Capture and phase",
+      "signals": "Address, direction, write data and ready"
+    },
+    {
+      "id": "DAT",
+      "name": "Internal data/control",
+      "category": "custom",
+      "active": "Capture and phase -> Response handoff",
+      "signals": "Active command and completion metadata"
+    },
+    {
+      "id": "OUT",
+      "name": "Output",
+      "category": "custom",
+      "active": "Response handoff -> Parent",
+      "signals": "APB command pins and CPU completion/status"
+    }
+  ],
+  "legend_note": "Dashed blocks represent logic functions within this module. The source tables list signals and responsibilities.",
+  "library_sha256": "15DFB183E267D2A94F8CAB316E01EB3D2E9D2F9C006DC816790A394F4123506C"
+}

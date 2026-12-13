@@ -1,0 +1,1 @@
+{"head":{"text":"Redirect abandons the old ROM response"},"config":{"hscale":2},"signal":[{"name":"i_clk","wave":"p........"},{"name":"Redirect","wave":"0..10...."},{"name":"Old response valid","wave":"0...10..."},{"name":"Accept old response","wave":"0........"},{"name":"New response valid","wave":"0......10"},{"name":"Accept new response","wave":"0.......1"}]}

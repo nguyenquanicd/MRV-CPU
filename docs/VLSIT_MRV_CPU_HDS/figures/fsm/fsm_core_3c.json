@@ -1,0 +1,168 @@
+{
+  "page_name": "FSM_CORE_3C",
+  "out_name": "fsm_core_3c.drawio",
+  "function": "Core 3-cycle schedule (FETCH / DECODE / XCOMMIT)",
+  "initial": "ENUM_ST_FETCH",
+  "reset": {
+    "signal": "i_rst_n",
+    "active_level": "low"
+  },
+  "states": [
+    {
+      "name": "ENUM_ST_FETCH",
+      "conditional_exit": true,
+      "hold_conditions": [
+        "IRQ or BIU fetch wait"
+      ]
+    },
+    {
+      "name": "ENUM_ST_DECODE",
+      "conditional_exit": false,
+      "hold_conditions": []
+    },
+    {
+      "name": "ENUM_ST_XCOMMIT",
+      "conditional_exit": true,
+      "hold_conditions": [
+        "APB wait"
+      ]
+    },
+    {
+      "name": "ENUM_ST_FAULT",
+      "conditional_exit": true,
+      "hold_conditions": [
+        "Hold fault"
+      ]
+    },
+    {
+      "name": "ENUM_ST_WFI",
+      "conditional_exit": true,
+      "hold_conditions": [
+        "Wait for wake"
+      ]
+    }
+  ],
+  "transitions": [
+    {
+      "src": "ENUM_ST_FETCH",
+      "dst": "ENUM_ST_FETCH",
+      "label": "IRQ or BIU fetch wait",
+      "route_type": "curved"
+    },
+    {
+      "src": "ENUM_ST_FETCH",
+      "dst": "ENUM_ST_DECODE",
+      "label": "Instruction accepted",
+      "route_type": "straight"
+    },
+    {
+      "src": "ENUM_ST_DECODE",
+      "dst": "ENUM_ST_XCOMMIT",
+      "label": "Decode captured",
+      "route_type": "straight"
+    },
+    {
+      "src": "ENUM_ST_XCOMMIT",
+      "dst": "ENUM_ST_XCOMMIT",
+      "label": "APB wait",
+      "route_type": "curved"
+    },
+    {
+      "src": "ENUM_ST_XCOMMIT",
+      "dst": "ENUM_ST_FETCH",
+      "label": "Normal retire",
+      "route_type": "curved"
+    },
+    {
+      "src": "ENUM_ST_FAULT",
+      "dst": "ENUM_ST_FAULT",
+      "label": "Hold fault",
+      "route_type": "curved"
+    },
+    {
+      "src": "ENUM_ST_XCOMMIT",
+      "dst": "ENUM_ST_FAULT",
+      "label": "BIU error: halt",
+      "route_type": "straight"
+    },
+    {
+      "src": "ENUM_ST_XCOMMIT",
+      "dst": "ENUM_ST_WFI",
+      "label": "Retire WFI and park",
+      "route_type": "straight"
+    },
+    {
+      "src": "ENUM_ST_WFI",
+      "dst": "ENUM_ST_WFI",
+      "label": "Wait for wake",
+      "route_type": "curved"
+    },
+    {
+      "src": "ENUM_ST_WFI",
+      "dst": "ENUM_ST_FETCH",
+      "label": "Wake at next PC",
+      "route_type": "curved"
+    }
+  ],
+  "condition_aliases": [
+    {
+      "label": "IRQ or BIU fetch wait",
+      "expression": "i_rst_n && (w_irq_take || !w_biu_inst_valid)"
+    },
+    {
+      "label": "Instruction accepted",
+      "expression": "i_rst_n && !w_irq_take && w_biu_inst_valid"
+    },
+    {
+      "label": "Decode captured",
+      "expression": "i_rst_n"
+    },
+    {
+      "label": "APB wait",
+      "expression": "i_rst_n && w_mem && !w_biu_done"
+    },
+    {
+      "label": "Normal retire",
+      "expression": "i_rst_n && (!w_mem || (w_biu_done && !w_biu_err)) && !w_wfi_park && !w_sync_trap"
+    },
+    {
+      "label": "Hold fault",
+      "expression": "i_rst_n"
+    },
+    {
+      "label": "BIU error: halt",
+      "expression": "i_rst_n && reg_state == ENUM_ST_XCOMMIT && w_mem && w_biu_done && w_biu_err"
+    },
+    {
+      "label": "Retire WFI and park",
+      "expression": "i_rst_n && w_is_wfi && !w_local_wake && !w_sync_trap"
+    },
+    {
+      "label": "Wait for wake",
+      "expression": "i_rst_n && !w_local_wake"
+    },
+    {
+      "label": "Wake at next PC",
+      "expression": "i_rst_n && w_local_wake"
+    }
+  ],
+  "global_overrides": [
+    {
+      "id": "G1",
+      "source": "ANY STATE",
+      "destination": "ENUM_ST_FETCH",
+      "expression": "!i_rst_n",
+      "note": "Synchronous at the rising edge; priority over all other actions."
+    },
+    {
+      "id": "G2",
+      "source": "ACTIVE INSTRUCTION",
+      "destination": "ENUM_ST_FETCH",
+      "expression": "i_rst_n && w_sync_trap && !w_biu_fault",
+      "note": "Take the synchronous machine trap without normal retire. Reset and matched APB fatal error retain priority."
+    }
+  ],
+  "layout": {
+    "margin": 150
+  }
+}

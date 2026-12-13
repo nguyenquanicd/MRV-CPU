@@ -1,5 +1,7 @@
 # Single-cycle and multi-cycle timing comparison
 
+This page records the shared configurable baseline at `19ceee0`. Run its original commands in a checkout of that revision. The current three-variant repo uses `python scripts/measure.py --out build/metrics` to reproduce the baseline and measure the independent variants using matching options.
+
 The same `m_vlsit_mrv_cpu` elaborates as one CPU in either mode. `PARA_MULTI_CYCLE=0` uses the combinational execution path. `PARA_MULTI_CYCLE=1` registers the instruction and intermediate data between Fetch, Decode, Execute, and Complete.
 
 | Registers | Mode | Logic levels | Generic cells | Longest path endpoints |

@@ -1,0 +1,16 @@
+FSM: Core 2-cycle schedule (FDEC / XCOMMIT)
+STATES: 4, TRANSITIONS: 9
+GLOBAL CONTROLS: 2 (notation panel; exact guards in CONDITION_MAPPING)
+RESET ENTRY: 1, CONTINUATION ENTRIES: 0
+LAYOUT: flow-tb-snake-3-g180
+CROSSINGS: 0
+CONNECTOR CONFLICTS: 0 (minimum clearance 50 px)
+LABEL CONFLICTS: 0
+MAX LABEL DISTANCE: 80.0 px (maximum 120 px)
+NODE HITS: 0
+BENDS: 12
+MINIMUM GAP: 140.0 px (minimum 140 px)
+TEXT FIT: PASS (worst fill ratio 0.71)
+DISTRIBUTION: PASS (3 x-centers, 3 y-centers)
+PAGE: 545 x 653 px
+RESULT: PASS

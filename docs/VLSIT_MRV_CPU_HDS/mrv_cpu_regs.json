@@ -1,0 +1,88 @@
+{
+  "module": "m_vlsit_csr_mrv_cpu",
+  "prefix": "mrv",
+  "ip_version": {
+    "major": 1,
+    "minor": 0
+  },
+  "event_sideband": 1,
+  "registers": [
+    {
+      "name": "mrv_version",
+      "offset": "0x0",
+      "description": "Map version register. Identifies the integration register interface.",
+      "fields": [
+        {
+          "name": "ver_major",
+          "bits": "[31:16]",
+          "type": "ro",
+          "reset": "0x1",
+          "description": "Major version of the processor integration register map.\n\nUsage: Read once at boot to identify the map.\n\nValues:\n0x1 configured version (reset value).\n\nUnit: none.\n\nLimits: 16-bit unsigned value."
+        },
+        {
+          "name": "ver_minor",
+          "bits": "[15:0]",
+          "type": "ro",
+          "reset": "0x0",
+          "description": "Minor version of the processor integration register map.\n\nUsage: Read once at boot to identify the map.\n\nValues:\n0x0 configured version (reset value).\n\nUnit: none.\n\nLimits: 16-bit unsigned value."
+        }
+      ]
+    },
+    {
+      "name": "mrv_tmr_cmd",
+      "offset": "0x4",
+      "description": "Timer command register. A completed write starts or cancels the one-shot.",
+      "fields": [
+        {
+          "name": "ticks",
+          "bits": "[31:0]",
+          "type": "wo",
+          "reset": "0x0",
+          "description": "Timer tick command consumed once on a qualified write.\n\nUsage: Only the low PARA_TIMER_W bits load the timer. An effective zero cancels. Hardware clears the request after consumption.\n\nValues:\n0x0 cancel (reset value);\n0x1 to 0xFFFFFFFF restart up to the implemented width; values with only ignored bits set cancel.\n\nUnit: prescaled ticks.\n\nLimits: 32-bit command field, with the implemented width set by PARA_TIMER_W."
+        }
+      ]
+    },
+    {
+      "name": "mrv_tmr_stat",
+      "offset": "0x8",
+      "description": "Timer state register. Reports activity and sticky expiry.",
+      "fields": [
+        {
+          "name": "expired",
+          "bits": "[0]",
+          "type": "ro",
+          "reset": "0x0",
+          "description": "Sticky timer expired flag stored by the one-shot timer.\n\nUsage: Poll this flag or acknowledge it by reload or cancel.\n\nValues:\n0x0 no expiry (reset value);\n0x1 one-shot expired.\n\nUnit: none.\n\nLimits: One bit."
+        },
+        {
+          "name": "busy",
+          "bits": "[1]",
+          "type": "ro",
+          "reset": "0x0",
+          "description": "Timer active status while waiting for the programmed deadline.\n\nUsage: Read to see whether the one-shot is currently counting.\n\nValues:\n0x0 idle or expired (reset value);\n0x1 running.\n\nUnit: none.\n\nLimits: One bit."
+        }
+      ]
+    },
+    {
+      "name": "mrv_irq_window",
+      "offset": "0xC",
+      "description": "IRQ admission window register. Provides the firmware nesting window.",
+      "fields": [
+        {
+          "name": "prio",
+          "bits": "[3:0]",
+          "type": "rw",
+          "reset": "0x0",
+          "description": "Active priority floor used for local interrupt admission.\n\nUsage: Write with global MIE clear before enabling nesting, and restore on unwind.\n\nValues:\n0x0 thread floor (reset value);\n0x1 to 0x9 active priority floor.\n\nUnit: priority level.\n\nLimits: Values above the implemented source priority are disallowed."
+        },
+        {
+          "name": "depth",
+          "bits": "[6:4]",
+          "type": "rw",
+          "reset": "0x0",
+          "description": "Number of active handler frames used to limit nested admission.\n\nUsage: Write with global MIE clear after context save, and restore before MRET.\n\nValues:\n0x0 thread depth (reset value);\n0x1 to 0x4 handler depth.\n\nUnit: frames.\n\nLimits: Bounded by PARA_IRQ_NEST_DEPTH."
+        }
+      ]
+    }
+  ]
+}

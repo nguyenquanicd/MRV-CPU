@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="730" height="801.299" viewBox="10 30 730 801.299" font-family="Arial, Helvetica, sans-serif" font-size="18">
+<rect x="10" y="30" width="730" height="801.299" fill="#FFFFFF"/>
+<ellipse cx="600" cy="190" rx="110" ry="30" fill="#FFFFFF" stroke="#000000" stroke-width="2"/>
+<text x="600" y="197" text-anchor="middle">ENUM_ST_TMR_IDLE</text>
+<ellipse cx="275" cy="190" rx="115" ry="30" fill="#FFFFFF" stroke="#000000" stroke-width="2"/>
+<text x="275" y="197" text-anchor="middle">ENUM_ST_TMR_COUNT</text>
+<ellipse cx="435" cy="390" rx="120" ry="30" fill="#FFFFFF" stroke="#000000" stroke-width="2"/>
+<text x="435" y="397" text-anchor="middle">ENUM_ST_TMR_EXPIRE</text>
+<rect x="40" y="563.299" width="588" height="238" fill="#FFFFFF" stroke="#000000" stroke-width="2"/>
+<text x="44" y="623.299" text-anchor="start">GLOBAL NEXT-STATE CONTROL</text>
+<text x="44" y="645.299" text-anchor="start">G1  ANY STATE -&gt; ENUM_ST_TMR_IDLE</text>
+<text x="44" y="667.299" text-anchor="start">G2  ANY STATE -&gt; ENUM_ST_TMR_COUNT</text>
+<text x="44" y="689.299" text-anchor="start">G3  ANY STATE -&gt; ENUM_ST_TMR_IDLE</text>
+<text x="44" y="711.299" text-anchor="start">Clear divider, count and expiry.</text>
+<text x="44" y="733.299" text-anchor="start">Load count and restart divider before applying a tick.</text>
+<text x="44" y="755.299" text-anchor="start">Cancel and clear expiry before applying a tick.</text>
+<path d="M 600 60 L 600 62.4161 L 600 65.4398 L 600 68.9844 L 600 72.963 L 600 77.2888 L 600 81.875 L 600 86.6348 L 600 91.4815 L 600 96.3281 L 600 101.088 L 600 105.674 L 600 110 L 600 114.326 L 600 118.912 L 600 123.672 L 600 128.519 L 600 133.365 L 600 138.125 L 600 142.711 L 600 147.037 L 600 151.016 L 600 154.56 L 600 157.584 L 600 160" fill="none" stroke="#000000" stroke-width="2.0"/>
+<polygon points="600,160 594,148 606,148" fill="#000000" stroke="#000000" stroke-width="1"/>
+<rect x="521.75" y="96" width="156.5" height="28" fill="#FFFFFF" stroke="none"/>
+<text x="600" y="117" text-anchor="middle">i_rst_n == 1'b0</text>
+<path d="M 298.494 219.367 L 411.466 360.583" fill="none" stroke="#000000" stroke-width="2.0"/>
+<polygon points="411.466,360.583 399.285,354.96 408.655,347.464" fill="#000000" stroke="#000000" stroke-width="1"/>
+<rect x="256.93" y="275.975" width="196.1" height="28" fill="#FFFFFF" stroke="none"/>
+<text x="354.98" y="296.975" text-anchor="middle">Last prescaled tick</text>
+<path d="M 188.75 170.157 L 188.53 166.028 L 187.951 160.508 L 187.133 153.875 L 186.194 146.407 L 185.256 138.382 L 184.438 130.078 L 183.859 121.775 L 183.639 113.75 L 183.898 106.282 L 184.757 99.6485 L 186.334 94.1284 L 188.75 90 L 192.304 86.9697 L 197.056 84.5472 L 202.766 82.7154 L 209.194 81.4573 L 216.102 80.7558 L 223.25 80.594 L 230.398 80.9547 L 237.306 81.8209 L 243.734 83.1756 L 249.444 85.0017 L 254.196 87.2822 L 257.75 90 L 260.166 93.6228 L 261.743 98.4668 L 262.602 104.288 L 262.861 110.841 L 262.641 117.883 L 262.062 125.17 L 261.244 132.456 L 260.306 139.498 L 259.367 146.052 L 258.549 151.873 L 257.97 156.717 L 257.75 160.339" fill="none" stroke="#000000" stroke-width="2.0"/>
+<polygon points="257.75,160.339 252.487,147.998 264.465,148.724" fill="#000000" stroke="#000000" stroke-width="1"/>
+<rect x="149.96" y="66.7058" width="136.7" height="28" fill="#FFFFFF" stroke="none"/>
+<text x="218.31" y="87.7058" text-anchor="middle">Count or hold</text>
+<path d="M 345 409.843 L 344.771 413.972 L 344.167 419.492 L 343.312 426.125 L 342.333 433.593 L 341.354 441.618 L 340.5 449.922 L 339.896 458.225 L 339.667 466.25 L 339.938 473.718 L 340.833 480.351 L 342.479 485.872 L 345 490 L 348.708 493.03 L 353.667 495.453 L 359.625 497.285 L 366.333 498.543 L 373.542 499.244 L 381 499.406 L 388.458 499.045 L 395.667 498.179 L 402.375 496.824 L 408.333 494.998 L 413.292 492.718 L 417 490 L 419.521 486.377 L 421.167 481.533 L 422.062 475.712 L 422.333 469.159 L 422.104 462.117 L 421.5 454.83 L 420.646 447.544 L 419.667 440.502 L 418.688 433.948 L 417.833 428.127 L 417.229 423.283 L 417 419.661" fill="none" stroke="#000000" stroke-width="2.0"/>
+<polygon points="417,419.661 423.746,431.258 411.77,432.015" fill="#000000" stroke="#000000" stroke-width="1"/>
+<rect x="317.618" y="485.299" width="116.9" height="28" fill="#FFFFFF" stroke="none"/>
+<text x="376.068" y="506.299" text-anchor="middle">Expiry held</text>
+<path d="M 517.5 209.843 L 517.29 213.972 L 516.736 219.492 L 515.953 226.125 L 515.056 233.593 L 514.158 241.618 L 513.375 249.922 L 512.821 258.225 L 512.611 266.25 L 512.859 273.718 L 513.681 280.351 L 515.189 285.872 L 517.5 290 L 520.899 293.03 L 525.444 295.453 L 530.906 297.285 L 537.056 298.543 L 543.663 299.244 L 550.5 299.406 L 557.337 299.045 L 563.944 298.179 L 570.094 296.824 L 575.556 294.998 L 580.101 292.718 L 583.5 290 L 585.811 286.377 L 587.319 281.533 L 588.141 275.712 L 588.389 269.159 L 588.179 262.117 L 587.625 254.83 L 586.842 247.544 L 585.944 240.502 L 585.047 233.948 L 584.264 228.127 L 583.71 223.283 L 583.5 219.661" fill="none" stroke="#000000" stroke-width="2.0"/>
+<polygon points="583.5,219.661 590.185,231.293 578.205,231.988" fill="#000000" stroke="#000000" stroke-width="1"/>
+<rect x="501.952" y="285.289" width="87.2" height="28" fill="#FFFFFF" stroke="none"/>
+<text x="545.552" y="306.289" text-anchor="middle">Disarmed</text>
+</svg>

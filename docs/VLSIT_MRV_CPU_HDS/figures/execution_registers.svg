@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 514" role="img" aria-labelledby="title desc">
+<title id="title">MRV-CPU execution register locations</title><desc id="desc">Four selectable execution schedules. Blue markers show CPU payload register boundaries between stages. Each row ends in architectural commit.</desc>
+<rect width="1140" height="514" fill="#ffffff"/>
+<style>text{font-family:Arial,sans-serif;fill:#142138}.mode,.stage{font-size:18px;font-weight:bold}.note{font-size:16px}.reg{font-size:16px;font-weight:bold;fill:#174d9b}</style>
+<text x="24" y="40" class="mode" text-anchor="start">MRV-CPU: execution stage registers by configuration</text>
+<text x="24" y="69" class="note" text-anchor="start">Combinational ROM and no APB waits shown. Each row ends at the architectural commit edge.</text>
+<text x="24" y="133" class="mode" text-anchor="start">CFG-S1</text>
+<text x="24" y="157" class="note" text-anchor="start">1 base cycle</text>
+<rect x="198" y="110" width="350" height="55" rx="6" fill="#edf2f8" stroke="#4c6686"/>
+<text x="373.0" y="132" class="stage" text-anchor="middle">Fetch + Decode</text>
+<text x="373.0" y="154" class="stage" text-anchor="middle">Execute + Commit</text>
+<path d="M548 137 H565 M565 123 v28" stroke="#314763" stroke-width="3"/>
+<text x="574" y="143" class="note" text-anchor="start">Commit</text>
+<text x="24" y="219" class="mode" text-anchor="start">CFG-M2</text>
+<text x="24" y="243" class="note" text-anchor="start">2 base cycles</text>
+<rect x="198" y="196" width="169" height="55" rx="6" fill="#edf2f8" stroke="#4c6686"/>
+<text x="282.5" y="229" class="stage" text-anchor="middle">Fetch + Decode</text>
+<path d="M367 223 H401" stroke="#4c6686" stroke-width="2"/><rect x="379" y="193" width="10" height="61" rx="2" fill="#2463b5"/>
+<text x="384" y="187" class="reg" text-anchor="middle">D/X</text>
+<rect x="401" y="196" width="169" height="55" rx="6" fill="#edf2f8" stroke="#4c6686"/>
+<text x="485.5" y="229" class="stage" text-anchor="middle">Execute + Commit</text>
+<path d="M570 223 H587 M587 209 v28" stroke="#314763" stroke-width="3"/>
+<text x="596" y="229" class="note" text-anchor="start">Commit</text>
+<text x="24" y="305" class="mode" text-anchor="start">CFG-M3</text>
+<text x="24" y="329" class="note" text-anchor="start">3 base cycles</text>
+<rect x="198" y="282" width="169" height="55" rx="6" fill="#edf2f8" stroke="#4c6686"/>
+<text x="282.5" y="315" class="stage" text-anchor="middle">Fetch</text>
+<path d="M367 309 H401" stroke="#4c6686" stroke-width="2"/><rect x="379" y="279" width="10" height="61" rx="2" fill="#2463b5"/>
+<text x="384" y="273" class="reg" text-anchor="middle">F/D</text>
+<rect x="401" y="282" width="169" height="55" rx="6" fill="#edf2f8" stroke="#4c6686"/>
+<text x="485.5" y="315" class="stage" text-anchor="middle">Decode</text>
+<path d="M570 309 H604" stroke="#4c6686" stroke-width="2"/><rect x="582" y="279" width="10" height="61" rx="2" fill="#2463b5"/>
+<text x="587" y="273" class="reg" text-anchor="middle">D/X</text>
+<rect x="604" y="282" width="169" height="55" rx="6" fill="#edf2f8" stroke="#4c6686"/>
+<text x="688.5" y="315" class="stage" text-anchor="middle">Execute + Commit</text>
+<path d="M773 309 H790 M790 295 v28" stroke="#314763" stroke-width="3"/>
+<text x="799" y="315" class="note" text-anchor="start">Commit</text>
+<text x="24" y="391" class="mode" text-anchor="start">CFG-M4</text>
+<text x="24" y="415" class="note" text-anchor="start">4 base cycles</text>
+<rect x="198" y="368" width="169" height="55" rx="6" fill="#edf2f8" stroke="#4c6686"/>
+<text x="282.5" y="401" class="stage" text-anchor="middle">Fetch</text>
+<path d="M367 395 H401" stroke="#4c6686" stroke-width="2"/><rect x="379" y="365" width="10" height="61" rx="2" fill="#2463b5"/>
+<text x="384" y="359" class="reg" text-anchor="middle">F/D</text>
+<rect x="401" y="368" width="169" height="55" rx="6" fill="#edf2f8" stroke="#4c6686"/>
+<text x="485.5" y="401" class="stage" text-anchor="middle">Decode</text>
+<path d="M570 395 H604" stroke="#4c6686" stroke-width="2"/><rect x="582" y="365" width="10" height="61" rx="2" fill="#2463b5"/>
+<text x="587" y="359" class="reg" text-anchor="middle">D/X</text>
+<rect x="604" y="368" width="169" height="55" rx="6" fill="#edf2f8" stroke="#4c6686"/>
+<text x="688.5" y="401" class="stage" text-anchor="middle">Execute</text>
+<path d="M773 395 H807" stroke="#4c6686" stroke-width="2"/><rect x="785" y="365" width="10" height="61" rx="2" fill="#2463b5"/>
+<text x="790" y="359" class="reg" text-anchor="middle">X/C</text>
+<rect x="807" y="368" width="169" height="55" rx="6" fill="#edf2f8" stroke="#4c6686"/>
+<text x="891.5" y="401" class="stage" text-anchor="middle">Commit</text>
+<path d="M976 395 H993 M993 381 v28" stroke="#314763" stroke-width="3"/>
+<text x="1002" y="401" class="note" text-anchor="start">Commit</text>
+<text x="24" y="480" class="note" text-anchor="start">Blue F/D, D/X and X/C: payload registers. ROM macro response and APB handoff registers are separate.</text>
+</svg>

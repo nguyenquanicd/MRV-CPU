@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FSM: Core 3-cycle schedule (FETCH / DECODE / XCOMMIT)</title>
+  <style>body{font:16px system-ui,sans-serif;max-width:1100px;margin:2rem auto;padding:0 1rem;color:#111}svg{max-width:100%;height:auto}a{color:#1457a6}</style>
+</head>
+<body>
+  <h1>FSM: Core 3-cycle schedule (FETCH / DECODE / XCOMMIT)</h1>
+  <p>Initial state: <code>ENUM_ST_FETCH</code></p>
+  <p>Reset entry: <code>i_rst_n</code> active-low.</p>
+  <figure><svg xmlns="http://www.w3.org/2000/svg" width="1187.44" height="855" viewBox="0.564721 36.5 1187.44 855" font-family="Arial, Helvetica, sans-serif" font-size="18">
+<rect x="0.564721" y="36.5" width="1187.44" height="855" fill="#FFFFFF"/>
+<ellipse cx="250" cy="190" rx="90" ry="30" fill="#FFFFFF" stroke="#000000" stroke-width="2"/>
+<text x="250" y="197" text-anchor="middle">ENUM_ST_FETCH</text>
+<ellipse cx="585" cy="190" rx="95" ry="30" fill="#FFFFFF" stroke="#000000" stroke-width="2"/>
+<text x="585" y="197" text-anchor="middle">ENUM_ST_DECODE</text>
+<ellipse cx="585" cy="430" rx="105" ry="30" fill="#FFFFFF" stroke="#000000" stroke-width="2"/>
+<text x="585" y="437" text-anchor="middle">ENUM_ST_XCOMMIT</text>
+<ellipse cx="250" cy="350" rx="90" ry="30" fill="#FFFFFF" stroke="#000000" stroke-width="2"/>
+<text x="250" y="357" text-anchor="middle">ENUM_ST_FAULT</text>
+<ellipse cx="250" cy="510" rx="75" ry="30" fill="#FFFFFF" stroke="#000000" stroke-width="2"/>
+<text x="250" y="517" text-anchor="middle">ENUM_ST_WFI</text>
+<rect x="40" y="683.5" width="1118" height="178" fill="#FFFFFF" stroke="#000000" stroke-width="2"/>
+<text x="44" y="735.5" text-anchor="start">GLOBAL NEXT-STATE CONTROL</text>
+<text x="44" y="757.5" text-anchor="start">G1  ANY STATE -&gt; ENUM_ST_FETCH</text>
+<text x="44" y="779.5" text-anchor="start">G2  ACTIVE INSTRUCTION -&gt; ENUM_ST_FETCH</text>
+<text x="44" y="801.5" text-anchor="start">Synchronous at the rising edge; priority over all other actions.</text>
+<text x="44" y="823.5" text-anchor="start">Take the synchronous machine trap without normal retire. Reset and matched APB fatal error retain priority.</text>
+<path d="M 60 190 L 62.4156 190.006 L 65.4379 190.021 L 68.9806 190.042 L 72.957 190.067 L 77.2806 190.091 L 81.8649 190.112 L 86.6234 190.128 L 91.4695 190.133 L 96.3167 190.126 L 101.079 190.104 L 105.669 190.063 L 110 190 L 114.334 189.907 L 118.932 189.783 L 123.705 189.635 L 128.567 189.467 L 133.429 189.287 L 138.206 189.101 L 142.809 188.914 L 147.151 188.734 L 151.145 188.566 L 154.703 188.418 L 157.738 188.294 L 160.162 188.201" fill="none" stroke="#000000" stroke-width="2.0"/>
+<polygon points="160.162,188.201 148.4,194.655 147.942,182.664" fill="#000000" stroke="#000000" stroke-width="1"/>
+<rect x="30.5647" y="116.012" width="156.5" height="28" fill="#FFFFFF" stroke="none"/>
+<text x="108.815" y="137.012" text-anchor="middle">i_rst_n == 1'b0</text>
+<path d="M 562.137 400.72 L 557.985 394.231 L 553.152 385.784 L 547.654 375.733 L 541.506 364.431 L 534.724 352.23 L 527.323 339.483 L 519.318 326.542 L 510.725 313.761 L 501.559 301.492 L 491.836 290.088 L 481.57 279.901 L 470.778 271.285 L 458.625 263.885 L 444.564 257.092 L 429.04 250.873 L 412.498 245.198 L 395.383 240.035 L 378.141 235.353 L 361.215 231.12 L 345.052 227.305 L 330.096 223.877 L 316.793 220.805 L 305.587 218.056 L 296.923 215.6" fill="none" stroke="#000000" stroke-width="2.0"/>
+<polygon points="296.923,215.6 310.105,213.1 306.832,224.645" fill="#000000" stroke="#000000" stroke-width="1"/>
+<rect x="381.885" y="268.193" width="136.7" height="28" fill="#FFFFFF" stroke="none"/>
+<text x="450.235" y="289.193" text-anchor="middle">Normal retire</text>
+<path d="M 530.603 455.66 L 314.397 494.622" fill="none" stroke="#000000" stroke-width="2.0"/>
+<polygon points="314.397,494.622 325.142,486.589 327.271,498.398" fill="#000000" stroke="#000000" stroke-width="1"/>
+<rect x="360.428" y="474.98" width="196.1" height="28" fill="#FFFFFF" stroke="none"/>
+<text x="458.478" y="495.98" text-anchor="middle">Retire WFI and park</text>
+<path d="M 510.814 408.77 L 323.162 367.472" fill="none" stroke="#000000" stroke-width="2.0"/>
+<polygon points="323.162,367.472 336.171,364.191 333.592,375.911" fill="#000000" stroke="#000000" stroke-width="1"/>
+<rect x="306.291" y="387.458" width="156.5" height="28" fill="#FFFFFF" stroke="none"/>
+<text x="384.541" y="408.458" text-anchor="middle">BIU error: halt</text>
+<path d="M 328.547 175.355 L 490 190" fill="none" stroke="#000000" stroke-width="2.0"/>
+<polygon points="490,190 477.507,194.891 478.591,182.94" fill="#000000" stroke="#000000" stroke-width="1"/>
+<rect x="311.694" y="108.923" width="206" height="28" fill="#FFFFFF" stroke="none"/>
+<text x="414.694" y="129.923" text-anchor="middle">Instruction accepted</text>
+<path d="M 201.169 487.23 L 198.438 480.635 L 194.576 472.377 L 189.845 462.695 L 184.506 451.827 L 178.821 440.011 L 173.05 427.487 L 167.457 414.493 L 162.301 401.267 L 157.845 388.048 L 154.35 375.074 L 152.077 362.585 L 151.289 350.818 L 152.162 339.068 L 154.524 326.624 L 158.112 313.721 L 162.663 300.592 L 167.913 287.469 L 173.6 274.587 L 179.46 262.179 L 185.23 250.477 L 190.647 239.716 L 195.447 230.128 L 199.368 221.948 L 202.146 215.408" fill="none" stroke="#000000" stroke-width="2.0"/>
+<polygon points="202.146,215.408 202.977,228.799 191.932,224.107" fill="#000000" stroke="#000000" stroke-width="1"/>
+<rect x="62.6103" y="386.273" width="156.5" height="28" fill="#FFFFFF" stroke="none"/>
+<text x="140.86" y="407.273" text-anchor="middle">Wake at next PC</text>
+<path d="M 585 220 L 616.03 401.34" fill="none" stroke="#000000" stroke-width="2.0"/>
+<polygon points="616.03,401.34 608.092,390.524 619.92,388.5" fill="#000000" stroke="#000000" stroke-width="1"/>
+<rect x="537.324" y="266.096" width="156.5" height="28" fill="#FFFFFF" stroke="none"/>
+<text x="615.574" y="287.096" text-anchor="middle">Decode captured</text>
+<path d="M 223 166 L 222.828 162.086 L 222.375 156.852 L 221.734 150.562 L 221 143.481 L 220.266 135.873 L 219.625 128 L 219.172 120.127 L 219 112.519 L 219.203 105.438 L 219.875 99.1481 L 221.109 93.9144 L 223 90 L 225.781 87.0972 L 229.5 84.7222 L 233.969 82.875 L 239 81.5556 L 244.406 80.7639 L 250 80.5 L 255.594 80.7639 L 261 81.5556 L 266.031 82.875 L 270.5 84.7222 L 274.219 87.0972 L 277 90 L 278.891 93.9144 L 280.125 99.1481 L 280.797 105.438 L 281 112.519 L 280.828 120.127 L 280.375 128 L 279.734 135.873 L 279 143.481 L 278.266 150.562 L 277.625 156.852 L 277.172 162.086 L 277 166" fill="none" stroke="#000000" stroke-width="2.0"/>
+<polygon points="277,166 271.532,153.748 283.521,154.275" fill="#000000" stroke="#000000" stroke-width="1"/>
+<rect x="142.05" y="66.5" width="215.9" height="28" fill="#FFFFFF" stroke="none"/>
+<text x="250" y="87.5" text-anchor="middle">IRQ or BIU fetch wait</text>
+<path d="M 227.5 534 L 227.357 537.914 L 226.979 543.148 L 226.445 549.438 L 225.833 556.519 L 225.221 564.127 L 224.688 572 L 224.31 579.873 L 224.167 587.481 L 224.336 594.562 L 224.896 600.852 L 225.924 606.086 L 227.5 610 L 229.818 612.903 L 232.917 615.278 L 236.641 617.125 L 240.833 618.444 L 245.339 619.236 L 250 619.5 L 254.661 619.236 L 259.167 618.444 L 263.359 617.125 L 267.083 615.278 L 270.182 612.903 L 272.5 610 L 274.076 606.086 L 275.104 600.852 L 275.664 594.562 L 275.833 587.481 L 275.69 579.873 L 275.312 572 L 274.779 564.127 L 274.167 556.519 L 273.555 549.438 L 273.021 543.148 L 272.643 537.914 L 272.5 534" fill="none" stroke="#000000" stroke-width="2.0"/>
+<polygon points="272.5,534 278.935,545.773 266.943,546.211" fill="#000000" stroke="#000000" stroke-width="1"/>
+<rect x="181.65" y="605.5" width="136.7" height="28" fill="#FFFFFF" stroke="none"/>
+<text x="250" y="626.5" text-anchor="middle">Wait for wake</text>
+<path d="M 223 326 L 222.828 322.086 L 222.375 316.852 L 221.734 310.562 L 221 303.481 L 220.266 295.873 L 219.625 288 L 219.172 280.127 L 219 272.519 L 219.203 265.438 L 219.875 259.148 L 221.109 253.914 L 223 250 L 225.781 247.097 L 229.5 244.722 L 233.969 242.875 L 239 241.556 L 244.406 240.764 L 250 240.5 L 255.594 240.764 L 261 241.556 L 266.031 242.875 L 270.5 244.722 L 274.219 247.097 L 277 250 L 278.891 253.914 L 280.125 259.148 L 280.797 265.438 L 281 272.519 L 280.828 280.127 L 280.375 288 L 279.734 295.873 L 279 303.481 L 278.266 310.562 L 277.625 316.852 L 277.172 322.086 L 277 326" fill="none" stroke="#000000" stroke-width="2.0"/>
+<polygon points="277,326 271.532,313.748 283.521,314.275" fill="#000000" stroke="#000000" stroke-width="1"/>
+<rect x="222.501" y="264.222" width="107" height="28" fill="#FFFFFF" stroke="none"/>
+<text x="276.001" y="285.222" text-anchor="middle">Hold fault</text>
+<path d="M 600.75 459.661 L 600.549 463.283 L 600.021 468.127 L 599.273 473.948 L 598.417 480.502 L 597.56 487.544 L 596.812 494.83 L 596.284 502.117 L 596.083 509.159 L 596.32 515.712 L 597.104 521.533 L 598.544 526.377 L 600.75 530 L 603.995 532.718 L 608.333 534.998 L 613.547 536.824 L 619.417 538.179 L 625.724 539.045 L 632.25 539.406 L 638.776 539.244 L 645.083 538.543 L 650.953 537.285 L 656.167 535.453 L 660.505 533.03 L 663.75 530 L 665.956 525.872 L 667.396 520.351 L 668.18 513.718 L 668.417 506.25 L 668.216 498.225 L 667.688 489.922 L 666.94 481.618 L 666.083 473.593 L 665.227 466.125 L 664.479 459.492 L 663.951 453.972 L 663.75 449.843" fill="none" stroke="#000000" stroke-width="2.0"/>
+<polygon points="663.75,449.843 670.325,461.538 658.339,462.12" fill="#000000" stroke="#000000" stroke-width="1"/>
+<rect x="593.607" y="525.283" width="87.2" height="28" fill="#FFFFFF" stroke="none"/>
+<text x="637.207" y="546.283" text-anchor="middle">APB wait</text>
+</svg>
+<figcaption>Editable source: <a href="fsm_core_3c.drawio">Core 3-cycle schedule (FETCH / DECODE / XCOMMIT).drawio</a> | <a href="fsm_core_3c.json">Core 3-cycle schedule (FETCH / DECODE / XCOMMIT).json</a></figcaption></figure>
+  <section><h2>Global Next-State Control</h2><ul>
+    <li><code>G1: ANY STATE -&gt; ENUM_ST_FETCH</code>; guard <code>!i_rst_n</code> <span>Synchronous at the rising edge; priority over all other actions.</span></li>
+    <li><code>G2: ACTIVE INSTRUCTION -&gt; ENUM_ST_FETCH</code>; guard <code>i_rst_n &amp;&amp; w_sync_trap &amp;&amp; !w_biu_fault</code> <span>Take the synchronous machine trap without normal retire. Reset and matched APB fatal error retain priority.</span></li>
+  </ul></section>
+  <section><h2>Transition and Global State Control Mapping</h2><table><thead><tr><th>Kind</th><th>Label / effect</th><th>Boolean expression</th></tr></thead><tbody>
+    <tr><td>Transition</td><td>IRQ or BIU fetch wait</td><td><code>i_rst_n &amp;&amp; (w_irq_take || !w_biu_inst_valid)</code></td></tr>
+    <tr><td>Transition</td><td>Instruction accepted</td><td><code>i_rst_n &amp;&amp; !w_irq_take &amp;&amp; w_biu_inst_valid</code></td></tr>
+    <tr><td>Transition</td><td>Decode captured</td><td><code>i_rst_n</code></td></tr>
+    <tr><td>Transition</td><td>APB wait</td><td><code>i_rst_n &amp;&amp; w_mem &amp;&amp; !w_biu_done</code></td></tr>
+    <tr><td>Transition</td><td>Normal retire</td><td><code>i_rst_n &amp;&amp; (!w_mem || (w_biu_done &amp;&amp; !w_biu_err)) &amp;&amp; !w_wfi_park &amp;&amp; !w_sync_trap</code></td></tr>
+    <tr><td>Transition</td><td>Hold fault</td><td><code>i_rst_n</code></td></tr>
+    <tr><td>Transition</td><td>BIU error: halt</td><td><code>i_rst_n &amp;&amp; reg_state == ENUM_ST_XCOMMIT &amp;&amp; w_mem &amp;&amp; w_biu_done &amp;&amp; w_biu_err</code></td></tr>
+    <tr><td>Transition</td><td>Retire WFI and park</td><td><code>i_rst_n &amp;&amp; w_is_wfi &amp;&amp; !w_local_wake &amp;&amp; !w_sync_trap</code></td></tr>
+    <tr><td>Transition</td><td>Wait for wake</td><td><code>i_rst_n &amp;&amp; !w_local_wake</code></td></tr>
+    <tr><td>Transition</td><td>Wake at next PC</td><td><code>i_rst_n &amp;&amp; w_local_wake</code></td></tr>
+    <tr><td>Global control</td><td>G1: ANY STATE -&gt; ENUM_ST_FETCH</td><td><code>!i_rst_n</code></td></tr>
+    <tr><td>Global control</td><td>G2: ACTIVE INSTRUCTION -&gt; ENUM_ST_FETCH</td><td><code>i_rst_n &amp;&amp; w_sync_trap &amp;&amp; !w_biu_fault</code></td></tr>
+  </tbody></table></section>
+</body>
+</html>

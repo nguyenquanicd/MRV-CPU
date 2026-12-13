@@ -1,36 +1,31 @@
 # MRV-CPU
 
-Mini RV32I CPU project with RTL, simulation, lint, generic synthesis, and ROM build flows.
+Three independently buildable CPU variants for comparison and integration.
 
-## Setup
-```bash
-# from repo root
-source source_me.sh
-# or:
-export MRV_CPU_HOME=$(pwd)
+| Directory | Design | Source |
+|---|---|---|
+| [single_cycle](single_cycle/) | Historical single-cycle design with reviewed APB, interrupt and JALR fixes | `eea0028` |
+| [multi_cycle](multi_cycle/) | Historical four-stage design with reviewed APB and JALR fixes | `8a8eda6` |
+| [configurable_cpu](configurable_cpu/) | New single-core configurable design with ROM-only fetch, APB4, nested interrupts and internal timer | [HDS v0.8](docs/VLSIT_MRV_CPU_HDS/VLSIT_MRV_CPU_HDS.md) |
+
+The variants share the top module name `m_vlsit_mrv_cpu` and have independent filelists. Elaborate one variant per build. The older merged implementation is available in Git at `19ceee0`; its generic measurements are recorded in [timing-modes.md](docs/timing-modes.md).
+
+## Regression
+
+Use Python 3, Icarus Verilog and slang. The runner can use the native Verilator backend and a C++20 compiler as an alternative. Add tools to PATH or pass the OSS CAD Suite `bin` directory with `--tool-bin`.
+
+```sh
+python scripts/regression.py --out build/regression
+python scripts/regression.py --suite legacy
+python scripts/regression.py --suite hds --waves --out build/hds-waves
 ```
 
-## Repository Layout
-- `docs/` : design/spec documentation and diagrams
-- `lint/` : lint flows
-- `rtl/` : CPU RTL sources
-- `sim/` : simulation flows and tests
-- `synth/` : generic synthesis and logic depth reporting
-- `utils/` : helper scripts
+Enter a historical variant directory before sourcing its own `source_me.sh` or using its original Makefiles. For the new design, use `configurable_cpu/filelist.f` with `configurable_cpu/` as the working directory.
 
+## Generic synthesis
 
+```sh
+python scripts/measure.py --out build/metrics
+```
 
-## Control firmware profiles
-
-The default core implements 32 register addresses and enables the immediate bit operations. Use `PARA_COMPACT_REGS=1` for the 16-register profile and build the ROM with `--march rv32e_zbs --mabi ilp32e`. Use `PARA_BIT_IMM=0` and omit `_zbs` in the ISA string to remove the bit-operation hardware. The [CPU specification](docs/MRV-CPU-SPEC.md) describes the exact instruction subset and always-on integration requirements.
-
-## Select instruction timing
-
-Set `PARA_MULTI_CYCLE` on `m_vlsit_mrv_cpu` when elaborating the design. Both modes use the same CPU, ISA, ROM image, and APB ports.
-
-| Parameter | Mode | Cycles per non-memory instruction | Critical path, 32 registers | Critical path, 16 registers |
-|---|---|---:|---:|---:|
-| `1'b0` (default) | Single-cycle | 1 | 54 logic levels | 51 logic levels |
-| `1'b1` | Multi-cycle | 4 | 32 logic levels | 32 logic levels |
-
-Single-cycle gives lower instruction latency in clock cycles. Multi-cycle splits fetch, decode, execute, and completion across clock edges to shorten the combinational path per cycle. The table comes from identical generic Yosys/ABC mapping settings with immediate bit operations enabled. Clock-period and throughput decisions in ns require timing analysis against the target library, ROM, and APB interface. See the [timing comparison](docs/timing-modes.md) for cell counts, path endpoints, and reproduction commands.
+The synthesis script requires Yosys, its slang frontend and ABC. It reports technology-independent generic cell counts and topological depth under matching options. The 800 MHz product target requires post-integration static timing analysis with the actual SoC constraints, characterized ROM and target libraries.

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="400" viewBox="390 360 820 400" font-family="Arial, Helvetica, sans-serif" font-size="18">
+<rect x="390" y="360" width="820" height="400" fill="#FFFFFF"/>
+<rect x="540" y="390" width="640" height="240" fill="#FFFFFF" stroke="#000000" stroke-width="2"/>
+<rect x="600" y="510" width="200" height="60" fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-dasharray="8 4"/>
+<text x="700" y="536" text-anchor="middle">Decode instruction</text>
+<text x="700" y="558" text-anchor="middle">(function)</text>
+<rect x="920" y="510" width="200" height="60" fill="#FFFFFF" stroke="#000000" stroke-width="2" stroke-dasharray="8 4"/>
+<text x="1020" y="536" text-anchor="middle">Side effect gating</text>
+<text x="1020" y="558" text-anchor="middle">(function)</text>
+<text x="825" y="526" text-anchor="middle">DAT</text>
+<text x="455" y="536" text-anchor="middle">IN</text>
+<text x="455" y="558" text-anchor="middle">Input</text>
+<text x="1020" y="701" text-anchor="middle">OUT</text>
+<text x="1020" y="723" text-anchor="middle">Result</text>
+<text x="1158" y="431" text-anchor="end">Decode</text>
+<text x="1158" y="453" text-anchor="end">(m_vlsit_mrv_cpu_ctrl)</text>
+<path d="M 490 540 L 600 540" fill="none" stroke="#000000" stroke-width="2.0"/>
+<polygon points="600,540 588,546 588,534" fill="#000000" stroke="#000000" stroke-width="1"/>
+<path d="M 1020 570 L 1020 680" fill="none" stroke="#000000" stroke-width="2.0"/>
+<polygon points="1020,680 1014,668 1026,668" fill="#000000" stroke="#000000" stroke-width="1"/>
+<path d="M 800 540 L 920 540" fill="none" stroke="#000000" stroke-width="2.0"/>
+<polygon points="920,540 908,546 908,534" fill="#000000" stroke="#000000" stroke-width="1"/>
+</svg>

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FSM_FETCH_DIRECT_MACRO</title>
+  <style>body{font:16px system-ui,sans-serif;max-width:1100px;margin:2rem auto;padding:0 1rem;color:#111}svg{max-width:100%;height:auto}</style>
+</head>
+<body>
+  <h1>FSM_FETCH_DIRECT_MACRO</h1>
+  <figure><svg xmlns="http://www.w3.org/2000/svg" width="748" height="681.283" viewBox="10 30 748 681.283" font-family="Arial, Helvetica, sans-serif" font-size="18">
+<rect x="10" y="30" width="748" height="681.283" fill="#FFFFFF"/>
+<ellipse cx="265" cy="190" rx="85" ry="30" fill="#FFFFFF" stroke="#000000" stroke-width="2"/>
+<text x="265" y="197" text-anchor="middle">ENUM_ST_IDLE</text>
+<ellipse cx="265" cy="390" rx="105" ry="30" fill="#FFFFFF" stroke="#000000" stroke-width="2"/>
+<text x="265" y="397" text-anchor="middle">ENUM_ST_PENDING</text>
+<ellipse cx="600" cy="390" rx="90" ry="30" fill="#FFFFFF" stroke="#000000" stroke-width="2"/>
+<text x="600" y="397" text-anchor="middle">ENUM_ST_VALID</text>
+<rect x="40" y="563.283" width="688" height="118" fill="#FFFFFF" stroke="#000000" stroke-width="2"/>
+<text x="44" y="607.283" text-anchor="start">GLOBAL NEXT-STATE CONTROL</text>
+<text x="44" y="629.283" text-anchor="start">G1  ANY STATE -&gt; ENUM_ST_IDLE</text>
+<text x="44" y="651.283" text-anchor="start">Synchronous at the rising edge; priority over all other actions.</text>
+<path d="M 265 60 L 264.936 62.4134 L 264.766 65.4299 L 264.526 68.9642 L 264.252 72.9311 L 263.977 77.2452 L 263.737 81.8213 L 263.568 86.5739 L 263.503 91.4178 L 263.579 96.2677 L 263.831 101.038 L 264.293 105.644 L 265 110 L 266.041 114.37 L 267.432 119.016 L 269.104 123.847 L 270.987 128.773 L 273.009 133.706 L 275.102 138.555 L 277.195 143.23 L 279.218 147.642 L 281.101 151.701 L 282.773 155.317 L 284.164 158.399 L 285.205 160.86" fill="none" stroke="#000000" stroke-width="2.0"/>
+<polygon points="285.205,160.86 275.004,152.145 286.056,147.47" fill="#000000" stroke="#000000" stroke-width="1"/>
+<rect x="266.884" y="84.6917" width="156.5" height="28" fill="#FFFFFF" stroke="none"/>
+<text x="345.134" y="105.692" text-anchor="middle">i_rst_n == 1'b0</text>
+<path d="M 580.143 360.739 L 575.579 355.01 L 570.042 347.549 L 563.63 338.669 L 556.445 328.683 L 548.585 317.904 L 540.152 306.644 L 531.245 295.218 L 521.964 283.937 L 512.41 273.114 L 502.682 263.063 L 492.88 254.096 L 483.104 246.527 L 472.678 240.047 L 461.062 234.118 L 448.562 228.71 L 435.483 223.791 L 422.13 219.331 L 408.809 215.299 L 395.824 211.663 L 383.482 208.393 L 372.087 205.457 L 361.946 202.825 L 353.363 200.465 L 346.643 198.347" fill="none" stroke="#000000" stroke-width="2.0"/>
+<polygon points="346.643,198.347 359.892,196.232 356.284,207.677" fill="#000000" stroke="#000000" stroke-width="1"/>
+<rect x="401.919" y="234.088" width="166.4" height="28" fill="#FFFFFF" stroke="none"/>
+<text x="485.119" y="255.088" text-anchor="middle">Consume or flush</text>
+<path d="M 370 390 L 510 390" fill="none" stroke="#000000" stroke-width="2.0"/>
+<polygon points="510,390 498,396 498,384" fill="#000000" stroke="#000000" stroke-width="1"/>
+<rect x="361.75" y="436" width="156.5" height="28" fill="#FFFFFF" stroke="none"/>
+<text x="440" y="457" text-anchor="middle">Buffer response</text>
+<path d="M 226.741 216.789 L 224.17 220.303 L 220.544 224.701 L 216.106 229.856 L 211.097 235.642 L 205.762 241.933 L 200.342 248.603 L 195.081 255.525 L 190.221 262.574 L 186.006 269.622 L 182.678 276.545 L 180.479 283.215 L 179.653 289.506 L 180.357 295.797 L 182.426 302.467 L 185.62 309.39 L 189.699 316.438 L 194.422 323.487 L 199.549 330.409 L 204.839 337.079 L 210.053 343.371 L 214.949 349.157 L 219.288 354.312 L 222.828 358.71 L 225.331 362.223" fill="none" stroke="#000000" stroke-width="2.0"/>
+<polygon points="225.331,362.223 213.482,355.93 223.257,348.968" fill="#000000" stroke="#000000" stroke-width="1"/>
+<rect x="96.5004" y="275.145" width="166.4" height="28" fill="#FFFFFF" stroke="none"/>
+<text x="179.7" y="296.145" text-anchor="middle">Request accepted</text>
+<path d="M 278.867 360.263 L 280.968 356.864 L 283.937 352.611 L 287.573 347.625 L 291.676 342.029 L 296.046 335.944 L 300.482 329.493 L 304.785 322.798 L 308.754 315.98 L 312.189 309.163 L 314.889 302.468 L 316.656 296.017 L 317.287 289.932 L 316.65 283.847 L 314.878 277.396 L 312.171 270.701 L 308.73 263.884 L 304.755 257.066 L 300.447 250.371 L 296.004 243.92 L 291.629 237.836 L 287.521 232.239 L 283.88 227.253 L 280.908 223 L 278.803 219.602" fill="none" stroke="#000000" stroke-width="2.0"/>
+<polygon points="278.803,219.602 290.222,226.646 280.02,232.963" fill="#000000" stroke="#000000" stroke-width="1"/>
+<rect x="278.818" y="271.753" width="156.5" height="28" fill="#FFFFFF" stroke="none"/>
+<text x="357.068" y="292.753" text-anchor="middle">Consume or drop</text>
+<path d="M 186.25 409.843 L 186.049 413.972 L 185.521 419.492 L 184.773 426.125 L 183.917 433.593 L 183.06 441.618 L 182.312 449.922 L 181.784 458.225 L 181.583 466.25 L 181.82 473.718 L 182.604 480.351 L 184.044 485.872 L 186.25 490 L 189.495 493.03 L 193.833 495.453 L 199.047 497.285 L 204.917 498.543 L 211.224 499.244 L 217.75 499.406 L 224.276 499.045 L 230.583 498.179 L 236.453 496.824 L 241.667 494.998 L 246.005 492.718 L 249.25 490 L 251.456 486.377 L 252.896 481.533 L 253.68 475.712 L 253.917 469.159 L 253.716 462.117 L 253.188 454.83 L 252.44 447.544 L 251.583 440.502 L 250.727 433.948 L 249.979 428.127 L 249.451 423.283 L 249.25 419.661" fill="none" stroke="#000000" stroke-width="2.0"/>
+<polygon points="249.25,419.661 255.904,431.311 243.922,431.974" fill="#000000" stroke="#000000" stroke-width="1"/>
+<rect x="154.343" y="485.283" width="116.9" height="28" fill="#FFFFFF" stroke="none"/>
+<text x="212.793" y="506.283" text-anchor="middle">Await macro</text>
+<path d="M 613.5 419.661 L 613.328 423.283 L 612.875 428.127 L 612.234 433.948 L 611.5 440.502 L 610.766 447.544 L 610.125 454.83 L 609.672 462.117 L 609.5 469.159 L 609.703 475.712 L 610.375 481.533 L 611.609 486.377 L 613.5 490 L 616.281 492.718 L 620 494.998 L 624.469 496.824 L 629.5 498.179 L 634.906 499.045 L 640.5 499.406 L 646.094 499.244 L 651.5 498.543 L 656.531 497.285 L 661 495.453 L 664.719 493.03 L 667.5 490 L 669.391 485.872 L 670.625 480.351 L 671.297 473.718 L 671.5 466.25 L 671.328 458.225 L 670.875 449.922 L 670.234 441.618 L 669.5 433.593 L 668.766 426.125 L 668.125 419.492 L 667.672 413.972 L 667.5 409.843" fill="none" stroke="#000000" stroke-width="2.0"/>
+<polygon points="667.5,409.843 673.994,421.583 662.004,422.082" fill="#000000" stroke="#000000" stroke-width="1"/>
+<rect x="596.931" y="485.262" width="97.1" height="28" fill="#FFFFFF" stroke="none"/>
+<text x="645.481" y="506.262" text-anchor="middle">Core wait</text>
+<path d="M 201.25 170.157 L 201.088 166.028 L 200.66 160.508 L 200.055 153.875 L 199.361 146.407 L 198.668 138.382 L 198.062 130.078 L 197.635 121.775 L 197.472 113.75 L 197.664 106.282 L 198.299 99.6485 L 199.464 94.1284 L 201.25 90 L 203.939 86.9636 L 207.616 84.525 L 212.069 82.6704 L 217.087 81.3862 L 222.46 80.6586 L 227.976 80.474 L 233.423 80.8186 L 238.592 81.6787 L 243.27 83.0406 L 247.246 84.8906 L 250.31 87.215 L 252.25 90 L 253.026 93.7217 L 252.841 98.6979 L 251.853 104.678 L 250.217 111.41 L 248.092 118.644 L 245.632 126.13 L 242.996 133.615 L 240.339 140.849 L 237.818 147.582 L 235.59 153.561 L 233.812 158.538 L 232.639 162.259" fill="none" stroke="#000000" stroke-width="2.0"/>
+<polygon points="232.639,162.259 230.522,149.011 241.968,152.616" fill="#000000" stroke="#000000" stroke-width="1"/>
+<rect x="150.122" y="89.2497" width="87.2" height="28" fill="#FFFFFF" stroke="none"/>
+<text x="193.722" y="110.25" text-anchor="middle">No fetch</text>
+</svg>
+<figcaption>Source: <a href="fsm_fetch_direct_macro.drawio">fsm_fetch_direct_macro.drawio</a></figcaption></figure>
+</body>
+</html>
