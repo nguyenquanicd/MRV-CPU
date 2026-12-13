@@ -1,0 +1,48 @@
+{
+  "head": {
+    "text": "WF-018: W=3, divider bypass and high-bit command masking"
+  },
+  "config": {
+    "hscale": 2
+  },
+  "signal": [
+    {
+      "name": "i_clk",
+      "wave": "p.........."
+    },
+    {
+      "name": "Local timer write",
+      "wave": "0.10..10..."
+    },
+    {
+      "name": "Command word",
+      "wave": "x.=x..=x...",
+      "data": [
+        "0xB",
+        "0x8"
+      ]
+    },
+    {
+      "name": "Counter value",
+      "wave": "=..====....",
+      "data": [
+        "0",
+        "3",
+        "2",
+        "1",
+        "0"
+      ]
+    },
+    {
+      "name": "Busy (count nonzero)",
+      "wave": "0..1..0...."
+    },
+    {
+      "name": "Sticky expired",
+      "wave": "0.....10..."
+    }
+  ],
+  "foot": {
+    "text": "Only bits 2:0 load. 0xB counts 3 ticks. 0x8 masks to zero and cancels."
+  }
+}

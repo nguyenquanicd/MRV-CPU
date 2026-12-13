@@ -1,0 +1,158 @@
+{
+  "page_name": "BLOCK_DIAGRAM",
+  "out_name": "mrv_cpu.drawio",
+  "layout": {
+    "gap_h": 120,
+    "gap_v": 100,
+    "margin": 80,
+    "block_h": 80
+  },
+  "top": {
+    "frame_label": [
+      "MRV-CPU",
+      "(m_vlsit_mrv_cpu)"
+    ],
+    "block_label": [
+      "MRV-CPU",
+      "(m_vlsit_mrv_cpu)"
+    ],
+    "block_row": [
+      "MRV-CPU",
+      "Structural top with a statically selected execution schedule.",
+      "Section 5.1 and 14.2"
+    ]
+  },
+  "frame_row": [
+    "MRV-CPU frame",
+    "One CPU with instruction and peripheral interfaces.",
+    "Section 5.1 and 14.2"
+  ],
+  "blocks": [
+    {
+      "key": "C",
+      "label": [
+        "u_core",
+        "(m_vlsit_mrv_cpu_core)"
+      ],
+      "width": 320,
+      "row": 0,
+      "col": 0,
+      "row_name": "u_core",
+      "function": "One RV32 control datapath with decode, commit, machine trap CSRs and a nested interrupt admission window.",
+      "source": "Sections 5, 10 and 14.2"
+    },
+    {
+      "key": "B",
+      "label": [
+        "u_biu",
+        "(m_vlsit_mrv_cpu_biu)"
+      ],
+      "width": 280,
+      "row": 0,
+      "col": 1,
+      "row_name": "u_biu",
+      "function": "Dedicated ROM fetch submodule, local timer and MMIO decode, and separate external APB4 data path.",
+      "source": "Sections 6 and 10"
+    }
+  ],
+  "connectors": [
+    {
+      "id": "CBIU",
+      "src": "C",
+      "src_side": "R",
+      "dst": "B",
+      "dst_side": "L"
+    }
+  ],
+  "externals": [
+    {
+      "id": "ROM",
+      "block": "B",
+      "side": "R",
+      "dir": "in",
+      "pos": 0,
+      "text": [
+        "ROM",
+        "req / word"
+      ]
+    },
+    {
+      "id": "IRQ",
+      "block": "C",
+      "side": "L",
+      "dir": "in",
+      "pos": 0,
+      "text": [
+        "IRQ",
+        "i_interrupt"
+      ]
+    },
+    {
+      "id": "APB",
+      "block": "B",
+      "side": "B",
+      "dir": "out",
+      "pos": 0,
+      "text": [
+        "APB",
+        "cmd/rsp"
+      ]
+    },
+    {
+      "id": "FLT",
+      "block": "C",
+      "side": "B",
+      "dir": "out",
+      "pos": 0,
+      "text": [
+        "FLT",
+        "o_fault"
+      ]
+    }
+  ],
+  "interfaces": [
+    {
+      "id": "ROM",
+      "name": "Instruction ROM",
+      "category": "custom",
+      "active": "SoC ROM <-> u_biu/u_imem",
+      "signals": "o_imem_req, o_imem_addr, i_imem_data"
+    },
+    {
+      "id": "IRQ",
+      "name": "Interrupt",
+      "category": "custom",
+      "active": "SoC -> u_core",
+      "signals": "i_interrupt"
+    },
+    {
+      "id": "APB",
+      "name": "Peripheral bus",
+      "category": "custom",
+      "active": "u_biu <-> SoC",
+      "signals": "o_paddr, o_pwdata, o_pwrite, o_psel, o_penable, o_pstrb, o_pprot, i_prdata, i_pready, i_pslverr"
+    },
+    {
+      "id": "FLT",
+      "name": "Sticky APB fault halt",
+      "category": "custom",
+      "active": "u_core -> SoC",
+      "signals": "o_fault; high until synchronous reset"
+    },
+    {
+      "id": "CBIU",
+      "name": "Core to BIU lanes",
+      "category": "custom",
+      "active": "u_core <-> u_biu",
+      "signals": "Core fetch PC/valid, response word and flush; local or APB data command, completion, data/error, and timer event"
+    }
+  ],
+  "frame_interfaces": [
+    "ROM",
+    "IRQ",
+    "APB",
+    "FLT"
+  ],
+  "legend_note": "The ROM lane is inside BIU. APB4 remains external data only. A clock and synchronous reset serve the Core and both BIU paths.",
+  "library_sha256": "15DFB183E267D2A94F8CAB316E01EB3D2E9D2F9C006DC816790A394F4123506C"
+}

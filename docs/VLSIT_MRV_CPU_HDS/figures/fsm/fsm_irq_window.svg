@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="692.397" height="681.308" viewBox="10 30 692.397 681.308" font-family="Arial, Helvetica, sans-serif" font-size="18">
+<rect x="10" y="30" width="692.397" height="681.308" fill="#FFFFFF"/>
+<ellipse cx="290" cy="190" rx="120" ry="30" fill="#FFFFFF" stroke="#000000" stroke-width="2"/>
+<text x="290" y="197" text-anchor="middle">ENUM_ST_IRQ_THREAD</text>
+<ellipse cx="290" cy="390" rx="130" ry="30" fill="#FFFFFF" stroke="#000000" stroke-width="2"/>
+<text x="290" y="397" text-anchor="middle">ENUM_ST_IRQ_HANDLER</text>
+<rect x="40" y="563.308" width="628" height="118" fill="#FFFFFF" stroke="#000000" stroke-width="2"/>
+<text x="44" y="607.308" text-anchor="start">GLOBAL NEXT-STATE CONTROL</text>
+<text x="44" y="629.308" text-anchor="start">G1  ANY STATE -&gt; ENUM_ST_IRQ_THREAD</text>
+<text x="44" y="651.308" text-anchor="start">Clear the window, raw pending bits and synchronizer state.</text>
+<path d="M 290 60 L 290 62.4161 L 290 65.4398 L 290 68.9844 L 290 72.963 L 290 77.2888 L 290 81.875 L 290 86.6348 L 290 91.4815 L 290 96.3281 L 290 101.088 L 290 105.674 L 290 110 L 290 114.326 L 290 118.912 L 290 123.672 L 290 128.519 L 290 133.365 L 290 138.125 L 290 142.711 L 290 147.037 L 290 151.016 L 290 154.56 L 290 157.584 L 290 160" fill="none" stroke="#000000" stroke-width="2.0"/>
+<polygon points="290,160 284,148 296,148" fill="#000000" stroke="#000000" stroke-width="1"/>
+<rect x="211.75" y="96" width="156.5" height="28" fill="#FFFFFF" stroke="none"/>
+<text x="290" y="117" text-anchor="middle">i_rst_n == 1'b0</text>
+<path d="M 310.737 360.384 L 313.004 356.981 L 316.207 352.723 L 320.129 347.731 L 324.555 342.128 L 329.269 336.036 L 334.055 329.577 L 338.697 322.873 L 342.979 316.047 L 346.684 309.222 L 349.598 302.518 L 351.504 296.059 L 352.186 289.967 L 351.5 283.875 L 349.59 277.416 L 346.672 270.712 L 342.962 263.887 L 338.675 257.061 L 334.029 250.358 L 329.239 243.899 L 324.521 237.807 L 320.092 232.204 L 316.166 227.212 L 312.961 222.953 L 310.692 219.551" fill="none" stroke="#000000" stroke-width="2.0"/>
+<polygon points="310.692,219.551 322.341,226.206 312.357,232.863" fill="#000000" stroke="#000000" stroke-width="1"/>
+<rect x="264.109" y="273.718" width="215.9" height="28" fill="#FFFFFF" stroke="none"/>
+<text x="372.059" y="294.718" text-anchor="middle">Restore thread window</text>
+<path d="M 249.65 218.253 L 247.105 221.714 L 243.512 226.046 L 239.111 231.124 L 234.145 236.823 L 228.856 243.02 L 223.485 249.59 L 218.275 256.409 L 213.467 263.352 L 209.303 270.295 L 206.025 277.113 L 203.876 283.683 L 203.096 289.88 L 203.846 296.077 L 205.964 302.647 L 209.21 309.466 L 213.34 316.409 L 218.115 323.352 L 223.293 330.17 L 228.632 336.74 L 233.892 342.937 L 238.83 348.637 L 243.207 353.715 L 246.78 358.046 L 249.308 361.508" fill="none" stroke="#000000" stroke-width="2.0"/>
+<polygon points="249.308,361.508 237.385,355.357 247.075,348.278" fill="#000000" stroke="#000000" stroke-width="1"/>
+<rect x="79.6965" y="231.14" width="196.1" height="28" fill="#FFFFFF" stroke="none"/>
+<text x="177.747" y="252.14" text-anchor="middle">Open handler window</text>
+<path d="M 192.5 409.843 L 192.252 413.972 L 191.597 419.492 L 190.672 426.125 L 189.611 433.593 L 188.55 441.618 L 187.625 449.922 L 186.97 458.225 L 186.722 466.25 L 187.016 473.718 L 187.986 480.351 L 189.769 485.872 L 192.5 490 L 196.517 493.03 L 201.889 495.453 L 208.344 497.285 L 215.611 498.543 L 223.42 499.244 L 231.5 499.406 L 239.58 499.045 L 247.389 498.179 L 254.656 496.824 L 261.111 494.998 L 266.483 492.718 L 270.5 490 L 273.231 486.377 L 275.014 481.533 L 275.984 475.712 L 276.278 469.159 L 276.03 462.117 L 275.375 454.83 L 274.45 447.544 L 273.389 440.502 L 272.328 433.948 L 271.403 428.127 L 270.748 423.283 L 270.5 419.661" fill="none" stroke="#000000" stroke-width="2.0"/>
+<polygon points="270.5,419.661 277.306,431.222 265.334,432.043" fill="#000000" stroke="#000000" stroke-width="1"/>
+<rect x="79.0353" y="485.308" width="295.1" height="28" fill="#FFFFFF" stroke="none"/>
+<text x="226.585" y="506.308" text-anchor="middle">Hold or update handler window</text>
+<path d="M 362 166 L 368.078 165.847 L 376.204 165.444 L 385.969 164.875 L 396.963 164.222 L 408.777 163.569 L 421 163 L 433.223 162.597 L 445.037 162.444 L 456.031 162.625 L 465.796 163.222 L 473.922 164.319 L 480 166 L 484.507 168.472 L 488.194 171.778 L 491.062 175.75 L 493.111 180.222 L 494.34 185.028 L 494.75 190 L 494.34 194.972 L 493.111 199.778 L 491.062 204.25 L 488.194 208.222 L 484.507 211.528 L 480 214 L 473.922 215.681 L 465.796 216.778 L 456.031 217.375 L 445.037 217.556 L 433.223 217.403 L 421 217 L 408.777 216.431 L 396.963 215.778 L 385.969 215.125 L 376.204 214.556 L 368.078 214.153 L 362 214" fill="none" stroke="#000000" stroke-width="2.0"/>
+<polygon points="362,214 374.147,208.303 373.845,220.3" fill="#000000" stroke="#000000" stroke-width="1"/>
+<rect x="436.697" y="171.073" width="235.7" height="28" fill="#FFFFFF" stroke="none"/>
+<text x="554.547" y="192.073" text-anchor="middle">Thread window unchanged</text>
+</svg>

@@ -1,0 +1,41 @@
+{
+  "head": {
+    "text": "Nested interrupts: save context, admit higher priority, MRET twice"
+  },
+  "config": {
+    "hscale": 2
+  },
+  "signal": [
+    {
+      "name": "i_clk",
+      "wave": "p..........."
+    },
+    {
+      "name": "Trap entry",
+      "wave": "0.10.10....."
+    },
+    {
+      "name": "Firmware IRQ window",
+      "wave": "0...1...0..."
+    },
+    {
+      "name": "MRET",
+      "wave": "0.......1010"
+    },
+    {
+      "name": "PC context",
+      "wave": "=.=..=..=.=.",
+      "data": [
+        "thread",
+        "ISR low",
+        "ISR high",
+        "ISR low",
+        "thread"
+      ]
+    },
+    {
+      "name": "Low IRQ blocked",
+      "wave": "0.....1..0.."
+    }
+  ]
+}

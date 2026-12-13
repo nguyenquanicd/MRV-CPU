@@ -1,0 +1,45 @@
+{
+  "head": {
+    "text": "Pending IRQ waits for successful APB retirement"
+  },
+  "config": {
+    "hscale": 2
+  },
+  "signal": [
+    {
+      "name": "i_clk",
+      "wave": "p.........."
+    },
+    {
+      "name": "APB ACCESS",
+      "wave": "0..1..0...."
+    },
+    {
+      "name": "APB ready",
+      "wave": "0....10...."
+    },
+    {
+      "name": "IRQ synchronized edge",
+      "wave": "0...10....."
+    },
+    {
+      "name": "IRQ pending",
+      "wave": "0....1..0.."
+    },
+    {
+      "name": "Normal retire",
+      "wave": "0......10.."
+    },
+    {
+      "name": "Trap CSR write",
+      "wave": "0.......10."
+    },
+    {
+      "name": "mepc",
+      "wave": "x........=.",
+      "data": [
+        "next PC"
+      ]
+    }
+  ]
+}

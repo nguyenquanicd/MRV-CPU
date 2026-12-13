@@ -1,0 +1,52 @@
+{
+  "profiles": [
+    {
+      "mode": "CFG-S1",
+      "stages": [
+        "Fetch + Decode + Execute + Commit"
+      ],
+      "registers": []
+    },
+    {
+      "mode": "CFG-M2",
+      "stages": [
+        "Fetch + Decode",
+        "Execute + Commit"
+      ],
+      "registers": [
+        "D/X"
+      ]
+    },
+    {
+      "mode": "CFG-M3",
+      "stages": [
+        "Fetch",
+        "Decode",
+        "Execute + Commit"
+      ],
+      "registers": [
+        "F/D",
+        "D/X"
+      ]
+    },
+    {
+      "mode": "CFG-M4",
+      "stages": [
+        "Fetch",
+        "Decode",
+        "Execute",
+        "Commit"
+      ],
+      "registers": [
+        "F/D",
+        "D/X",
+        "X/C"
+      ]
+    }
+  ],
+  "all_profiles": {
+    "architectural_commit": "PC and register-file write enables",
+    "rom_macro": "Separate registered response at the ROM adapter, per DEC-001",
+    "apb": "Command and completion registers belong to the BIU"
+  }
+}

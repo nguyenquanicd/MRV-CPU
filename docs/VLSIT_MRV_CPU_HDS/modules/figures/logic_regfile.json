@@ -1,0 +1,122 @@
+{
+  "page_name": "BLOCK_DIAGRAM",
+  "out_name": "logic_regfile.drawio",
+  "layout": {
+    "gap_h": 120,
+    "gap_v": 100,
+    "margin": 60,
+    "block_h": 60
+  },
+  "top": {
+    "frame_label": [
+      "Register file",
+      "(m_vlsit_mrv_cpu_regfile)"
+    ],
+    "block_label": [
+      "Register file",
+      "(m_vlsit_mrv_cpu_regfile)"
+    ],
+    "block_row": [
+      "Register file (m_vlsit_mrv_cpu_regfile)",
+      "Decode a qualified write address, store payload and record validity for each implemented word. Select both source words and return zero for x0, invalid or absent entries.",
+      "Module architecture and TOP \u00a7\u00a75, 10 and 14.2"
+    ]
+  },
+  "frame_row": [
+    "Register file frame",
+    "Decode a qualified write address, store payload and record validity for each implemented word. Select both source words and return zero for x0, invalid or absent entries.",
+    "Module architecture and TOP \u00a7\u00a75, 10 and 14.2"
+  ],
+  "frame_interfaces": [
+    "IN",
+    "OUT"
+  ],
+  "blocks": [
+    {
+      "key": "A",
+      "label": [
+        "Address and storage",
+        "(function)"
+      ],
+      "row": 0,
+      "col": 0,
+      "width": 200,
+      "block_type": "function",
+      "row_name": "Address and storage",
+      "function": "Decode a qualified write address, store payload and record validity for each implemented word.",
+      "source": "Module architecture and TOP \u00a7\u00a75, 10 and 14.2"
+    },
+    {
+      "key": "B",
+      "label": [
+        "Read data gating",
+        "(function)"
+      ],
+      "row": 0,
+      "col": 1,
+      "width": 200,
+      "block_type": "function",
+      "row_name": "Read data gating",
+      "function": "Select both source words and return zero for x0, invalid or absent entries.",
+      "source": "Module architecture and TOP \u00a7\u00a75, 10 and 14.2"
+    }
+  ],
+  "connectors": [
+    {
+      "id": "DAT",
+      "src": "A",
+      "src_side": "R",
+      "dst": "B",
+      "dst_side": "L"
+    }
+  ],
+  "externals": [
+    {
+      "id": "IN",
+      "block": "A",
+      "side": "L",
+      "dir": "in",
+      "pos": 0,
+      "text": [
+        "IN",
+        "Input"
+      ]
+    },
+    {
+      "id": "OUT",
+      "block": "B",
+      "side": "B",
+      "dir": "out",
+      "pos": 0,
+      "text": [
+        "OUT",
+        "Result"
+      ]
+    }
+  ],
+  "interfaces": [
+    {
+      "id": "IN",
+      "name": "Input",
+      "category": "custom",
+      "active": "Parent -> Address and storage",
+      "signals": "Write payload, write enable and register addresses"
+    },
+    {
+      "id": "DAT",
+      "name": "Internal data/control",
+      "category": "custom",
+      "active": "Address and storage -> Read data gating",
+      "signals": "Data words, validity state and read addresses"
+    },
+    {
+      "id": "OUT",
+      "name": "Output",
+      "category": "custom",
+      "active": "Read data gating -> Parent",
+      "signals": "Two architectural source operands"
+    }
+  ],
+  "legend_note": "Dashed blocks represent logic functions within this module. The source tables list signals and responsibilities.",
+  "library_sha256": "15DFB183E267D2A94F8CAB316E01EB3D2E9D2F9C006DC816790A394F4123506C"
+}

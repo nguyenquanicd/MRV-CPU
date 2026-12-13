@@ -1,0 +1,97 @@
+{
+  "page_name": "FSM_APB4_BIU",
+  "out_name": "fsm_apb4_biu.drawio",
+  "function": "APB4 three-phase controller with registered response-valid handoff",
+  "initial": "ENUM_ST_IDLE",
+  "reset": {
+    "signal": "i_rst_n",
+    "active_level": "low"
+  },
+  "states": [
+    {
+      "name": "ENUM_ST_IDLE",
+      "conditional_exit": true,
+      "hold_conditions": [
+        "No new command"
+      ]
+    },
+    {
+      "name": "ENUM_ST_SETUP",
+      "conditional_exit": false,
+      "hold_conditions": []
+    },
+    {
+      "name": "ENUM_ST_ACCESS",
+      "conditional_exit": true,
+      "hold_conditions": [
+        "APB wait"
+      ]
+    }
+  ],
+  "transitions": [
+    {
+      "src": "ENUM_ST_IDLE",
+      "dst": "ENUM_ST_IDLE",
+      "label": "No new command",
+      "route_type": "curved"
+    },
+    {
+      "src": "ENUM_ST_IDLE",
+      "dst": "ENUM_ST_SETUP",
+      "label": "Command accepted",
+      "route_type": "straight"
+    },
+    {
+      "src": "ENUM_ST_SETUP",
+      "dst": "ENUM_ST_ACCESS",
+      "label": "Begin access",
+      "route_type": "straight"
+    },
+    {
+      "src": "ENUM_ST_ACCESS",
+      "dst": "ENUM_ST_ACCESS",
+      "label": "APB wait",
+      "route_type": "curved"
+    },
+    {
+      "src": "ENUM_ST_ACCESS",
+      "dst": "ENUM_ST_IDLE",
+      "label": "Capture response",
+      "route_type": "curved"
+    }
+  ],
+  "condition_aliases": [
+    {
+      "label": "No new command",
+      "expression": "i_rst_n && !w_cmd_accept"
+    },
+    {
+      "label": "Command accepted",
+      "expression": "i_rst_n && !reg_rsp_pending && w_cmd_accept"
+    },
+    {
+      "label": "Begin access",
+      "expression": "i_rst_n"
+    },
+    {
+      "label": "APB wait",
+      "expression": "i_rst_n && !i_pready"
+    },
+    {
+      "label": "Capture response",
+      "expression": "i_rst_n && i_pready"
+    }
+  ],
+  "global_overrides": [
+    {
+      "id": "G1",
+      "source": "ANY STATE",
+      "destination": "ENUM_ST_IDLE",
+      "expression": "!i_rst_n",
+      "note": "Reset clears APB control and response-valid. In IDLE a pending response blocks new command admission until consumed."
+    }
+  ],
+  "layout": {
+    "margin": 150
+  }
+}

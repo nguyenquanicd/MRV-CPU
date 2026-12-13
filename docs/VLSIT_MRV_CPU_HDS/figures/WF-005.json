@@ -1,0 +1,1 @@
+{"head":{"text":"Branch and indirect jump commit"},"config":{"hscale":2},"signal":[{"name":"i_clk","wave":"p......."},{"name":"Decoded operation","wave":"x.=..=.x","data":["BEQ taken","JALR"]},{"name":"Commit","wave":"0..10.10"},{"name":"PC","wave":"=...=..=","data":["old","branch target","target"]},{"name":"Link write","wave":"0.....10"}]}

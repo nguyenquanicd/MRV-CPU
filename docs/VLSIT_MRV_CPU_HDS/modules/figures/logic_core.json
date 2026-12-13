@@ -1,0 +1,122 @@
+{
+  "page_name": "BLOCK_DIAGRAM",
+  "out_name": "logic_core.drawio",
+  "layout": {
+    "gap_h": 120,
+    "gap_v": 100,
+    "margin": 60,
+    "block_h": 60
+  },
+  "top": {
+    "frame_label": [
+      "Issue",
+      "(m_vlsit_mrv_cpu_core)"
+    ],
+    "block_label": [
+      "Issue",
+      "(m_vlsit_mrv_cpu_core)"
+    ],
+    "block_row": [
+      "Issue (m_vlsit_mrv_cpu_core)",
+      "Select profile, admit one instruction, and arbitrate pending interrupt at the boundary. Capture selected payload boundaries and update architectural state only at a legal commit.",
+      "Module architecture and TOP \u00a7\u00a75, 10 and 14.2"
+    ]
+  },
+  "frame_row": [
+    "Issue frame",
+    "Select profile, admit one instruction, and arbitrate pending interrupt at the boundary. Capture selected payload boundaries and update architectural state only at a legal commit.",
+    "Module architecture and TOP \u00a7\u00a75, 10 and 14.2"
+  ],
+  "frame_interfaces": [
+    "IN",
+    "OUT"
+  ],
+  "blocks": [
+    {
+      "key": "A",
+      "label": [
+        "Accept and schedule",
+        "(function)"
+      ],
+      "row": 0,
+      "col": 0,
+      "width": 200,
+      "block_type": "function",
+      "row_name": "Accept and schedule",
+      "function": "Select profile, admit one instruction, and arbitrate pending interrupt at the boundary.",
+      "source": "Module architecture and TOP \u00a7\u00a75, 10 and 14.2"
+    },
+    {
+      "key": "B",
+      "label": [
+        "Execute and commit",
+        "(function)"
+      ],
+      "row": 0,
+      "col": 1,
+      "width": 200,
+      "block_type": "function",
+      "row_name": "Execute and commit",
+      "function": "Capture selected payload boundaries and update architectural state only at a legal commit.",
+      "source": "Module architecture and TOP \u00a7\u00a75, 10 and 14.2"
+    }
+  ],
+  "connectors": [
+    {
+      "id": "DAT",
+      "src": "A",
+      "src_side": "R",
+      "dst": "B",
+      "dst_side": "L"
+    }
+  ],
+  "externals": [
+    {
+      "id": "IN",
+      "block": "A",
+      "side": "L",
+      "dir": "in",
+      "pos": 0,
+      "text": [
+        "IN",
+        "Input"
+      ]
+    },
+    {
+      "id": "OUT",
+      "block": "B",
+      "side": "B",
+      "dir": "out",
+      "pos": 0,
+      "text": [
+        "OUT",
+        "Result"
+      ]
+    }
+  ],
+  "interfaces": [
+    {
+      "id": "IN",
+      "name": "Input",
+      "category": "custom",
+      "active": "Parent -> Accept and schedule",
+      "signals": "Instruction, mode, pending event and PC"
+    },
+    {
+      "id": "DAT",
+      "name": "Internal data/control",
+      "category": "custom",
+      "active": "Accept and schedule -> Execute and commit",
+      "signals": "Admitted instruction, stage enables and saved PC"
+    },
+    {
+      "id": "OUT",
+      "name": "Output",
+      "category": "custom",
+      "active": "Execute and commit -> Parent",
+      "signals": "Commit, next PC, register write and memory command"
+    }
+  ],
+  "legend_note": "Dashed blocks represent logic functions within this module. The source tables list signals and responsibilities.",
+  "library_sha256": "15DFB183E267D2A94F8CAB316E01EB3D2E9D2F9C006DC816790A394F4123506C"
+}

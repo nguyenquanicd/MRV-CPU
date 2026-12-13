@@ -1,0 +1,49 @@
+{
+  "head": {
+    "text": "WF-011: Reset wins over coincident PREADY and PSLVERR"
+  },
+  "config": {
+    "hscale": 2
+  },
+  "signal": [
+    {
+      "name": "i_clk",
+      "wave": "p........."
+    },
+    {
+      "name": "i_rst_n",
+      "wave": "1....0.1.."
+    },
+    {
+      "name": "o_psel",
+      "wave": "0.1...0..."
+    },
+    {
+      "name": "o_penable",
+      "wave": "0..1..0..."
+    },
+    {
+      "name": "i_pready",
+      "wave": "0....10..."
+    },
+    {
+      "name": "i_pslverr",
+      "wave": "x....1x..."
+    },
+    {
+      "name": "o_fault",
+      "wave": "0........."
+    },
+    {
+      "name": "Local retire",
+      "wave": "0........."
+    },
+    {
+      "name": "Local ROM pending",
+      "wave": "0........."
+    }
+  ],
+  "foot": {
+    "text": "Reset at the ready edge cancels local commit and fault entry. External side effects follow the endpoint reset contract."
+  }
+}

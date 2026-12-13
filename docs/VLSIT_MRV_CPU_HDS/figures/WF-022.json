@@ -1,0 +1,88 @@
+{
+  "head": {
+    "text": "Direct fetch / synchronous macro"
+  },
+  "config": {
+    "hscale": 2
+  },
+  "signal": [
+    {
+      "name": "i_clk",
+      "wave": "p............."
+    },
+    {
+      "name": "Sampled edge",
+      "wave": "==============",
+      "data": [
+        "E0",
+        "E1",
+        "E2",
+        "E3",
+        "E4",
+        "E5",
+        "E6",
+        "E7",
+        "E8",
+        "E9",
+        "E10",
+        "E11",
+        "E12",
+        "E13"
+      ]
+    },
+    {
+      "name": "i_rst_n",
+      "wave": "1...01........"
+    },
+    {
+      "name": "IRQ pending at boundary",
+      "wave": "0.......10..10"
+    },
+    {
+      "name": "w_irq_take",
+      "wave": "0.......10...."
+    },
+    {
+      "name": "Direct ROM request",
+      "wave": "x=x=x=x=x=x=x.",
+      "data": [
+        "A",
+        "B",
+        "Reset PC",
+        "C",
+        "Trap PC",
+        "D"
+      ]
+    },
+    {
+      "name": "Raw macro word",
+      "wave": "x.=x=x=x=x=x=x",
+      "data": [
+        "A",
+        "B",
+        "Boot",
+        "C",
+        "ISR",
+        "D"
+      ]
+    },
+    {
+      "name": "Discard arriving word",
+      "wave": "0...10..10...."
+    },
+    {
+      "name": "w_inst_take",
+      "wave": "0.10..10..1010"
+    },
+    {
+      "name": "Accepted instruction",
+      "wave": "x.=x..=x..=x=x",
+      "data": [
+        "A",
+        "Boot",
+        "ISR",
+        "D"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+{"head":{"text":"Non-memory retire opportunities from aligned admission"},"config":{"hscale":2},"signal":[{"name":"i_clk","wave":"p......."},{"name":"C1 commit","wave":"010....."},{"name":"C2 commit","wave":"0.10...."},{"name":"C3 commit","wave":"0..10..."},{"name":"C4 commit","wave":"0...10.."}]}

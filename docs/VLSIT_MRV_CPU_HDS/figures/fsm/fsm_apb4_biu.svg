@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1299.3" height="588" viewBox="-21.3 30 1299.3 588" font-family="Arial, Helvetica, sans-serif" font-size="18">
+<rect x="-21.3" y="30" width="1299.3" height="588" fill="#FFFFFF"/>
+<ellipse cx="250" cy="190" rx="85" ry="30" fill="#FFFFFF" stroke="#000000" stroke-width="2"/>
+<text x="250" y="197" text-anchor="middle">ENUM_ST_IDLE</text>
+<ellipse cx="250" cy="390" rx="90" ry="30" fill="#FFFFFF" stroke="#000000" stroke-width="2"/>
+<text x="250" y="397" text-anchor="middle">ENUM_ST_SETUP</text>
+<ellipse cx="575" cy="190" rx="95" ry="30" fill="#FFFFFF" stroke="#000000" stroke-width="2"/>
+<text x="575" y="197" text-anchor="middle">ENUM_ST_ACCESS</text>
+<rect x="40" y="470" width="1208" height="118" fill="#FFFFFF" stroke="#000000" stroke-width="2"/>
+<text x="44" y="514" text-anchor="start">GLOBAL NEXT-STATE CONTROL</text>
+<text x="44" y="536" text-anchor="start">G1  ANY STATE -&gt; ENUM_ST_IDLE</text>
+<text x="44" y="558" text-anchor="start">Reset clears APB control and response-valid. In IDLE a pending response blocks new command admission until consumed.</text>
+<path d="M 250 60 L 250 62.4161 L 250 65.4398 L 250 68.9844 L 250 72.963 L 250 77.2888 L 250 81.875 L 250 86.6348 L 250 91.4815 L 250 96.3281 L 250 101.088 L 250 105.674 L 250 110 L 250 114.326 L 250 118.912 L 250 123.672 L 250 128.519 L 250 133.365 L 250 138.125 L 250 142.711 L 250 147.037 L 250 151.016 L 250 154.56 L 250 157.584 L 250 160" fill="none" stroke="#000000" stroke-width="2.0"/>
+<polygon points="250,160 244,148 256,148" fill="#000000" stroke="#000000" stroke-width="1"/>
+<rect x="171.75" y="81" width="156.5" height="28" fill="#FFFFFF" stroke="none"/>
+<text x="250" y="102" text-anchor="middle">i_rst_n == 1'b0</text>
+<path d="M 297.534 364.526 L 531.627 216.691" fill="none" stroke="#000000" stroke-width="2.0"/>
+<polygon points="531.627,216.691 524.685,228.171 518.277,218.025" fill="#000000" stroke="#000000" stroke-width="1"/>
+<rect x="351.181" y="276.608" width="126.8" height="28" fill="#FFFFFF" stroke="none"/>
+<text x="414.581" y="297.608" text-anchor="middle">Begin access</text>
+<path d="M 480 190 L 335 190" fill="none" stroke="#000000" stroke-width="2.0"/>
+<polygon points="335,190 347,184 347,196" fill="#000000" stroke="#000000" stroke-width="1"/>
+<rect x="324.3" y="116" width="166.4" height="28" fill="#FFFFFF" stroke="none"/>
+<text x="407.5" y="137" text-anchor="middle">Capture response</text>
+<path d="M 250 220 L 244.603 360.054" fill="none" stroke="#000000" stroke-width="2.0"/>
+<polygon points="244.603,360.054 239.07,347.832 251.061,348.294" fill="#000000" stroke="#000000" stroke-width="1"/>
+<rect x="164.102" y="276.027" width="166.4" height="28" fill="#FFFFFF" stroke="none"/>
+<text x="247.302" y="297.027" text-anchor="middle">Command accepted</text>
+<path d="M 199 166 L 193.644 165.847 L 186.481 165.444 L 177.875 164.875 L 168.185 164.222 L 157.773 163.569 L 147 163 L 136.227 162.597 L 125.815 162.444 L 116.125 162.625 L 107.519 163.222 L 100.356 164.319 L 95 166 L 91.0278 168.472 L 87.7778 171.778 L 85.25 175.75 L 83.4444 180.222 L 82.3611 185.028 L 82 190 L 82.3611 194.972 L 83.4444 199.778 L 85.25 204.25 L 87.7778 208.222 L 91.0278 211.528 L 95 214 L 100.356 215.681 L 107.519 216.778 L 116.125 217.375 L 125.815 217.556 L 136.227 217.403 L 147 217 L 157.773 216.431 L 168.185 215.778 L 177.875 215.125 L 186.481 214.556 L 193.644 214.153 L 199 214" fill="none" stroke="#000000" stroke-width="2.0"/>
+<polygon points="199,214 187.176,220.34 186.834,208.345" fill="#000000" stroke="#000000" stroke-width="1"/>
+<rect x="8.7" y="176" width="146.6" height="28" fill="#FFFFFF" stroke="none"/>
+<text x="82" y="197" text-anchor="middle">No new command</text>
+<path d="M 589.25 160.339 L 589.069 156.717 L 588.59 151.873 L 587.914 146.052 L 587.139 139.498 L 586.364 132.456 L 585.688 125.17 L 585.209 117.883 L 585.028 110.841 L 585.242 104.288 L 585.951 98.4668 L 587.254 93.6228 L 589.25 90 L 592.186 87.2822 L 596.111 85.0017 L 600.828 83.1756 L 606.139 81.8209 L 611.845 80.9547 L 617.75 80.594 L 623.655 80.7558 L 629.361 81.4573 L 634.672 82.7154 L 639.389 84.5472 L 643.314 86.9697 L 646.25 90 L 648.246 94.1284 L 649.549 99.6485 L 650.258 106.282 L 650.472 113.75 L 650.291 121.775 L 649.812 130.078 L 649.136 138.382 L 648.361 146.407 L 647.586 153.875 L 646.91 160.508 L 646.431 166.028 L 646.25 170.157" fill="none" stroke="#000000" stroke-width="2.0"/>
+<polygon points="646.25,170.157 640.783,157.905 652.771,158.432" fill="#000000" stroke="#000000" stroke-width="1"/>
+<rect x="579.123" y="66.7303" width="87.2" height="28" fill="#FFFFFF" stroke="none"/>
+<text x="622.723" y="87.7303" text-anchor="middle">APB wait</text>
+</svg>

@@ -1,0 +1,38 @@
+{
+  "head": {
+    "text": "Timer timeout polling; cancel clears expiry without external APB"
+  },
+  "config": {
+    "hscale": 2
+  },
+  "signal": [
+    {
+      "name": "i_clk",
+      "wave": "p..........."
+    },
+    {
+      "name": "Local start write",
+      "wave": "0.10........"
+    },
+    {
+      "name": "Local timer reads",
+      "wave": "0...101010.."
+    },
+    {
+      "name": "Sticky expired",
+      "wave": "0......1..0."
+    },
+    {
+      "name": "Firmware timeout branch",
+      "wave": "0........10."
+    },
+    {
+      "name": "Local cancel write",
+      "wave": "0........10."
+    },
+    {
+      "name": "External APB PSEL",
+      "wave": "0..........."
+    }
+  ]
+}

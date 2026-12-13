@@ -1,0 +1,122 @@
+{
+  "page_name": "BLOCK_DIAGRAM",
+  "out_name": "logic_imem.drawio",
+  "layout": {
+    "gap_h": 120,
+    "gap_v": 100,
+    "margin": 60,
+    "block_h": 60
+  },
+  "top": {
+    "frame_label": [
+      "Fetch",
+      "(m_vlsit_mrv_cpu_imem)"
+    ],
+    "block_label": [
+      "Fetch",
+      "(m_vlsit_mrv_cpu_imem)"
+    ],
+    "block_row": [
+      "Fetch (m_vlsit_mrv_cpu_imem)",
+      "Check the byte address window, form a word index and qualify the selected ROM request. Select combinational capture or bind one registered macro response to its request.",
+      "Module architecture and TOP \u00a7\u00a75, 10 and 14.2"
+    ]
+  },
+  "frame_row": [
+    "Fetch frame",
+    "Check the byte address window, form a word index and qualify the selected ROM request. Select combinational capture or bind one registered macro response to its request.",
+    "Module architecture and TOP \u00a7\u00a75, 10 and 14.2"
+  ],
+  "frame_interfaces": [
+    "IN",
+    "OUT"
+  ],
+  "blocks": [
+    {
+      "key": "A",
+      "label": [
+        "Address and access",
+        "(function)"
+      ],
+      "row": 0,
+      "col": 0,
+      "width": 200,
+      "block_type": "function",
+      "row_name": "Address and access",
+      "function": "Check the byte address window, form a word index and qualify the selected ROM request.",
+      "source": "Module architecture and TOP \u00a7\u00a75, 10 and 14.2"
+    },
+    {
+      "key": "B",
+      "label": [
+        "Response binding",
+        "(function)"
+      ],
+      "row": 0,
+      "col": 1,
+      "width": 200,
+      "block_type": "function",
+      "row_name": "Response binding",
+      "function": "Select combinational capture or bind one registered macro response to its request.",
+      "source": "Module architecture and TOP \u00a7\u00a75, 10 and 14.2"
+    }
+  ],
+  "connectors": [
+    {
+      "id": "DAT",
+      "src": "A",
+      "src_side": "R",
+      "dst": "B",
+      "dst_side": "L"
+    }
+  ],
+  "externals": [
+    {
+      "id": "IN",
+      "block": "A",
+      "side": "L",
+      "dir": "in",
+      "pos": 0,
+      "text": [
+        "IN",
+        "Input"
+      ]
+    },
+    {
+      "id": "OUT",
+      "block": "B",
+      "side": "B",
+      "dir": "out",
+      "pos": 0,
+      "text": [
+        "OUT",
+        "Result"
+      ]
+    }
+  ],
+  "interfaces": [
+    {
+      "id": "IN",
+      "name": "Input",
+      "category": "custom",
+      "active": "Parent -> Address and access",
+      "signals": "PC, fetch qualifier and ROM profile"
+    },
+    {
+      "id": "DAT",
+      "name": "Internal data/control",
+      "category": "custom",
+      "active": "Address and access -> Response binding",
+      "signals": "Word address, request and response tag"
+    },
+    {
+      "id": "OUT",
+      "name": "Output",
+      "category": "custom",
+      "active": "Response binding -> Parent",
+      "signals": "Qualified instruction and discard status"
+    }
+  ],
+  "legend_note": "Dashed blocks represent logic functions within this module. The source tables list signals and responsibilities.",
+  "library_sha256": "15DFB183E267D2A94F8CAB316E01EB3D2E9D2F9C006DC816790A394F4123506C"
+}

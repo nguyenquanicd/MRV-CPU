@@ -1,0 +1,2 @@
+# The CSR provenance manifest verifies the byte hashes of generated RTL.
+/configurable_cpu/rtl/csr/*.sv -text whitespace=cr-at-eol

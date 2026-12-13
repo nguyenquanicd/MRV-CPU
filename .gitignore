@@ -1,4 +1,5 @@
 **/.DS_Store
+/build/
 csrc/
 simv.daidir/
 novas*

@@ -1,0 +1,119 @@
+{
+  "page_name": "FSM_ROM_ADAPTER",
+  "out_name": "fsm_rom_adapter.drawio",
+  "function": "BIU instruction lane, synchronous ROM response association",
+  "initial": "ENUM_ST_IDLE",
+  "reset": {
+    "signal": "i_rst_n",
+    "active_level": "low"
+  },
+  "states": [
+    {
+      "name": "ENUM_ST_IDLE",
+      "conditional_exit": true,
+      "hold_conditions": [
+        "No fetch"
+      ]
+    },
+    {
+      "name": "ENUM_ST_PENDING",
+      "conditional_exit": true,
+      "hold_conditions": [
+        "Await macro"
+      ]
+    },
+    {
+      "name": "ENUM_ST_VALID",
+      "conditional_exit": true,
+      "hold_conditions": [
+        "Core wait"
+      ]
+    }
+  ],
+  "transitions": [
+    {
+      "src": "ENUM_ST_IDLE",
+      "dst": "ENUM_ST_IDLE",
+      "label": "No fetch",
+      "route_type": "curved"
+    },
+    {
+      "src": "ENUM_ST_IDLE",
+      "dst": "ENUM_ST_PENDING",
+      "label": "Request accepted",
+      "route_type": "curved"
+    },
+    {
+      "src": "ENUM_ST_PENDING",
+      "dst": "ENUM_ST_PENDING",
+      "label": "Await macro",
+      "route_type": "curved"
+    },
+    {
+      "src": "ENUM_ST_PENDING",
+      "dst": "ENUM_ST_VALID",
+      "label": "Buffer response",
+      "route_type": "straight"
+    },
+    {
+      "src": "ENUM_ST_PENDING",
+      "dst": "ENUM_ST_IDLE",
+      "label": "Consume or drop",
+      "route_type": "curved"
+    },
+    {
+      "src": "ENUM_ST_VALID",
+      "dst": "ENUM_ST_VALID",
+      "label": "Core wait",
+      "route_type": "curved"
+    },
+    {
+      "src": "ENUM_ST_VALID",
+      "dst": "ENUM_ST_IDLE",
+      "label": "Consume or flush",
+      "route_type": "curved"
+    }
+  ],
+  "condition_aliases": [
+    {
+      "label": "No fetch",
+      "expression": "i_rst_n && !w_req_accept"
+    },
+    {
+      "label": "Request accepted",
+      "expression": "i_rst_n && w_req_accept"
+    },
+    {
+      "label": "Await macro",
+      "expression": "i_rst_n && !w_macro_rsp"
+    },
+    {
+      "label": "Buffer response",
+      "expression": "i_rst_n && w_macro_rsp && !w_discard && !i_flush && !w_inst_take"
+    },
+    {
+      "label": "Consume or drop",
+      "expression": "i_rst_n && w_macro_rsp && (w_discard || i_flush || w_inst_take)"
+    },
+    {
+      "label": "Core wait",
+      "expression": "i_rst_n && !i_flush && !w_inst_take"
+    },
+    {
+      "label": "Consume or flush",
+      "expression": "i_rst_n && (w_inst_take || i_flush)"
+    }
+  ],
+  "global_overrides": [
+    {
+      "id": "G1",
+      "source": "ANY STATE",
+      "destination": "ENUM_ST_IDLE",
+      "expression": "!i_rst_n",
+      "note": "Synchronous at the rising edge; priority over all other actions."
+    }
+  ],
+  "layout": {
+    "margin": 150
+  }
+}

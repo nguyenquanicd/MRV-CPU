@@ -1,0 +1,122 @@
+{
+  "page_name": "BLOCK_DIAGRAM",
+  "out_name": "logic_immgen.drawio",
+  "layout": {
+    "gap_h": 120,
+    "gap_v": 100,
+    "margin": 60,
+    "block_h": 60
+  },
+  "top": {
+    "frame_label": [
+      "Immediate",
+      "(m_vlsit_mrv_cpu_immgen)"
+    ],
+    "block_label": [
+      "Immediate",
+      "(m_vlsit_mrv_cpu_immgen)"
+    ],
+    "block_row": [
+      "Immediate (m_vlsit_mrv_cpu_immgen)",
+      "Assemble the immediate from the selected I, S, B, U or J encoding positions. Sign-extend where required, add the implied low zeros and select one 32-bit immediate.",
+      "Module architecture and TOP \u00a7\u00a75, 10 and 14.2"
+    ]
+  },
+  "frame_row": [
+    "Immediate frame",
+    "Assemble the immediate from the selected I, S, B, U or J encoding positions. Sign-extend where required, add the implied low zeros and select one 32-bit immediate.",
+    "Module architecture and TOP \u00a7\u00a75, 10 and 14.2"
+  ],
+  "frame_interfaces": [
+    "IN",
+    "OUT"
+  ],
+  "blocks": [
+    {
+      "key": "A",
+      "label": [
+        "Extract bit fields",
+        "(function)"
+      ],
+      "row": 0,
+      "col": 0,
+      "width": 200,
+      "block_type": "function",
+      "row_name": "Extract bit fields",
+      "function": "Assemble the immediate from the selected I, S, B, U or J encoding positions.",
+      "source": "Module architecture and TOP \u00a7\u00a75, 10 and 14.2"
+    },
+    {
+      "key": "B",
+      "label": [
+        "Extend immediate",
+        "(function)"
+      ],
+      "row": 0,
+      "col": 1,
+      "width": 200,
+      "block_type": "function",
+      "row_name": "Extend immediate",
+      "function": "Sign-extend where required, add the implied low zeros and select one 32-bit immediate.",
+      "source": "Module architecture and TOP \u00a7\u00a75, 10 and 14.2"
+    }
+  ],
+  "connectors": [
+    {
+      "id": "DAT",
+      "src": "A",
+      "src_side": "R",
+      "dst": "B",
+      "dst_side": "L"
+    }
+  ],
+  "externals": [
+    {
+      "id": "IN",
+      "block": "A",
+      "side": "L",
+      "dir": "in",
+      "pos": 0,
+      "text": [
+        "IN",
+        "Input"
+      ]
+    },
+    {
+      "id": "OUT",
+      "block": "B",
+      "side": "B",
+      "dir": "out",
+      "pos": 0,
+      "text": [
+        "OUT",
+        "Result"
+      ]
+    }
+  ],
+  "interfaces": [
+    {
+      "id": "IN",
+      "name": "Input",
+      "category": "custom",
+      "active": "Parent -> Extract bit fields",
+      "signals": "Instruction bits and decode selectors"
+    },
+    {
+      "id": "DAT",
+      "name": "Internal data/control",
+      "category": "custom",
+      "active": "Extract bit fields -> Extend immediate",
+      "signals": "Ordered immediate fields and format"
+    },
+    {
+      "id": "OUT",
+      "name": "Output",
+      "category": "custom",
+      "active": "Extend immediate -> Parent",
+      "signals": "32-bit immediate"
+    }
+  ],
+  "legend_note": "Dashed blocks represent logic functions within this module. The source tables list signals and responsibilities.",
+  "library_sha256": "15DFB183E267D2A94F8CAB316E01EB3D2E9D2F9C006DC816790A394F4123506C"
+}

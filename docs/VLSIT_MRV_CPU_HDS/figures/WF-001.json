@@ -1,0 +1,1 @@
+{"head":{"text":"Boot and reset"},"config":{"hscale":2},"signal":[{"name":"i_clk","wave":"p........"},{"name":"i_rst_n","wave":"0..1....."},{"name":"o_imem_req","wave":"0...1.0.."},{"name":"PC","wave":"x..=...=.","data":["Reset PC","Next PC"]},{"name":"Commit","wave":"0......10"}]}

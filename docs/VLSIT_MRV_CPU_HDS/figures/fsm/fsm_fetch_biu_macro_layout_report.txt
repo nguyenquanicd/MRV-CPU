@@ -1,0 +1,17 @@
+FSM: BIU fetch with synchronous ROM macro
+STATES: 3, TRANSITIONS: 7
+GLOBAL CONTROLS: 1 (notation panel; exact guards in CONDITION_MAPPING)
+RESET ENTRY: 1, CONTINUATION ENTRIES: 0
+LAYOUT: flow-tb-snake-2-g100
+CROSSINGS: 0
+CONNECTOR CONFLICTS: 0 (minimum clearance 50 px)
+LABEL CONFLICTS: 0
+MAX LABEL DISTANCE: 80.0 px (maximum 120 px)
+NODE HITS: 0
+BENDS: 10
+MINIMUM GAP: 140.0 px (minimum 100 px)
+TEXT FIT: PASS (worst fill ratio 0.69)
+DISTRIBUTION: PASS (2 x-centers, 2 y-centers)
+PAGE: 603 x 453 px
+RESULT: PASS
+Geometry reused from fsm_rom_adapter.drawio. Drawing geometry and condition table verified identical by XML comparison.

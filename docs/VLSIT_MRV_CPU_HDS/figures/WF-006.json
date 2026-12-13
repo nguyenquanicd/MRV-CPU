@@ -1,0 +1,1 @@
+{"head":{"text":"APB read, zero wait followed by one inserted wait"},"config":{"hscale":2},"signal":[{"name":"i_clk","wave":"p.........."},{"name":"o_psel","wave":"0.1.0.1..0."},{"name":"o_penable","wave":"0..10..1.0."},{"name":"i_pready","wave":"0..10...10."},{"name":"i_prdata","wave":"x..=x...=x.","data":["data A","data B"]}]}

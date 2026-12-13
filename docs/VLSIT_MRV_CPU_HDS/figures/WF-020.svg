@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="767" height="280" viewBox="0 0 767 280" font-family="Helvetica,Arial,sans-serif">
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="12" y="20" font-size="14" font-weight="bold">Direct fetch / combinational ROM</text>
+<line x1="179" y1="30" x2="179" y2="270" stroke="#ccc" stroke-dasharray="2,3"/>
+<line x1="251" y1="30" x2="251" y2="270" stroke="#ccc" stroke-dasharray="2,3"/>
+<line x1="323" y1="30" x2="323" y2="270" stroke="#ccc" stroke-dasharray="2,3"/>
+<line x1="395" y1="30" x2="395" y2="270" stroke="#ccc" stroke-dasharray="2,3"/>
+<line x1="467" y1="30" x2="467" y2="270" stroke="#ccc" stroke-dasharray="2,3"/>
+<line x1="539" y1="30" x2="539" y2="270" stroke="#ccc" stroke-dasharray="2,3"/>
+<line x1="611" y1="30" x2="611" y2="270" stroke="#ccc" stroke-dasharray="2,3"/>
+<line x1="683" y1="30" x2="683" y2="270" stroke="#ccc" stroke-dasharray="2,3"/>
+<line x1="755" y1="30" x2="755" y2="270" stroke="#ccc" stroke-dasharray="2,3"/>
+<text x="171" y="49" font-size="12" text-anchor="end">i_clk</text>
+<polyline points="179.0,51.0 179.0,33.0 215.0,33.0 215.0,51.0 251.0,51.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="251.0,51.0 251.0,33.0 287.0,33.0 287.0,51.0 323.0,51.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="323.0,51.0 323.0,33.0 359.0,33.0 359.0,51.0 395.0,51.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="395.0,51.0 395.0,33.0 431.0,33.0 431.0,51.0 467.0,51.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="467.0,51.0 467.0,33.0 503.0,33.0 503.0,51.0 539.0,51.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="539.0,51.0 539.0,33.0 575.0,33.0 575.0,51.0 611.0,51.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="611.0,51.0 611.0,33.0 647.0,33.0 647.0,51.0 683.0,51.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="683.0,51.0 683.0,33.0 719.0,33.0 719.0,51.0 755.0,51.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<text x="171" y="79" font-size="12" text-anchor="end">Sampled edge</text>
+<polygon points="183.0,63.0 247.0,63.0 251.0,72.0 247.0,81.0 183.0,81.0 179.0,72.0" fill="#ffffff" stroke="#000" stroke-width="1.2"/>
+<text x="215.0" y="76.0" text-anchor="middle" font-size="11">E0</text>
+<polygon points="255.0,63.0 319.0,63.0 323.0,72.0 319.0,81.0 255.0,81.0 251.0,72.0" fill="#ffffff" stroke="#000" stroke-width="1.2"/>
+<text x="287.0" y="76.0" text-anchor="middle" font-size="11">E1</text>
+<polygon points="327.0,63.0 391.0,63.0 395.0,72.0 391.0,81.0 327.0,81.0 323.0,72.0" fill="#ffffff" stroke="#000" stroke-width="1.2"/>
+<text x="359.0" y="76.0" text-anchor="middle" font-size="11">E2</text>
+<polygon points="399.0,63.0 463.0,63.0 467.0,72.0 463.0,81.0 399.0,81.0 395.0,72.0" fill="#ffffff" stroke="#000" stroke-width="1.2"/>
+<text x="431.0" y="76.0" text-anchor="middle" font-size="11">E3</text>
+<polygon points="471.0,63.0 535.0,63.0 539.0,72.0 535.0,81.0 471.0,81.0 467.0,72.0" fill="#ffffff" stroke="#000" stroke-width="1.2"/>
+<text x="503.0" y="76.0" text-anchor="middle" font-size="11">E4</text>
+<polygon points="543.0,63.0 607.0,63.0 611.0,72.0 607.0,81.0 543.0,81.0 539.0,72.0" fill="#ffffff" stroke="#000" stroke-width="1.2"/>
+<text x="575.0" y="76.0" text-anchor="middle" font-size="11">E5</text>
+<polygon points="615.0,63.0 679.0,63.0 683.0,72.0 679.0,81.0 615.0,81.0 611.0,72.0" fill="#ffffff" stroke="#000" stroke-width="1.2"/>
+<text x="647.0" y="76.0" text-anchor="middle" font-size="11">E6</text>
+<polygon points="687.0,63.0 751.0,63.0 755.0,72.0 751.0,81.0 687.0,81.0 683.0,72.0" fill="#ffffff" stroke="#000" stroke-width="1.2"/>
+<text x="719.0" y="76.0" text-anchor="middle" font-size="11">E7</text>
+<text x="171" y="109" font-size="12" text-anchor="end">i_rst_n</text>
+<polyline points="179.0,93.0 251.0,93.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="251.0,93.0 323.0,93.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="323.0,93.0 323.0,111.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="323.0,111.0 395.0,111.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="395.0,111.0 395.0,93.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="395.0,93.0 467.0,93.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="467.0,93.0 539.0,93.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="539.0,93.0 611.0,93.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="611.0,93.0 683.0,93.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="683.0,93.0 755.0,93.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<text x="171" y="139" font-size="12" text-anchor="end">IRQ pending at boundary</text>
+<polyline points="179.0,141.0 251.0,141.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="251.0,141.0 323.0,141.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="323.0,141.0 395.0,141.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="395.0,141.0 467.0,141.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="467.0,141.0 467.0,123.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="467.0,123.0 539.0,123.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="539.0,123.0 539.0,141.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="539.0,141.0 611.0,141.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="611.0,141.0 611.0,123.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="611.0,123.0 683.0,123.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="683.0,123.0 683.0,141.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="683.0,141.0 755.0,141.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<text x="171" y="169" font-size="12" text-anchor="end">w_irq_take</text>
+<polyline points="179.0,171.0 251.0,171.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="251.0,171.0 323.0,171.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="323.0,171.0 395.0,171.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="395.0,171.0 467.0,171.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="467.0,171.0 467.0,153.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="467.0,153.0 539.0,153.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="539.0,153.0 539.0,171.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="539.0,171.0 611.0,171.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="611.0,171.0 683.0,171.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="683.0,171.0 755.0,171.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<text x="171" y="199" font-size="12" text-anchor="end">Direct ROM request</text>
+<rect x="179.0" y="183.0" width="72.0" height="18.0" fill="#ddd" stroke="#000"/>
+<polygon points="255.0,183.0 319.0,183.0 323.0,192.0 319.0,201.0 255.0,201.0 251.0,192.0" fill="#ffffff" stroke="#000" stroke-width="1.2"/>
+<text x="287.0" y="196.0" text-anchor="middle" font-size="11">A</text>
+<rect x="323.0" y="183.0" width="72.0" height="18.0" fill="#ddd" stroke="#000"/>
+<polygon points="399.0,183.0 463.0,183.0 467.0,192.0 463.0,201.0 399.0,201.0 395.0,192.0" fill="#ffffff" stroke="#000" stroke-width="1.2"/>
+<text x="431.0" y="196.0" text-anchor="middle" font-size="11">Reset PC</text>
+<rect x="467.0" y="183.0" width="72.0" height="18.0" fill="#ddd" stroke="#000"/>
+<polygon points="543.0,183.0 607.0,183.0 611.0,192.0 607.0,201.0 543.0,201.0 539.0,192.0" fill="#ffffff" stroke="#000" stroke-width="1.2"/>
+<text x="575.0" y="196.0" text-anchor="middle" font-size="11">Trap PC</text>
+<polygon points="615.0,183.0 679.0,183.0 683.0,192.0 679.0,201.0 615.0,201.0 611.0,192.0" fill="#ffffff" stroke="#000" stroke-width="1.2"/>
+<text x="647.0" y="196.0" text-anchor="middle" font-size="11">D</text>
+<rect x="683.0" y="183.0" width="72.0" height="18.0" fill="#ddd" stroke="#000"/>
+<text x="171" y="229" font-size="12" text-anchor="end">w_inst_take</text>
+<polyline points="179.0,231.0 251.0,231.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="251.0,231.0 251.0,213.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="251.0,213.0 323.0,213.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="323.0,213.0 323.0,231.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="323.0,231.0 395.0,231.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="395.0,231.0 395.0,213.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="395.0,213.0 467.0,213.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="467.0,213.0 467.0,231.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="467.0,231.0 539.0,231.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="539.0,231.0 539.0,213.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="539.0,213.0 611.0,213.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="611.0,213.0 683.0,213.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="683.0,213.0 683.0,231.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<polyline points="683.0,231.0 755.0,231.0" stroke="#000" stroke-width="1.4" fill="none"/>
+<text x="171" y="259" font-size="12" text-anchor="end">Accepted instruction</text>
+<rect x="179.0" y="243.0" width="72.0" height="18.0" fill="#ddd" stroke="#000"/>
+<polygon points="255.0,243.0 319.0,243.0 323.0,252.0 319.0,261.0 255.0,261.0 251.0,252.0" fill="#ffffff" stroke="#000" stroke-width="1.2"/>
+<text x="287.0" y="256.0" text-anchor="middle" font-size="11">A</text>
+<rect x="323.0" y="243.0" width="72.0" height="18.0" fill="#ddd" stroke="#000"/>
+<polygon points="399.0,243.0 463.0,243.0 467.0,252.0 463.0,261.0 399.0,261.0 395.0,252.0" fill="#ffffff" stroke="#000" stroke-width="1.2"/>
+<text x="431.0" y="256.0" text-anchor="middle" font-size="11">Boot</text>
+<rect x="467.0" y="243.0" width="72.0" height="18.0" fill="#ddd" stroke="#000"/>
+<polygon points="543.0,243.0 607.0,243.0 611.0,252.0 607.0,261.0 543.0,261.0 539.0,252.0" fill="#ffffff" stroke="#000" stroke-width="1.2"/>
+<text x="575.0" y="256.0" text-anchor="middle" font-size="11">ISR</text>
+<polygon points="615.0,243.0 679.0,243.0 683.0,252.0 679.0,261.0 615.0,261.0 611.0,252.0" fill="#ffffff" stroke="#000" stroke-width="1.2"/>
+<text x="647.0" y="256.0" text-anchor="middle" font-size="11">D</text>
+<rect x="683.0" y="243.0" width="72.0" height="18.0" fill="#ddd" stroke="#000"/>
+</svg>

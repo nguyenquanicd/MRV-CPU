@@ -1,0 +1,1 @@
+{"head":{"text":"Additional edge while an interrupt is pending"},"config":{"hscale":2},"signal":[{"name":"i_clk","wave":"p.........."},{"name":"Synchronized IRQ edge","wave":"0.10.10...."},{"name":"Interrupt pending","wave":"0..1....0.."},{"name":"IRQ entry","wave":"0.......10."}]}

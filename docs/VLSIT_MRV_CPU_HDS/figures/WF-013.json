@@ -1,0 +1,38 @@
+{
+  "head": {
+    "text": "BIU combinational ROM lane bypass, no APB fetch"
+  },
+  "config": {
+    "hscale": 2
+  },
+  "signal": [
+    {
+      "name": "i_clk",
+      "wave": "p........."
+    },
+    {
+      "name": "BIU ROM request",
+      "wave": "0.10.10..."
+    },
+    {
+      "name": "ROM word address",
+      "wave": "x.=x.=x...",
+      "data": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "name": "BIU instruction valid",
+      "wave": "0.10.10..."
+    },
+    {
+      "name": "Core consumes word",
+      "wave": "0..10.10.."
+    },
+    {
+      "name": "External APB PSEL",
+      "wave": "0........."
+    }
+  ]
+}
