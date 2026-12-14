@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1206" height="336" viewBox="0 0 1206 336">
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#526c80"/></marker></defs>
+<rect width="1206" height="336" fill="#fff"/>
+<g transform="translate(0 32)">
+<path d="M 240,96.0 C 276.5,96.0 276.5,36.5 313,36.5" fill="none" stroke="#526c80" stroke-width="1.3" marker-end="url(#arrow)"/>
+<circle cx="276.5" cy="66.25" r="8" fill="#fff" stroke="#526c80"/><text x="276.5" y="70.25" text-anchor="middle" font-family="sans-serif" font-size="10">1</text>
+<path d="M 240,108.0 C 288.5,108.0 288.5,155.5 313,155.5" fill="none" stroke="#526c80" stroke-width="1.3" marker-end="url(#arrow)"/>
+<circle cx="276.5" cy="131.75" r="8" fill="#fff" stroke="#526c80"/><text x="276.5" y="135.75" text-anchor="middle" font-family="sans-serif" font-size="10">2</text>
+<path d="M 530,29.0 C 572.0,29.0 572.0,109.5 638,109.5" fill="none" stroke="#526c80" stroke-width="1.3" marker-end="url(#arrow)"/>
+<circle cx="584.0" cy="69.25" r="8" fill="#fff" stroke="#526c80"/><text x="584.0" y="73.25" text-anchor="middle" font-family="sans-serif" font-size="10">3</text>
+<path d="M 530,151.0 C 584.0,151.0 584.0,82.5 638,82.5" fill="none" stroke="#526c80" stroke-width="1.3" marker-end="url(#arrow)"/>
+<circle cx="584.0" cy="116.75" r="8" fill="#fff" stroke="#526c80"/><text x="584.0" y="120.75" text-anchor="middle" font-family="sans-serif" font-size="10">4</text>
+<path d="M 855,108.0 C 916.0,108.0 916.0,91.5 953,91.5" fill="none" stroke="#526c80" stroke-width="1.3" marker-end="url(#arrow)"/>
+<circle cx="904.0" cy="99.75" r="8" fill="#fff" stroke="#526c80"/><text x="904.0" y="103.75" text-anchor="middle" font-family="sans-serif" font-size="10">5</text>
+<rect x="25" y="70" rx="8" width="215" height="52" fill="#d5e8d4" stroke="#32495b"/>
+<text x="132.5" y="101.0" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#142838">scenario_library • vectors</text>
+<rect x="315" y="15" rx="8" width="215" height="52" fill="#b7d9ef" stroke="#32495b"/>
+<text x="422.5" y="46.0" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#142838">isa_model • ISA Python</text>
+<rect x="315" y="125" rx="8" width="215" height="52" fill="#b7d9ef" stroke="#32495b"/>
+<text x="422.5" y="156.0" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#142838">pin_monitor • actual</text>
+<rect x="640" y="70" rx="8" width="215" height="52" fill="#b7d9ef" stroke="#32495b"/>
+<text x="747.5" y="101.0" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#142838">scoreboard • compare</text>
+<rect x="955" y="70" rx="8" width="215" height="52" fill="#b7d9ef" stroke="#32495b"/>
+<text x="1062.5" y="101.0" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#142838">coverage_sink • checked bins</text>
+</g>
+<text x="25.0" y="252" font-family="sans-serif" font-size="13" fill="#142838">1. scenario_library → isa_model · ROM + event script</text>
+<text x="628.0" y="252" font-family="sans-serif" font-size="13" fill="#142838">2. scenario_library → pin_monitor · config/epoch</text>
+<text x="25.0" y="276" font-family="sans-serif" font-size="13" fill="#142838">3. isa_model → scoreboard · expected ordered records</text>
+<text x="628.0" y="276" font-family="sans-serif" font-size="13" fill="#142838">4. pin_monitor → scoreboard · actual ordered records</text>
+<text x="25.0" y="300" font-family="sans-serif" font-size="13" fill="#142838">5. scoreboard → coverage_sink · reconciled checkpoints</text>
+</svg>

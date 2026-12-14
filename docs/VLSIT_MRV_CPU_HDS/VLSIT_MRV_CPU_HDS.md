@@ -3,7 +3,7 @@ document_type: asic_ip_design_specification
 document_id: "MRV-CPU-HDS"
 title: "MRV-CPU Hardware Design Specification"
 ip_name: "MRV-CPU"
-version: "0.8"
+version: "0.9"
 status: "Review Draft"
 language: "SystemVerilog IEEE 1800-2017"
 rtl_rules: "VLSIT_RTL_Design_Rule.md v2"
@@ -315,9 +315,9 @@ The overview shows the proposed internal stage boundaries for one instruction in
 
 | Boundary | Implemented in | Payload captured on its closing edge | Consumer and required alignment |
 |---|---|---|---|
-| F/D, after instruction fetch | CFG-M3, CFG-M4 | 32-bit instruction, its PC or a guaranteed-stable PC association, and validity | Decode consumes the instruction belonging to the captured PC. Reset or redirect invalidates the association. |
-| D/X, after decode | CFG-M2, CFG-M3, CFG-M4 | Operand A/B, store data when used, operation and writeback selectors, destination register, memory command type, branch/target/alignment control and instruction PC association. Capture PC+4 here or earlier when using the proposed link-path optimization. | Execute consumes corresponding data and control together. APB receives address and store data from the same instruction. |
-| X/C, after execute | CFG-M4 | ALU result or effective address, store data for a write, next-PC candidate or aligned control-transfer result, link value or its retained association, destination, commit/writeback controls | Commit uses the captured result, or holds the memory descriptor until the BIU returns completion. |
+| F/D, after instruction fetch | CFG-M3, CFG-M4 | 32-bit instruction and first register operand, with a stable PC association and validity | Read rs1 when the ROM word is accepted. Decode uses the same port to read rs2 on the next cycle. Reset or redirect invalidates the association. |
+| D/X, after decode | CFG-M2, CFG-M3, CFG-M4 | Operation and writeback selectors, rs1 operand, destination, immediate and control metadata. M2 retains the rs2 index, while M3 and M4 retain its value. | M2 reads rs2 in Execute. M3 and M4 use both captured operands. APB receives the effective address and store data from the same instruction. |
+| X/C, after execute | CFG-M4 | Result or effective address, write data, destination, control flags and four byte-equality flags for branches | Commit reduces the byte flags to resolve BEQ/BNE and qualifies a taken-branch alignment trap. An issued memory instruction holds its descriptor until BIU completion. |
 | Architectural commit | All | PC, register write data and destination when enabled | Update once. Single-cycle has no F/D, D/X or X/C stage register. |
 | ROM response and APB command/completion | Independently selected | Synchronous ROM response/valid association, and APB descriptor and response status | These are interface registers. They do not change the configured base stage count; they may add fetch or APB latency. See `10.3 and DEC-001/005. |
 
@@ -331,25 +331,28 @@ The CPU has clock/reset, asynchronous interrupt input, a fixed instruction-memor
 
 | Port | Direction | Width | Clock domain | Signal type | Meaning | Reset / idle |
 |---|---|---:|---|---|---|---|
-| `i_clk` | Input | 1 | CLK-CORE | clock | Rising-edge CPU, ROM wrapper and APB clock | Platform clock |
-| `i_rst_n` | Input | 1 | CLK-CORE | reset | Synchronous active-low CPU reset | Low during reset |
-| `i_interrupt` | Input | PARA_IRQ_NUM | Asynchronous | level | External IRQ vector, independently synchronized and edge-captured | Low when inactive |
+| `i_clk_core` | Input | 1 | CLK-CORE | clock | Rising-edge CPU, ROM wrapper and APB clock | Platform clock |
+| `i_rst_n_core` | Input | 1 | CLK-CORE | reset | Synchronous active-low CPU reset | Low during reset |
+| `i_int_ext` | Input | PARA_IRQ_NUM | Asynchronous | level | External IRQ vector, independently synchronized and edge-captured | Low when inactive |
 | `o_imem_addr` | Output | 32 | CLK-CORE | data, qualified by fetch request | Instruction byte address | Reset vector |
 | `i_imem_data` | Input | 32 | CLK-CORE | data, valid at profile capture edge | Addressed instruction word | Ignored when unqualified |
 | `o_imem_req` | Output | 1 | CLK-CORE | level | New. Qualifies instruction address | Low |
-| `o_paddr` | Output | 32 | CLK-CORE | data, qualified by select | APB byte address | Zero after reset |
-| `o_pwdata` | Output | 32 | CLK-CORE | data, qualified by selected write | APB write word | Zero after reset |
-| `i_prdata` | Input | 32 | CLK-CORE | data, valid on successful read completion | APB read word | Ignored otherwise |
-| `o_pwrite` | Output | 1 | CLK-CORE | level | Write direction | Low after reset |
-| `o_psel` | Output | 1 | CLK-CORE | level | Selects APB endpoint | Low |
-| `o_penable` | Output | 1 | CLK-CORE | level | Qualifies APB ACCESS | Low |
-| `i_pready` | Input | 1 | CLK-CORE | level | Completes selected ACCESS | Ignored outside ACCESS |
-| `o_pstrb` | Output | 4 | CLK-CORE | data, qualified by select | New. Byte strobes for full-word stores | Zero on read and reset |
-| `o_pprot` | Output | 3 | CLK-CORE | static | New. SoC-approved APB protection attributes | Configured constant |
-| `i_pslverr` | Input | 1 | CLK-CORE | level | APB error. Sample only with selected ACCESS and PREADY. Tie low at integration if the completer has no error output. | Ignored elsewhere |
-| `o_fault` | Output | 1 | CLK-CORE | level | Sticky APB fault halt. High after the Core consumes the matching error response. | Low after sampled reset |
+| `o_apb_paddr` | Output | 32 | CLK-CORE | data, qualified by select | APB byte address | Zero after reset |
+| `o_apb_pwdata` | Output | 32 | CLK-CORE | data, qualified by selected write | APB write word | Zero after reset |
+| `i_apb_prdata` | Input | 32 | CLK-CORE | data, valid on successful read completion | APB read word | Ignored otherwise |
+| `o_apb_pwrite` | Output | 1 | CLK-CORE | level | Write direction | Low after reset |
+| `o_apb_psel` | Output | 1 | CLK-CORE | level | Selects APB endpoint | Low |
+| `o_apb_penable` | Output | 1 | CLK-CORE | level | Qualifies APB ACCESS | Low |
+| `i_apb_pready` | Input | 1 | CLK-CORE | level | Completes selected ACCESS | Ignored outside ACCESS |
+| `o_apb_pstrb` | Output | 4 | CLK-CORE | data, qualified by select | New. Byte strobes for full-word stores | Zero on read and reset |
+| `o_apb_pprot` | Output | 3 | CLK-CORE | static | New. SoC-approved APB protection attributes | Configured constant |
+| `i_apb_pslverr` | Input | 1 | CLK-CORE | level | APB error. Sample only with selected ACCESS and PREADY. Tie low at integration if the completer has no error output. | Ignored elsewhere |
+| `o_sts_fault` | Output | 1 | CLK-CORE | level | Sticky APB fault halt. High after the Core consumes the matching error response. | Low after sampled reset |
 
 ### 6.3 Protocol behavior
+
+The physical top uses the VLSIT names in §6.2. Existing state views and timing drawings use logical signal aliases from the earlier specification. APB aliases gain the apb group prefix at the pin boundary. The other boundary aliases resolve to `i_clk_core`, `i_rst_n_core`, `i_int_ext` and `o_sts_fault`. They refer to the same sampled events and transfer semantics.
+
 
 REF-001 ``3.1, 3.3 and 4.1 define SETUP and ACCESS. SETUP uses select high and enable low. ACCESS follows on the next rising edge. The completion edge has `o_psel && o_penable && i_pready`. Address, direction, strobes, protection and applicable write data remain stable through the completion edge. `PSTRB` is `4'b1111` on a full-word write and zero on a read. `PPROT[2]` indicates a data access for every CPU APB transfer. The SoC shall approve the privilege/security attribute constants. See REF-001 §§3.2, 3.4 and 3.5.
 
@@ -2244,7 +2247,9 @@ The Core stage endpoint is architectural writeback or next-PC commit in S1, the 
 
 At **800 MHz**, each setup path must meet the **1.25 ns** period with the applicable clock-to-output, combinational and wire delays, setup time and clock uncertainty. Check setup and hold at the required process, voltage and temperature corners. For the synchronous macro, also check the library minimum cycle time and clock pulse widths. Moving the same adapter out of the BIU may affect placement and routing. Timing priority for the direct macro build is an evaluation choice, with no measured route advantage assumed.
 
-No mapped depth, delay, slack or cell count has been measured for these four proposed configurations. For each legal build, report the worst fetch and overall path endpoints, delay in ns, setup and hold slack, mapped levels, CPU combinational and sequential cell counts, and ROM area. Hold the firmware image, ROM depth, Core schedule, timer/IRQ parameters, memory model for each route pair and constraints fixed. State whether combinational ROM logic is included in the cell count or separately accounted for. Report macro area separately and include it in the total implementation area. Apply the accepted 16-register CPU cell ceilings of **2,590** for S1 and **2,664** for multi-cycle against their matching baselines, using the same measurement boundary. A production choice requires timing and resource evidence. Among passing builds, select the one with the fewest cycles for the production firmware workload.
+The [overall specification](../MRV-CPU-OVERALL-SPEC.md#measured-generic-size-and-depth) records generic cell counts and logic depth for all 14 legal optimized builds. The two routes give equal results for each matching schedule and ROM timing. S1 uses 5,295 cells and 30 levels, down from 5,412 cells and 53 levels in v3. M2 uses 4,855–4,858 cells and 29 levels, M3 uses 4,978–4,979 cells and 25 levels, and M4 uses 5,141–5,144 cells and 21 levels. M2 gives the fewest multi-cycle instruction cycles. M4 gives the shallowest measured path, one level above the 20-level limit. The generic measurements exclude ROM storage. The 25-level S1 target and the accepted 16-register CPU cell ceilings of **2,590** for S1 and **2,664** for multi-cycle remain unmet.
+
+For production, report the worst fetch and overall path endpoints, delay in ns, setup and hold slack, library-mapped CPU cell area and ROM area for each evaluated build. Hold the firmware, ROM depth, schedule, timer and IRQ parameters, ROM model and constraints fixed across a route pair. Include the ROM area in the implementation total. Among builds that meet the timing and area targets, select the lowest cycle count for the production firmware workload.
 
 ## 14. RTL implementation contract
 
@@ -2254,21 +2259,42 @@ Use VLSIT v2 with static elaboration choices, one shared datapath, and explicit 
 
 ### 14.2 RTL hierarchy
 
-| Module | Count | Function | Source | Module specification |
+The production filelist has three SystemVerilog sources with one design module in each.
+
+| Source | Module | Ownership |
+|---|---|---|
+| `configurable_cpu/rtl/m_vlsit_mrv_cpu.sv` | `m_vlsit_mrv_cpu` | One CPU, the elaborated instruction route, APB4 requester and local timer |
+| `configurable_cpu/rtl/csr/m_vlsit_csr_mrv_cpu.sv` | `m_vlsit_csr_mrv_cpu` | Generated CSR with same-clock access |
+| `configurable_cpu/rtl/m_vlsit_tie.sv` | `m_vlsit_tie` | CSR version and protection-control constants |
+
+```mermaid
+flowchart LR
+    subgraph top[m_vlsit_mrv_cpu]
+      C[Scheduler and one datapath] <--> F[Selected ROM route]
+      C <--> B[APB4 requester and local decode]
+      B <--> T[Timer]
+    end
+    F <-->|Instruction words| R[On-chip ROM interface]
+    B <-->|Private local bus| S[m_vlsit_csr_mrv_cpu]
+    V[m_vlsit_tie] --> S
+    B <-->|Data transactions| A[APB4 pins]
+```
+
+The functional diagrams and child specifications describe logic that was merged into the top. They identify algorithm and interface responsibilities within the module.
+
+| Functional boundary | Logical count | Function | HDS classification | Functional description |
 |---|---:|---|---|---|
 | `m_vlsit_mrv_cpu` | 1 | Structural top | top | This document |
-| `m_vlsit_mrv_cpu_core` | 1 | Scheduler, PC and commit | new | [M01 specification and diagram](modules/M01_m_vlsit_mrv_cpu_core.md) |
-| `m_vlsit_mrv_cpu_imem` | 1 | ROM latency and association, instantiated in the BIU or at the top | new | [M02 specification and diagram](modules/M02_m_vlsit_mrv_cpu_imem.md) |
-| `m_vlsit_mrv_cpu_ctrl` | 1 | Decode/control | structural | [M03 specification and diagram](modules/M03_m_vlsit_mrv_cpu_ctrl.md) |
-| `m_vlsit_mrv_cpu_alu` | 1 | Shared ALU | structural | [M04 specification and diagram](modules/M04_m_vlsit_mrv_cpu_alu.md) |
-| `m_vlsit_mrv_cpu_regfile` | 1 | Register storage/read paths | structural | [M05 specification and diagram](modules/M05_m_vlsit_mrv_cpu_regfile.md) |
-| `m_vlsit_mrv_cpu_biu` | 1 | APB4 Requester, internal timer/IRQ-window decode and optional instruction lane | structural | [M06 specification and diagram](modules/M06_m_vlsit_mrv_cpu_biu.md) |
-| `m_vlsit_mrv_cpu_immgen` | 1 | Immediate generation | reused | [Baseline specification](../MRV-CPU-SPEC.md) |
-| `m_vlsit_mrv_cpu_brcomp` | 1 | Compare operands | reused | [Baseline specification](../MRV-CPU-SPEC.md) |
+| `m_vlsit_mrv_cpu_core` | 1 | Scheduler, PC and commit | logical | [M01 specification and diagram](modules/M01_m_vlsit_mrv_cpu_core.md) |
+| `m_vlsit_mrv_cpu_imem` | 1 | ROM latency and association, instantiated in the BIU or at the top | logical | [M02 specification and diagram](modules/M02_m_vlsit_mrv_cpu_imem.md) |
+| `m_vlsit_mrv_cpu_ctrl` | 1 | Decode/control | logical | [M03 specification and diagram](modules/M03_m_vlsit_mrv_cpu_ctrl.md) |
+| `m_vlsit_mrv_cpu_alu` | 1 | Shared ALU | logical | [M04 specification and diagram](modules/M04_m_vlsit_mrv_cpu_alu.md) |
+| `m_vlsit_mrv_cpu_regfile` | 1 | Register storage/read paths | logical | [M05 specification and diagram](modules/M05_m_vlsit_mrv_cpu_regfile.md) |
+| `m_vlsit_mrv_cpu_biu` | 1 | APB4 Requester, internal timer/IRQ-window decode and optional instruction lane | logical | [M06 specification and diagram](modules/M06_m_vlsit_mrv_cpu_biu.md) |
+| `m_vlsit_mrv_cpu_immgen` | 1 | Immediate generation | logical | [Baseline specification](../MRV-CPU-SPEC.md) |
+| `m_vlsit_mrv_cpu_brcomp` | 1 | Compare operands | logical | [Baseline specification](../MRV-CPU-SPEC.md) |
 
-The reused modules also have logic views: [Immediate generator](modules/figures/logic_immgen.svg) ([draw.io](modules/figures/logic_immgen.drawio)) and [Branch comparator](modules/figures/logic_brcomp.svg) ([draw.io](modules/figures/logic_brcomp.drawio)).
-
-The BIU contains the local timer and MMIO logic. The instruction adapter has exactly one elaborated instance under the selected parent. The Core implements the local IRQ admission logic and machine trap state. No second CPU or second external APB Requester is instantiated.
+Internal operand storage is schedule dependent. S1 reads two operands together. The multi-cycle profiles read rs1 in the decode interval and reuse that port in Execute for rs2. The branch comparator or store data selector sees the second operand while the address ALU uses the saved first operand. The cycle partition in §4 remains the reference.
 
 ### 14.3 Synthesis assumptions
 
@@ -2377,6 +2403,8 @@ Peripheral interlocks belong to the SoC. The firmware uses the approved clock/re
 | DEC-012 | Confirmed, 2026-12-13 | Production MRV-CPU executes exclusively from on-chip ROM. Combinational ROM and synchronous ROM macro are elaboration-time implementation profiles. The boot-source strap, RAM execution and external QSPI Flash recovery are out of scope. | A production ROM image has no field code update path. |
 | DEC-013 | Confirmed, 2026-12-13 | Every instruction fetch uses the elaboration-selected BIU or direct ROM path. | BIU routing is the default. Production remains ROM-only per DEC-012. |
 | DEC-014 | Approved in implementation plan v2 | The new RTL lives in `configurable_cpu/`. The ROM window uses byte base and size parameters. An unmapped aligned fetch takes machine instruction access fault cause 1 with the address in mtval. The local CSR aperture is 16 aligned bytes. CSR version is 1.0. | Fixed-latency ROM is verified with a functional model. The target macro binding, physical input constraints and SoC address/protection values remain integration inputs. |
+| DEC-015 | Confirmed, 2026-12-14 | Use the three-file VLSIT v3 layout and top-level names in §6.2. Keep the generated CSR at version 1.0 in same-clock mode. | The two historical variants keep their own interfaces. The production CPU elaborates one ROM route and has no design package. |
+| DEC-016 | Implemented, 2026-12-14 | Optimize the three-file configurable CPU within the existing 16-instruction and latency contract. Decode instruction enables directly, separate control and alignment checks from writeback, and use existing stage boundaries for operand and branch comparison work. | ROM and APB timing, IRQ entry and return, exception timing and the generated CSR version stay as specified. Report the measured depth and area against the existing targets in §13.4. |
 
 ## 21. Glossary
 

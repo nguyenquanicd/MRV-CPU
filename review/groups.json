@@ -1,0 +1,96 @@
+{
+  "schema": "vlsit-gate-groups/1",
+  "groups": [
+    {
+      "id": "G-01",
+      "root_cause": "JALR target alignment",
+      "members": [
+        "F-002",
+        "PB-02"
+      ],
+      "severities": [
+        "High"
+      ],
+      "count": 2,
+      "merged": true
+    },
+    {
+      "id": "G-02",
+      "root_cause": "implementation evidence and synthesis documentation",
+      "members": [
+        "F-007"
+      ],
+      "severities": [
+        "Low"
+      ],
+      "count": 1,
+      "merged": false
+    },
+    {
+      "id": "G-03",
+      "root_cause": "reset synchronization contract",
+      "members": [
+        "F-004",
+        "PB-04"
+      ],
+      "severities": [
+        "High",
+        "Medium"
+      ],
+      "count": 2,
+      "merged": true
+    },
+    {
+      "id": "G-04",
+      "root_cause": "stall register-write gating",
+      "members": [
+        "F-003",
+        "PB-03"
+      ],
+      "severities": [
+        "High",
+        "Medium"
+      ],
+      "count": 2,
+      "merged": true
+    },
+    {
+      "id": "G-05",
+      "root_cause": "stall-vs-interrupt priority",
+      "members": [
+        "F-001",
+        "PB-01"
+      ],
+      "severities": [
+        "High"
+      ],
+      "count": 2,
+      "merged": true
+    },
+    {
+      "id": "G-06",
+      "root_cause": "testbench failure propagation",
+      "members": [
+        "F-005"
+      ],
+      "severities": [
+        "Medium"
+      ],
+      "count": 1,
+      "merged": false
+    },
+    {
+      "id": "G-07",
+      "root_cause": "top-level interface specification",
+      "members": [
+        "F-006"
+      ],
+      "severities": [
+        "Medium"
+      ],
+      "count": 1,
+      "merged": false
+    }
+  ],
+  "count": 7
+}

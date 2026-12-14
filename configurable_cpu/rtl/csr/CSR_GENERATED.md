@@ -14,10 +14,11 @@ Do not edit these files by hand (rule R-073). Change the workbook and run `vlsit
 | Generator version | 3.7 |
 | PARA_ASYNCHRONOUS default | 0 (register clock = i_clk_apb) |
 | Registers | 4 |
-| Generated | 2026-12-13T22:01:08 |
+| Generated | 2026-12-14T05:18:27 |
 | Ports | 24 (checked against the workbook) |
 
 | File | SHA-256 |
 |---|---|
-| m_vlsit_csr_mrv_cpu.sv | 1ce86e144a508bfbcca7009c21b861cb0ecb59401b1087bfe55ae08748e9e57c |
-| m_vlsit_csr_sync.sv | 850ffa2c2942fb9d82c9c153095bd725797693d02df11801f0ff08b5e489070d |
+| m_vlsit_csr_mrv_cpu.sv | 337f3566a029fb856fe4c0ac84e761c19a468282393fbf0c9cc75e9027dade93 |
+
+The CPU includes the same-clock generated module only. Its optional asynchronous adapter is generated in the staging directory and is not in the production filelist.

@@ -1,0 +1,126 @@
+{
+  "findings": [
+    {
+      "id": "F-001",
+      "severity": "High",
+      "verdict": "fix RTL",
+      "root_cause": "stall-vs-interrupt priority",
+      "evidence": "MRV-CPU-SPEC.md §Stall Logic and §Interrupt Logic; rtl/m_vlsit_mrv_cpu_ctrl.sv:58,64-65; rtl/m_vlsit_mrv_cpu.sv:63,83-93",
+      "engineer_confirmation": "Pending",
+      "engineer": "",
+      "date": "",
+      "traced": false
+    },
+    {
+      "id": "F-002",
+      "severity": "High",
+      "verdict": "fix RTL",
+      "root_cause": "JALR target alignment",
+      "evidence": "MRV-CPU-SPEC.md §Supported Instructions (jalr); rtl/m_vlsit_mrv_cpu.sv:77-85; rtl/m_vlsit_mrv_cpu_ctrl.sv:53,58",
+      "engineer_confirmation": "Pending",
+      "engineer": "",
+      "date": "",
+      "traced": false
+    },
+    {
+      "id": "F-003",
+      "severity": "High",
+      "verdict": "fix RTL",
+      "root_cause": "stall register-write gating",
+      "evidence": "MRV-CPU-SPEC.md §Stall Logic table; rtl/m_vlsit_mrv_cpu_ctrl.sv:58,64; rtl/m_vlsit_mrv_cpu_regfile.sv:24-30",
+      "engineer_confirmation": "Pending",
+      "engineer": "",
+      "date": "",
+      "traced": true
+    },
+    {
+      "id": "F-004",
+      "severity": "High",
+      "verdict": "fix RTL",
+      "root_cause": "reset synchronization contract",
+      "evidence": "MRV-CPU-SPEC.md §Architecture; rtl/m_vlsit_mrv_cpu.sv:65-75,95-100; rtl/m_vlsit_mrv_cpu_biu.sv:44-46,50-54,102-107,147-150; rtl/m_vlsit_mrv_cpu_regfile.sv:24-32",
+      "engineer_confirmation": "Pending",
+      "engineer": "",
+      "date": "",
+      "traced": false
+    },
+    {
+      "id": "F-005",
+      "severity": "Medium",
+      "verdict": "fix RTL",
+      "root_cause": "testbench failure propagation",
+      "evidence": "sim/tests/instructions_test/tb.sv:153-170,280-295; sim/tests/fibonacci/tb.sv:110-122,189-192; sim/tests/sort_dmem/tb.sv:89-101,154-157",
+      "engineer_confirmation": "Pending",
+      "engineer": "",
+      "date": "",
+      "traced": false
+    },
+    {
+      "id": "F-006",
+      "severity": "Medium",
+      "verdict": "fix HAS",
+      "root_cause": "top-level interface specification",
+      "evidence": "MRV-CPU-SPEC.md §Hardware Components; rtl/m_vlsit_mrv_cpu.sv:10-33",
+      "engineer_confirmation": "Pending",
+      "engineer": "",
+      "date": "",
+      "traced": false
+    },
+    {
+      "id": "F-007",
+      "severity": "Low",
+      "verdict": "fix SDC",
+      "root_cause": "implementation evidence and synthesis documentation",
+      "evidence": "README.md; lint/run_lint.sh; repository file inventory and artifact scan dated 2026-12-13",
+      "engineer_confirmation": "Pending",
+      "engineer": "",
+      "date": "",
+      "traced": true
+    },
+    {
+      "id": "PB-01",
+      "severity": "High",
+      "verdict": "fix RTL",
+      "root_cause": "stall-vs-interrupt priority",
+      "evidence": "rtl/m_vlsit_mrv_cpu.sv:63,83-93; rtl/m_vlsit_mrv_cpu_ctrl.sv:58,64-65",
+      "engineer_confirmation": "Pending",
+      "engineer": "",
+      "date": "",
+      "traced": false
+    },
+    {
+      "id": "PB-02",
+      "severity": "High",
+      "verdict": "fix RTL",
+      "root_cause": "JALR target alignment",
+      "evidence": "rtl/m_vlsit_mrv_cpu.sv:77-85; rtl/m_vlsit_mrv_cpu_ctrl.sv:53,58",
+      "engineer_confirmation": "Pending",
+      "engineer": "",
+      "date": "",
+      "traced": false
+    },
+    {
+      "id": "PB-03",
+      "severity": "Medium",
+      "verdict": "fix RTL",
+      "root_cause": "stall register-write gating",
+      "evidence": "rtl/m_vlsit_mrv_cpu_ctrl.sv:58,64-65; rtl/m_vlsit_mrv_cpu_regfile.sv:24-30",
+      "engineer_confirmation": "Pending",
+      "engineer": "",
+      "date": "",
+      "traced": false
+    },
+    {
+      "id": "PB-04",
+      "severity": "Medium",
+      "verdict": "fix RTL",
+      "root_cause": "reset synchronization contract",
+      "evidence": "rtl/m_vlsit_mrv_cpu.sv:65-75,95-100; rtl/m_vlsit_mrv_cpu_biu.sv:44-54; rtl/m_vlsit_mrv_cpu_regfile.sv:24-32",
+      "engineer_confirmation": "Pending",
+      "engineer": "",
+      "date": "",
+      "traced": false
+    }
+  ],
+  "adapter_note": "Scorecard severities Major/Minor/Observation are mapped to gate severities High/Medium/Low. Canonical verdict fix is normalized to the gate vocabulary; fix HAS/SDC is used for documentation/constraint evidence items. These are proposed classifications only, not engineer decisions or completed fixes."
+}

@@ -1,0 +1,8 @@
+# Benchmark "netlist" written by ABC on Sun Dec 13 20:15:12 2026
+.model netlist
+.inputs ys__n0 ys__n1 ys__n3 ys__n4 ys__n5 ys__n7
+.outputs ys__n2 ys__n6 ys__n8
+.gate AND  A=ys__n0 B=ys__n1 Y=ys__n2
+.gate MUX  A=ys__n3 B=ys__n4 S=ys__n5 Y=ys__n6
+.gate MUX  A=ys__n3 B=ys__n4 S=ys__n7 Y=ys__n8
+.end

@@ -1,0 +1,540 @@
+{
+  "folder": "C:\\HQuan\\102_MyGithub\\MRV-CPU\\rtl",
+  "files": [
+    "C:\\HQuan\\102_MyGithub\\MRV-CPU\\rtl\\m_vlsit_mrv_cpu.sv",
+    "C:\\HQuan\\102_MyGithub\\MRV-CPU\\rtl\\m_vlsit_mrv_cpu_alu.sv",
+    "C:\\HQuan\\102_MyGithub\\MRV-CPU\\rtl\\m_vlsit_mrv_cpu_biu.sv",
+    "C:\\HQuan\\102_MyGithub\\MRV-CPU\\rtl\\m_vlsit_mrv_cpu_brcomp.sv",
+    "C:\\HQuan\\102_MyGithub\\MRV-CPU\\rtl\\m_vlsit_mrv_cpu_ctrl.sv",
+    "C:\\HQuan\\102_MyGithub\\MRV-CPU\\rtl\\m_vlsit_mrv_cpu_immgen.sv",
+    "C:\\HQuan\\102_MyGithub\\MRV-CPU\\rtl\\m_vlsit_mrv_cpu_regfile.sv"
+  ],
+  "modules": [
+    {
+      "name": "m_vlsit_mrv_cpu",
+      "file": "C:\\HQuan\\102_MyGithub\\MRV-CPU\\rtl\\m_vlsit_mrv_cpu.sv",
+      "line": 10,
+      "ports": [
+        {
+          "name": "i_clk",
+          "direction": "input",
+          "width": "1",
+          "line": 15
+        },
+        {
+          "name": "i_rst_n",
+          "direction": "input",
+          "width": "1",
+          "line": 16
+        },
+        {
+          "name": "i_interrupt",
+          "direction": "input",
+          "width": "1",
+          "line": 19
+        },
+        {
+          "name": "o_imem_addr",
+          "direction": "output",
+          "width": "32",
+          "line": 22
+        },
+        {
+          "name": "i_imem_data",
+          "direction": "input",
+          "width": "32",
+          "line": 23
+        },
+        {
+          "name": "o_paddr",
+          "direction": "output",
+          "width": "32",
+          "line": 26
+        },
+        {
+          "name": "o_pwdata",
+          "direction": "output",
+          "width": "32",
+          "line": 27
+        },
+        {
+          "name": "i_prdata",
+          "direction": "input",
+          "width": "32",
+          "line": 28
+        },
+        {
+          "name": "o_pwrite",
+          "direction": "output",
+          "width": "1",
+          "line": 29
+        },
+        {
+          "name": "o_psel",
+          "direction": "output",
+          "width": "1",
+          "line": 30
+        },
+        {
+          "name": "o_penable",
+          "direction": "output",
+          "width": "1",
+          "line": 31
+        },
+        {
+          "name": "i_pready",
+          "direction": "input",
+          "width": "1",
+          "line": 32
+        }
+      ],
+      "parameters": [
+        {
+          "name": "PARA_RESET_VECTOR",
+          "default": "32'h00001000",
+          "line": 11
+        },
+        {
+          "name": "PARA_INT_VECTOR",
+          "default": "12'h100",
+          "line": 12
+        }
+      ],
+      "localparams": [],
+      "fsm_states": [],
+      "always_ff": [
+        {
+          "sensitivity": "posedge i_clk or negedge i_rst_n",
+          "line": 65
+        },
+        {
+          "sensitivity": "posedge i_clk or negedge i_rst_n",
+          "line": 95
+        }
+      ],
+      "instances": [
+        {
+          "type": "m_vlsit_mrv_cpu_regfile",
+          "name": "u_regfile_0",
+          "line": 103
+        },
+        {
+          "type": "m_vlsit_mrv_cpu_brcomp",
+          "name": "u_brcomp_0",
+          "line": 115
+        },
+        {
+          "type": "m_vlsit_mrv_cpu_ctrl",
+          "name": "u_ctrl_0",
+          "line": 121
+        },
+        {
+          "type": "m_vlsit_mrv_cpu_immgen",
+          "name": "u_immgen_0",
+          "line": 137
+        },
+        {
+          "type": "m_vlsit_mrv_cpu_alu",
+          "name": "u_alu_0",
+          "line": 143
+        },
+        {
+          "type": "m_vlsit_mrv_cpu_biu",
+          "name": "u_biu_0",
+          "line": 150
+        }
+      ]
+    },
+    {
+      "name": "m_vlsit_mrv_cpu_alu",
+      "file": "C:\\HQuan\\102_MyGithub\\MRV-CPU\\rtl\\m_vlsit_mrv_cpu_alu.sv",
+      "line": 10,
+      "ports": [
+        {
+          "name": "i_data_a",
+          "direction": "input",
+          "width": "32",
+          "line": 11
+        },
+        {
+          "name": "i_data_b",
+          "direction": "input",
+          "width": "32",
+          "line": 12
+        },
+        {
+          "name": "i_sel",
+          "direction": "input",
+          "width": "4",
+          "line": 13
+        },
+        {
+          "name": "o_data",
+          "direction": "output",
+          "width": "32",
+          "line": 14
+        }
+      ],
+      "parameters": [],
+      "localparams": [],
+      "fsm_states": [],
+      "always_ff": [],
+      "instances": []
+    },
+    {
+      "name": "m_vlsit_mrv_cpu_biu",
+      "file": "C:\\HQuan\\102_MyGithub\\MRV-CPU\\rtl\\m_vlsit_mrv_cpu_biu.sv",
+      "line": 10,
+      "ports": [
+        {
+          "name": "i_clk",
+          "direction": "input",
+          "width": "1",
+          "line": 12
+        },
+        {
+          "name": "i_rst_n",
+          "direction": "input",
+          "width": "1",
+          "line": 13
+        },
+        {
+          "name": "i_addr",
+          "direction": "input",
+          "width": "32",
+          "line": 16
+        },
+        {
+          "name": "i_data_w",
+          "direction": "input",
+          "width": "32",
+          "line": 17
+        },
+        {
+          "name": "o_data_r",
+          "direction": "output",
+          "width": "32",
+          "line": 18
+        },
+        {
+          "name": "i_mem_r",
+          "direction": "input",
+          "width": "1",
+          "line": 19
+        },
+        {
+          "name": "i_mem_w",
+          "direction": "input",
+          "width": "1",
+          "line": 20
+        },
+        {
+          "name": "o_stall",
+          "direction": "output",
+          "width": "1",
+          "line": 21
+        },
+        {
+          "name": "o_paddr",
+          "direction": "output",
+          "width": "32",
+          "line": 24
+        },
+        {
+          "name": "o_pwdata",
+          "direction": "output",
+          "width": "32",
+          "line": 25
+        },
+        {
+          "name": "i_prdata",
+          "direction": "input",
+          "width": "32",
+          "line": 26
+        },
+        {
+          "name": "o_pwrite",
+          "direction": "output",
+          "width": "1",
+          "line": 27
+        },
+        {
+          "name": "o_psel",
+          "direction": "output",
+          "width": "1",
+          "line": 28
+        },
+        {
+          "name": "o_penable",
+          "direction": "output",
+          "width": "1",
+          "line": 29
+        },
+        {
+          "name": "i_pready",
+          "direction": "input",
+          "width": "1",
+          "line": 30
+        }
+      ],
+      "parameters": [],
+      "localparams": [],
+      "fsm_states": [],
+      "always_ff": [
+        {
+          "sensitivity": "posedge i_clk or negedge i_rst_n",
+          "line": 44
+        },
+        {
+          "sensitivity": "posedge i_clk or negedge i_rst_n",
+          "line": 50
+        },
+        {
+          "sensitivity": "posedge i_clk or negedge i_rst_n",
+          "line": 102
+        },
+        {
+          "sensitivity": "posedge i_clk or negedge i_rst_n",
+          "line": 147
+        }
+      ],
+      "instances": []
+    },
+    {
+      "name": "m_vlsit_mrv_cpu_brcomp",
+      "file": "C:\\HQuan\\102_MyGithub\\MRV-CPU\\rtl\\m_vlsit_mrv_cpu_brcomp.sv",
+      "line": 10,
+      "ports": [
+        {
+          "name": "i_data_a",
+          "direction": "input",
+          "width": "32",
+          "line": 11
+        },
+        {
+          "name": "i_data_b",
+          "direction": "input",
+          "width": "32",
+          "line": 12
+        },
+        {
+          "name": "o_br_equal",
+          "direction": "output",
+          "width": "1",
+          "line": 13
+        }
+      ],
+      "parameters": [],
+      "localparams": [],
+      "fsm_states": [],
+      "always_ff": [],
+      "instances": []
+    },
+    {
+      "name": "m_vlsit_mrv_cpu_ctrl",
+      "file": "C:\\HQuan\\102_MyGithub\\MRV-CPU\\rtl\\m_vlsit_mrv_cpu_ctrl.sv",
+      "line": 10,
+      "ports": [
+        {
+          "name": "i_inst",
+          "direction": "input",
+          "width": "32",
+          "line": 11
+        },
+        {
+          "name": "i_br_eq",
+          "direction": "input",
+          "width": "1",
+          "line": 12
+        },
+        {
+          "name": "i_biu_stall",
+          "direction": "input",
+          "width": "1",
+          "line": 13
+        },
+        {
+          "name": "i_interrupt",
+          "direction": "input",
+          "width": "1",
+          "line": 14
+        },
+        {
+          "name": "o_imm_sel",
+          "direction": "output",
+          "width": "5",
+          "line": 15
+        },
+        {
+          "name": "o_alu_sel",
+          "direction": "output",
+          "width": "4",
+          "line": 16
+        },
+        {
+          "name": "o_pc_sel",
+          "direction": "output",
+          "width": "2",
+          "line": 17
+        },
+        {
+          "name": "o_reg_wen",
+          "direction": "output",
+          "width": "1",
+          "line": 18
+        },
+        {
+          "name": "o_b_sel",
+          "direction": "output",
+          "width": "1",
+          "line": 19
+        },
+        {
+          "name": "o_a_sel",
+          "direction": "output",
+          "width": "1",
+          "line": 20
+        },
+        {
+          "name": "o_mem_w",
+          "direction": "output",
+          "width": "1",
+          "line": 21
+        },
+        {
+          "name": "o_mem_r",
+          "direction": "output",
+          "width": "1",
+          "line": 22
+        },
+        {
+          "name": "o_wb_sel",
+          "direction": "output",
+          "width": "2",
+          "line": 23
+        }
+      ],
+      "parameters": [],
+      "localparams": [],
+      "fsm_states": [],
+      "always_ff": [],
+      "instances": []
+    },
+    {
+      "name": "m_vlsit_mrv_cpu_immgen",
+      "file": "C:\\HQuan\\102_MyGithub\\MRV-CPU\\rtl\\m_vlsit_mrv_cpu_immgen.sv",
+      "line": 10,
+      "ports": [
+        {
+          "name": "i_instr",
+          "direction": "input",
+          "width": "25",
+          "line": 11
+        },
+        {
+          "name": "i_sel",
+          "direction": "input",
+          "width": "5",
+          "line": 12
+        },
+        {
+          "name": "o_imm",
+          "direction": "output",
+          "width": "32",
+          "line": 13
+        }
+      ],
+      "parameters": [],
+      "localparams": [],
+      "fsm_states": [],
+      "always_ff": [],
+      "instances": []
+    },
+    {
+      "name": "m_vlsit_mrv_cpu_regfile",
+      "file": "C:\\HQuan\\102_MyGithub\\MRV-CPU\\rtl\\m_vlsit_mrv_cpu_regfile.sv",
+      "line": 10,
+      "ports": [
+        {
+          "name": "i_clk",
+          "direction": "input",
+          "width": "1",
+          "line": 11
+        },
+        {
+          "name": "i_rst_n",
+          "direction": "input",
+          "width": "1",
+          "line": 12
+        },
+        {
+          "name": "i_rs_w",
+          "direction": "input",
+          "width": "5",
+          "line": 13
+        },
+        {
+          "name": "i_rs_r1",
+          "direction": "input",
+          "width": "5",
+          "line": 14
+        },
+        {
+          "name": "i_rs_r2",
+          "direction": "input",
+          "width": "5",
+          "line": 15
+        },
+        {
+          "name": "i_data_w",
+          "direction": "input",
+          "width": "32",
+          "line": 16
+        },
+        {
+          "name": "i_reg_wen",
+          "direction": "input",
+          "width": "1",
+          "line": 17
+        },
+        {
+          "name": "o_data_r1",
+          "direction": "output",
+          "width": "32",
+          "line": 18
+        },
+        {
+          "name": "o_data_r2",
+          "direction": "output",
+          "width": "32",
+          "line": 19
+        }
+      ],
+      "parameters": [],
+      "localparams": [],
+      "fsm_states": [],
+      "always_ff": [
+        {
+          "sensitivity": "posedge i_clk or negedge i_rst_n",
+          "line": 24
+        }
+      ],
+      "instances": []
+    }
+  ],
+  "module_names": [
+    "m_vlsit_mrv_cpu",
+    "m_vlsit_mrv_cpu_alu",
+    "m_vlsit_mrv_cpu_biu",
+    "m_vlsit_mrv_cpu_brcomp",
+    "m_vlsit_mrv_cpu_ctrl",
+    "m_vlsit_mrv_cpu_immgen",
+    "m_vlsit_mrv_cpu_regfile"
+  ],
+  "counts": {
+    "files": 7,
+    "modules": 7,
+    "ports": 59,
+    "parameters": 2
+  }
+}

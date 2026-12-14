@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="478" viewBox="0 0 1200 478">
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#526c80"/></marker></defs>
+<rect width="1200" height="478" fill="#fff"/>
+<g transform="translate(0 32)">
+<path d="M 235,141.0 C 256.5,141.0 256.5,36.5 278,36.5" fill="none" stroke="#526c80" stroke-width="1.3" marker-end="url(#arrow)"/>
+<circle cx="256.5" cy="88.75" r="8" fill="#fff" stroke="#526c80"/><text x="256.5" y="92.75" text-anchor="middle" font-family="sans-serif" font-size="10">1</text>
+<path d="M 235,153.0 C 268.5,153.0 268.5,135.5 278,135.5" fill="none" stroke="#526c80" stroke-width="1.3" marker-end="url(#arrow)"/>
+<circle cx="256.5" cy="144.25" r="8" fill="#fff" stroke="#526c80"/><text x="256.5" y="148.25" text-anchor="middle" font-family="sans-serif" font-size="10">2</text>
+<path d="M 495,29.0 C 514.5,29.0 514.5,54.5 558,54.5" fill="none" stroke="#526c80" stroke-width="1.3" marker-end="url(#arrow)"/>
+<circle cx="526.5" cy="41.75" r="8" fill="#fff" stroke="#526c80"/><text x="526.5" y="45.75" text-anchor="middle" font-family="sans-serif" font-size="10">3</text>
+<path d="M 495,131.0 C 526.5,131.0 526.5,117.5 558,117.5" fill="none" stroke="#526c80" stroke-width="1.3" marker-end="url(#arrow)"/>
+<circle cx="526.5" cy="124.25" r="8" fill="#fff" stroke="#526c80"/><text x="526.5" y="128.25" text-anchor="middle" font-family="sans-serif" font-size="10">4</text>
+<path d="M 495,143.0 C 538.5,143.0 538.5,216.5 558,216.5" fill="none" stroke="#526c80" stroke-width="1.3" marker-end="url(#arrow)"/>
+<circle cx="526.5" cy="179.75" r="8" fill="#fff" stroke="#526c80"/><text x="526.5" y="183.75" text-anchor="middle" font-family="sans-serif" font-size="10">5</text>
+<path d="M 735,157 C 735,187 755,-10 755,15" fill="none" stroke="#526c80" stroke-width="1.3" marker-end="url(#arrow)"/>
+<circle cx="755.0" cy="86.0" r="8" fill="#fff" stroke="#526c80"/><text x="755.0" y="90.0" text-anchor="middle" font-family="sans-serif" font-size="10">6</text>
+<path d="M 735,247 C 735,277 755,-10 755,15" fill="none" stroke="#526c80" stroke-width="1.3" marker-end="url(#arrow)"/>
+<circle cx="755.0" cy="131.0" r="8" fill="#fff" stroke="#526c80"/><text x="755.0" y="135.0" text-anchor="middle" font-family="sans-serif" font-size="10">7</text>
+<path d="M 775,53.0 C 823.5,53.0 823.5,27.5 848,27.5" fill="none" stroke="#526c80" stroke-width="1.3" marker-end="url(#arrow)"/>
+<circle cx="811.5" cy="40.25" r="8" fill="#fff" stroke="#526c80"/><text x="811.5" y="44.25" text-anchor="middle" font-family="sans-serif" font-size="10">8</text>
+<path d="M 775,29.0 C 799.5,29.0 799.5,126.5 848,126.5" fill="none" stroke="#526c80" stroke-width="1.3" marker-end="url(#arrow)"/>
+<circle cx="811.5" cy="77.75" r="8" fill="#fff" stroke="#526c80"/><text x="811.5" y="81.75" text-anchor="middle" font-family="sans-serif" font-size="10">9</text>
+<path d="M 1025,67 C 1025,97 1045,170 1045,195" fill="none" stroke="#526c80" stroke-width="1.3" marker-end="url(#arrow)"/>
+<circle cx="1045.0" cy="131.0" r="8" fill="#fff" stroke="#526c80"/><text x="1045.0" y="135.0" text-anchor="middle" font-family="sans-serif" font-size="10">10</text>
+<path d="M 1025,157 C 1025,187 1045,170 1045,195" fill="none" stroke="#526c80" stroke-width="1.3" marker-end="url(#arrow)"/>
+<circle cx="1045.0" cy="176.0" r="8" fill="#fff" stroke="#526c80"/><text x="1045.0" y="180.0" text-anchor="middle" font-family="sans-serif" font-size="10">11</text>
+<rect x="20" y="115" rx="8" width="215" height="52" fill="#d5e8d4" stroke="#32495b"/>
+<text x="127.5" y="146.0" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#142838">tb • SystemVerilog top</text>
+<rect x="280" y="15" rx="8" width="215" height="52" fill="#d5e8d4" stroke="#32495b"/>
+<text x="387.5" y="46.0" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#142838">clock/reset/IRQ drivers</text>
+<rect x="280" y="105" rx="8" width="215" height="52" fill="#d5e8d4" stroke="#32495b"/>
+<text x="387.5" y="136.0" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#142838">scenario_library • planned</text>
+<rect x="560" y="15" rx="8" width="215" height="52" fill="#ffe6b3" stroke="#32495b"/>
+<text x="667.5" y="46.0" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#142838">m_vlsit_mrv_cpu • dut</text>
+<rect x="560" y="105" rx="8" width="215" height="52" fill="#d5e8d4" stroke="#32495b"/>
+<text x="667.5" y="136.0" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#142838">mrv_rom_model • rom</text>
+<rect x="560" y="195" rx="8" width="215" height="52" fill="#d5e8d4" stroke="#32495b"/>
+<text x="667.5" y="226.0" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#142838">apb_bfm • planned</text>
+<rect x="850" y="15" rx="8" width="215" height="52" fill="#b7d9ef" stroke="#32495b"/>
+<text x="957.5" y="46.0" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#142838">pin_monitor • planned</text>
+<rect x="850" y="105" rx="8" width="215" height="52" fill="#b7d9ef" stroke="#32495b"/>
+<text x="957.5" y="136.0" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#142838">apb_checker • planned</text>
+<rect x="850" y="195" rx="8" width="215" height="52" fill="#b7d9ef" stroke="#32495b"/>
+<text x="957.5" y="226.0" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#142838">scoreboard • planned</text>
+</g>
+<text x="25.0" y="322" font-family="sans-serif" font-size="13" fill="#142838">1. tb → clk_rst · DRIVE tasks</text>
+<text x="625.0" y="322" font-family="sans-serif" font-size="13" fill="#142838">2. tb → scenario_library · test/config/seed</text>
+<text x="25.0" y="346" font-family="sans-serif" font-size="13" fill="#142838">3. clk_rst → dut · clock, reset, IRQ</text>
+<text x="625.0" y="346" font-family="sans-serif" font-size="13" fill="#142838">4. scenario_library → mrv_rom_model · load image</text>
+<text x="25.0" y="370" font-family="sans-serif" font-size="13" fill="#142838">5. scenario_library → apb_bfm · program response</text>
+<text x="625.0" y="370" font-family="sans-serif" font-size="13" fill="#142838">6. mrv_rom_model → dut · ROM data</text>
+<text x="25.0" y="394" font-family="sans-serif" font-size="13" fill="#142838">7. apb_bfm → dut · APB response</text>
+<text x="625.0" y="394" font-family="sans-serif" font-size="13" fill="#142838">8. dut → pin_monitor · read-only samples</text>
+<text x="25.0" y="418" font-family="sans-serif" font-size="13" fill="#142838">9. dut → apb_checker · bind/equivalent</text>
+<text x="625.0" y="418" font-family="sans-serif" font-size="13" fill="#142838">10. pin_monitor → scoreboard · actual records</text>
+<text x="25.0" y="442" font-family="sans-serif" font-size="13" fill="#142838">11. apb_checker → scoreboard · independent verdict</text>
+</svg>

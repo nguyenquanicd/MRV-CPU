@@ -1,0 +1,21 @@
+.model netlist
+.inputs ys__n0 ys__n1 ys__n3 ys__n4 ys__n5 ys__n7
+.outputs ys__n2 ys__n6 ys__n8
+# ys__n0     \i_rst_n
+# ys__n1     \g_register[6].w_write
+# ys__n2     $59y
+# ys__n3     \reg_data[6] [31]
+# ys__n4     \reg_data[7] [31]
+# ys__n5     \i_rs_r1 [0]
+# ys__n6     $memory\reg_data$rdmux[0][2][1]$b$680 [31]
+# ys__n7     \i_rs_r2 [0]
+# ys__n8     $memory\reg_data$rdmux[1][2][1]$b$725 [31]
+.names ys__n0 ys__n1 ys__n2
+11 1
+.names ys__n3 ys__n4 ys__n5 ys__n6
+1-0 1
+-11 1
+.names ys__n3 ys__n4 ys__n7 ys__n8
+1-0 1
+-11 1
+.end

@@ -1,0 +1,532 @@
+{
+  "status": "draft for G3; no campaign coverage credited",
+  "vplan_sha256": "0359b73a416d85129773d1a0cd01ceb87d74bff537ad881e8b9a144e21f8cbf2",
+  "primary_profiles": {
+    "S1-B0-R0": {
+      "PARA_MULTI_CYCLE": 0,
+      "PARA_MULTI_CYCLES": 4,
+      "PARA_FETCH_VIA_BIU": 0,
+      "PARA_ROM_SYNC": 0
+    },
+    "S1-B1-R0": {
+      "PARA_MULTI_CYCLE": 0,
+      "PARA_MULTI_CYCLES": 4,
+      "PARA_FETCH_VIA_BIU": 1,
+      "PARA_ROM_SYNC": 0
+    },
+    "S2-B0-R0": {
+      "PARA_MULTI_CYCLE": 1,
+      "PARA_MULTI_CYCLES": 2,
+      "PARA_FETCH_VIA_BIU": 0,
+      "PARA_ROM_SYNC": 0
+    },
+    "S2-B0-R1": {
+      "PARA_MULTI_CYCLE": 1,
+      "PARA_MULTI_CYCLES": 2,
+      "PARA_FETCH_VIA_BIU": 0,
+      "PARA_ROM_SYNC": 1
+    },
+    "S2-B1-R0": {
+      "PARA_MULTI_CYCLE": 1,
+      "PARA_MULTI_CYCLES": 2,
+      "PARA_FETCH_VIA_BIU": 1,
+      "PARA_ROM_SYNC": 0
+    },
+    "S2-B1-R1": {
+      "PARA_MULTI_CYCLE": 1,
+      "PARA_MULTI_CYCLES": 2,
+      "PARA_FETCH_VIA_BIU": 1,
+      "PARA_ROM_SYNC": 1
+    },
+    "S3-B0-R0": {
+      "PARA_MULTI_CYCLE": 1,
+      "PARA_MULTI_CYCLES": 3,
+      "PARA_FETCH_VIA_BIU": 0,
+      "PARA_ROM_SYNC": 0
+    },
+    "S3-B0-R1": {
+      "PARA_MULTI_CYCLE": 1,
+      "PARA_MULTI_CYCLES": 3,
+      "PARA_FETCH_VIA_BIU": 0,
+      "PARA_ROM_SYNC": 1
+    },
+    "S3-B1-R0": {
+      "PARA_MULTI_CYCLE": 1,
+      "PARA_MULTI_CYCLES": 3,
+      "PARA_FETCH_VIA_BIU": 1,
+      "PARA_ROM_SYNC": 0
+    },
+    "S3-B1-R1": {
+      "PARA_MULTI_CYCLE": 1,
+      "PARA_MULTI_CYCLES": 3,
+      "PARA_FETCH_VIA_BIU": 1,
+      "PARA_ROM_SYNC": 1
+    },
+    "S4-B0-R0": {
+      "PARA_MULTI_CYCLE": 1,
+      "PARA_MULTI_CYCLES": 4,
+      "PARA_FETCH_VIA_BIU": 0,
+      "PARA_ROM_SYNC": 0
+    },
+    "S4-B0-R1": {
+      "PARA_MULTI_CYCLE": 1,
+      "PARA_MULTI_CYCLES": 4,
+      "PARA_FETCH_VIA_BIU": 0,
+      "PARA_ROM_SYNC": 1
+    },
+    "S4-B1-R0": {
+      "PARA_MULTI_CYCLE": 1,
+      "PARA_MULTI_CYCLES": 4,
+      "PARA_FETCH_VIA_BIU": 1,
+      "PARA_ROM_SYNC": 0
+    },
+    "S4-B1-R1": {
+      "PARA_MULTI_CYCLE": 1,
+      "PARA_MULTI_CYCLES": 4,
+      "PARA_FETCH_VIA_BIU": 1,
+      "PARA_ROM_SYNC": 1
+    }
+  },
+  "illegal_profile_examples": [
+    "S1-B0-R1",
+    "S1-B1-R1",
+    "multi-cycle=1",
+    "multi-cycle=5"
+  ],
+  "additional_profiles": {
+    "timer_width_divider": {
+      "base_profile": "S2-B1-R0",
+      "widths": [
+        1,
+        20,
+        32
+      ],
+      "divider_values": [
+        1,
+        800
+      ],
+      "scope": "REQ-TMR-001. Record each combination separately, without assigning it to the 14 primary schedule/fetch profiles."
+    },
+    "irq_limits": {
+      "base_profile": "S2-B1-R0",
+      "external_sources_and_nest_depth": [
+        [
+          1,
+          1
+        ],
+        [
+          8,
+          4
+        ]
+      ],
+      "scope": "REQ-INT-001/002. Review timer-source enable and exact firmware vectors before executing."
+    }
+  },
+  "metrics": {
+    "functional": {
+      "minimum_percent": 95,
+      "hit_policy": "All listed checker IDs for an eligible executed bin must produce passing receipts; required reset/error/IRQ bins remain mandatory."
+    },
+    "line": {
+      "minimum_percent": 95,
+      "native_kind": "line"
+    },
+    "branch": {
+      "minimum_percent": 95,
+      "native_kind": "branch"
+    },
+    "expr": {
+      "policy": "report"
+    },
+    "toggle": {
+      "policy": "report"
+    },
+    "fsm": {
+      "policy": "report when emitted by simulator"
+    }
+  },
+  "bins": [
+    {
+      "id": "bin_control_flow_req_rom_001",
+      "obligation": "OB-001",
+      "test": "control_flow",
+      "requirement": "REQ-ROM-001",
+      "scope_from_vplan": "S1/M2/M3/M4 × legal fetch routes and ROM timings",
+      "check_ids": [
+        "chk_control_flow_boot_pc"
+      ],
+      "credited": false
+    },
+    {
+      "id": "bin_control_flow_req_isa_001",
+      "obligation": "OB-002",
+      "test": "control_flow",
+      "requirement": "REQ-ISA-001",
+      "scope_from_vplan": "S1/M2/M3/M4 × legal fetch routes and ROM timings",
+      "check_ids": [
+        "chk_control_flow_alu_signature"
+      ],
+      "credited": false
+    },
+    {
+      "id": "bin_control_flow_req_func_001",
+      "obligation": "OB-003",
+      "test": "control_flow",
+      "requirement": "REQ-FUNC-001",
+      "scope_from_vplan": "S1/M2/M3/M4 × legal fetch routes and ROM timings",
+      "check_ids": [
+        "chk_control_flow_cycle_count"
+      ],
+      "credited": false
+    },
+    {
+      "id": "bin_control_flow_req_apb_001",
+      "obligation": "OB-004",
+      "test": "control_flow",
+      "requirement": "REQ-APB-001",
+      "scope_from_vplan": "S1/M2/M3/M4 × legal fetch routes and ROM timings",
+      "check_ids": [
+        "chk_control_flow_ordered_io"
+      ],
+      "credited": false
+    },
+    {
+      "id": "bin_control_flow_req_int_001",
+      "obligation": "OB-005",
+      "test": "control_flow",
+      "requirement": "REQ-INT-001",
+      "scope_from_vplan": "S1/M2/M3/M4 × legal fetch routes and ROM timings",
+      "check_ids": [
+        "chk_control_flow_irq_after_io"
+      ],
+      "credited": false
+    },
+    {
+      "id": "bin_reset_collision_req_reset_001",
+      "obligation": "OB-006",
+      "test": "reset_collision",
+      "requirement": "REQ-RESET-001",
+      "scope_from_vplan": "All 14; macro-specific collisions only with sync ROM",
+      "check_ids": [
+        "chk_reset_collision_restart_pc"
+      ],
+      "credited": false
+    },
+    {
+      "id": "bin_reset_collision_req_rom_002",
+      "obligation": "OB-007",
+      "test": "reset_collision",
+      "requirement": "REQ-ROM-002",
+      "scope_from_vplan": "All 14; macro-specific collisions only with sync ROM",
+      "check_ids": [
+        "chk_reset_collision_cancel_word"
+      ],
+      "credited": false
+    },
+    {
+      "id": "bin_reset_collision_req_apb_002",
+      "obligation": "OB-008",
+      "test": "reset_collision",
+      "requirement": "REQ-APB-002",
+      "scope_from_vplan": "All 14; macro-specific collisions only with sync ROM",
+      "check_ids": [
+        "chk_reset_collision_no_apb_retire"
+      ],
+      "credited": false
+    },
+    {
+      "id": "bin_reset_collision_req_fault_001",
+      "obligation": "OB-009",
+      "test": "reset_collision",
+      "requirement": "REQ-FAULT-001",
+      "scope_from_vplan": "All 14; macro-specific collisions only with sync ROM",
+      "check_ids": [
+        "chk_reset_collision_clear_fault"
+      ],
+      "credited": false
+    },
+    {
+      "id": "bin_reset_collision_req_int_001",
+      "obligation": "OB-010",
+      "test": "reset_collision",
+      "requirement": "REQ-INT-001",
+      "scope_from_vplan": "All 14; macro-specific collisions only with sync ROM",
+      "check_ids": [
+        "chk_reset_collision_no_irq_entry"
+      ],
+      "credited": false
+    },
+    {
+      "id": "bin_error_halt_req_apb_003",
+      "obligation": "OB-011",
+      "test": "error_halt",
+      "requirement": "REQ-APB-003",
+      "scope_from_vplan": "All 14",
+      "check_ids": [
+        "chk_error_halt_wait_ignore_error",
+        "chk_error_halt_matched_error"
+      ],
+      "credited": false
+    },
+    {
+      "id": "bin_error_halt_req_fault_001",
+      "obligation": "OB-012",
+      "test": "error_halt",
+      "requirement": "REQ-FAULT-001",
+      "scope_from_vplan": "All 14",
+      "check_ids": [
+        "chk_error_halt_faulting_pc",
+        "chk_error_halt_no_writeback",
+        "chk_error_halt_no_irq_until_reset"
+      ],
+      "credited": false
+    },
+    {
+      "id": "bin_macro_irq_req_fetch_001",
+      "obligation": "OB-013",
+      "test": "macro_irq",
+      "requirement": "REQ-FETCH-001",
+      "scope_from_vplan": "M2/M3/M4, direct/BIU macro",
+      "check_ids": [
+        "chk_macro_irq_fetch_route"
+      ],
+      "credited": false
+    },
+    {
+      "id": "bin_macro_irq_req_rom_002",
+      "obligation": "OB-014",
+      "test": "macro_irq",
+      "requirement": "REQ-ROM-002",
+      "scope_from_vplan": "M2/M3/M4, direct/BIU macro",
+      "check_ids": [
+        "chk_macro_irq_old_word_discard"
+      ],
+      "credited": false
+    },
+    {
+      "id": "bin_macro_irq_req_int_001",
+      "obligation": "OB-015",
+      "test": "macro_irq",
+      "requirement": "REQ-INT-001",
+      "scope_from_vplan": "M2/M3/M4, direct/BIU macro",
+      "check_ids": [
+        "chk_macro_irq_saved_pc",
+        "chk_macro_irq_entry_vector"
+      ],
+      "credited": false
+    },
+    {
+      "id": "bin_macro_irq_req_ver_001",
+      "obligation": "OB-016",
+      "test": "macro_irq",
+      "requirement": "REQ-VER-001",
+      "scope_from_vplan": "M2/M3/M4, direct/BIU macro",
+      "check_ids": [
+        "chk_macro_irq_handler_result"
+      ],
+      "credited": false
+    },
+    {
+      "id": "bin_nested_irq_req_int_002",
+      "obligation": "OB-017",
+      "test": "nested_irq",
+      "requirement": "REQ-INT-002",
+      "scope_from_vplan": "All 14; IRQ/depth boundary profiles",
+      "check_ids": [
+        "chk_nested_irq_source_priority",
+        "chk_nested_irq_depth_limit",
+        "chk_nested_irq_return_context",
+        "chk_nested_irq_deferred_irq"
+      ],
+      "credited": false
+    },
+    {
+      "id": "bin_nested_irq_req_int_001",
+      "obligation": "OB-018",
+      "test": "nested_irq",
+      "requirement": "REQ-INT-001",
+      "scope_from_vplan": "All 14; IRQ/depth boundary profiles",
+      "check_ids": [
+        "chk_nested_irq_pending_retention"
+      ],
+      "credited": false
+    },
+    {
+      "id": "bin_timer_wfi_req_tmr_001",
+      "obligation": "OB-019",
+      "test": "timer_wfi",
+      "requirement": "REQ-TMR-001",
+      "scope_from_vplan": "All 14; W=1/20/32, DIV=1/800 boundary profiles",
+      "check_ids": [
+        "chk_timer_wfi_exact_expiry",
+        "chk_timer_wfi_write_cancel",
+        "chk_timer_wfi_max_program"
+      ],
+      "credited": false
+    },
+    {
+      "id": "bin_timer_wfi_req_isa_001",
+      "obligation": "OB-020",
+      "test": "timer_wfi",
+      "requirement": "REQ-ISA-001",
+      "scope_from_vplan": "All 14; W=1/20/32, DIV=1/800 boundary profiles",
+      "check_ids": [
+        "chk_timer_wfi_wfi_resume"
+      ],
+      "credited": false
+    },
+    {
+      "id": "bin_timer_wfi_req_apb_001",
+      "obligation": "OB-021",
+      "test": "timer_wfi",
+      "requirement": "REQ-APB-001",
+      "scope_from_vplan": "All 14; W=1/20/32, DIV=1/800 boundary profiles",
+      "check_ids": [
+        "chk_timer_wfi_local_isolation"
+      ],
+      "credited": false
+    },
+    {
+      "id": "bin_isa_faults_req_isa_001",
+      "obligation": "OB-022",
+      "test": "isa_faults",
+      "requirement": "REQ-ISA-001",
+      "scope_from_vplan": "All 14",
+      "check_ids": [
+        "chk_isa_faults_bad_opcode_trap",
+        "chk_isa_faults_bad_rd_trap",
+        "chk_isa_faults_jalr_no_link"
+      ],
+      "credited": false
+    },
+    {
+      "id": "bin_isa_faults_req_apb_001",
+      "obligation": "OB-023",
+      "test": "isa_faults",
+      "requirement": "REQ-APB-001",
+      "scope_from_vplan": "All 14",
+      "check_ids": [
+        "chk_isa_faults_misaligned_mmio"
+      ],
+      "credited": false
+    },
+    {
+      "id": "bin_isa_faults_req_rom_001",
+      "obligation": "OB-024",
+      "test": "isa_faults",
+      "requirement": "REQ-ROM-001",
+      "scope_from_vplan": "All 14",
+      "check_ids": [
+        "chk_isa_faults_bounds_mepc"
+      ],
+      "credited": false
+    },
+    {
+      "id": "bin_legal_bus_fuzz_req_apb_001",
+      "obligation": "OB-025",
+      "test": "legal_bus_fuzz",
+      "requirement": "REQ-APB-001",
+      "scope_from_vplan": "All 14; deterministic seeds 11,29,73",
+      "check_ids": [
+        "chk_legal_bus_fuzz_setup_before_access"
+      ],
+      "credited": false
+    },
+    {
+      "id": "bin_legal_bus_fuzz_req_apb_002",
+      "obligation": "OB-026",
+      "test": "legal_bus_fuzz",
+      "requirement": "REQ-APB-002",
+      "scope_from_vplan": "All 14; deterministic seeds 11,29,73",
+      "check_ids": [
+        "chk_legal_bus_fuzz_stable_wait",
+        "chk_legal_bus_fuzz_no_early_commit",
+        "chk_legal_bus_fuzz_response_order"
+      ],
+      "credited": false
+    },
+    {
+      "id": "bin_legal_bus_fuzz_req_func_001",
+      "obligation": "OB-027",
+      "test": "legal_bus_fuzz",
+      "requirement": "REQ-FUNC-001",
+      "scope_from_vplan": "All 14; deterministic seeds 11,29,73",
+      "check_ids": [
+        "chk_legal_bus_fuzz_returned_data"
+      ],
+      "credited": false
+    },
+    {
+      "id": "bin_configuration_req_param_001",
+      "obligation": "OB-028",
+      "test": "configuration",
+      "requirement": "REQ-PARAM-001",
+      "scope_from_vplan": "All 14 and rejected ROM/schedule or address/IRQ parameter cases",
+      "check_ids": [
+        "chk_configuration_accepted_profile",
+        "chk_configuration_reject_single_macro",
+        "chk_configuration_reject_bad_cycles",
+        "chk_configuration_reject_bad_timer"
+      ],
+      "credited": false
+    },
+    {
+      "id": "bin_configuration_req_rom_001",
+      "obligation": "OB-029",
+      "test": "configuration",
+      "requirement": "REQ-ROM-001",
+      "scope_from_vplan": "All 14 and rejected ROM/schedule or address/IRQ parameter cases",
+      "check_ids": [
+        "chk_configuration_boundary_map"
+      ],
+      "credited": false
+    },
+    {
+      "id": "bin_reference_equivalence_req_isa_001",
+      "obligation": "OB-030",
+      "test": "reference_equivalence",
+      "requirement": "REQ-ISA-001",
+      "scope_from_vplan": "All 14; compare matching architectural streams",
+      "check_ids": [
+        "chk_reference_equivalence_all_opcodes",
+        "chk_reference_equivalence_csr_old_value"
+      ],
+      "credited": false
+    },
+    {
+      "id": "bin_reference_equivalence_req_func_001",
+      "obligation": "OB-031",
+      "test": "reference_equivalence",
+      "requirement": "REQ-FUNC-001",
+      "scope_from_vplan": "All 14; compare matching architectural streams",
+      "check_ids": [
+        "chk_reference_equivalence_arch_stream"
+      ],
+      "credited": false
+    },
+    {
+      "id": "bin_reference_equivalence_req_ver_001",
+      "obligation": "OB-032",
+      "test": "reference_equivalence",
+      "requirement": "REQ-VER-001",
+      "scope_from_vplan": "All 14; compare matching architectural streams",
+      "check_ids": [
+        "chk_reference_equivalence_profile_cycles"
+      ],
+      "credited": false
+    },
+    {
+      "id": "bin_reference_equivalence_req_fetch_001",
+      "obligation": "OB-033",
+      "test": "reference_equivalence",
+      "requirement": "REQ-FETCH-001",
+      "scope_from_vplan": "All 14; compare matching architectural streams",
+      "check_ids": [
+        "chk_reference_equivalence_route_stream"
+      ],
+      "credited": false
+    }
+  ],
+  "exclusions": [],
+  "notes": "Profile dimension expansion and point identity merge must be checked before campaign credit. Baseline coverage from the legacy pilot does not count as functional exercise."
+}

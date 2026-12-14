@@ -1,14 +1,3 @@
-rtl/mrv_cpu_pkg.sv
-rtl/csr/m_vlsit_csr_sync.sv
 rtl/csr/m_vlsit_csr_mrv_cpu.sv
 rtl/m_vlsit_tie.sv
-rtl/m_vlsit_mrv_cpu_alu.sv
-rtl/m_vlsit_mrv_cpu_ctrl.sv
-rtl/m_vlsit_mrv_cpu_regfile.sv
-rtl/m_vlsit_mrv_cpu_immgen.sv
-rtl/m_vlsit_mrv_cpu_brcomp.sv
-rtl/m_vlsit_mrv_cpu_timer.sv
-rtl/m_vlsit_mrv_cpu_imem.sv
-rtl/m_vlsit_mrv_cpu_biu.sv
-rtl/m_vlsit_mrv_cpu_core.sv
 rtl/m_vlsit_mrv_cpu.sv

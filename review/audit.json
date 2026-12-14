@@ -1,0 +1,20 @@
+{
+  "schema": "vlsit-gate-audit/1",
+  "ratio": 0.1,
+  "sample": [
+    {
+      "id": "F-003",
+      "severity": "High",
+      "root_cause": "stall register-write gating",
+      "verdict": "fix",
+      "result": "tp"
+    },
+    {
+      "id": "F-007",
+      "severity": "Low",
+      "root_cause": "implementation evidence and synthesis documentation",
+      "verdict": "fix",
+      "result": "tp"
+    }
+  ]
+}

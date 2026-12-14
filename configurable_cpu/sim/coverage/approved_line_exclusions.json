@@ -1,0 +1,104 @@
+{
+  "gate": "G5",
+  "status": "approved",
+  "approver": "User (project owner; personal name not supplied)",
+  "date": "2026-12-14",
+  "decision_verbatim": "Duyệt 4 điểm nhưng ghi rõ trong báo cáo",
+  "scope": "Exactly four unreachable native line points in the measured post-reset, two-state configurable CPU campaign across 14 legal profiles.",
+  "expiry": "This approval expires when the frozen RTL, elaboration profile set, point identity, or reset/coverage assumptions change.",
+  "owner": "Block verification lead",
+  "production_top_sha256": "64e2102c9b84c5407ede789a6df19defdfa58a191c309d211fda8b0f0a366ba6",
+  "raw_evidence": "build/dv-g3-campaign-v1/coverage_closure.json",
+  "proof_evidence": "build/dv-g3-coverage-proofs/proof_summary.json",
+  "exclusions": [
+    {
+      "metric": "line",
+      "point": {
+        "f": "rtl/csr/m_vlsit_csr_mrv_cpu.sv",
+        "l": "385",
+        "n": "7",
+        "t": "line",
+        "o": "case",
+        "S": "385",
+        "h": "TOP.tb.dut.u_csr"
+      },
+      "requirements": "REQ-APB-001, REQ-TMR-001",
+      "reason": "The captured CSR address is in 0x0/0x4/0x8/0xc, which the read mux enumerates.",
+      "evidence": "p_csr_address",
+      "alternative_coverage": "T08 and timer boundary runs cover mapped local transactions."
+    },
+    {
+      "metric": "line",
+      "point": {
+        "f": "rtl/m_vlsit_mrv_cpu.sv",
+        "l": "917",
+        "n": "7",
+        "t": "line",
+        "o": "case",
+        "S": "917",
+        "h": "TOP.tb.dut"
+      },
+      "requirements": "REQ-ISA-001, REQ-APB-001",
+      "reason": "Every saved bus address is word-aligned. The local guard enumerates all four aligned low nibbles.",
+      "evidence": "p_word_request and p_apb_address",
+      "alternative_coverage": "Misaligned-word trap and local-MMIO access checks."
+    },
+    {
+      "metric": "line",
+      "point": {
+        "f": "rtl/m_vlsit_mrv_cpu.sv",
+        "l": "948",
+        "n": "7",
+        "t": "line",
+        "o": "case",
+        "S": "948",
+        "h": "TOP.tb.dut"
+      },
+      "requirements": "REQ-APB-001/002/003, REQ-RESET-001",
+      "reason": "The APB FSM resets to IDLE and does not enter its unused encoding.",
+      "evidence": "p_apb_state",
+      "alternative_coverage": "APB checker covers setup, waits, completion and cancellation at reset."
+    },
+    {
+      "metric": "line",
+      "point": {
+        "f": "rtl/m_vlsit_mrv_cpu.sv",
+        "l": "682",
+        "n": "9",
+        "t": "line",
+        "o": "case",
+        "S": "682",
+        "h": "TOP.tb.dut"
+      },
+      "requirements": "REQ-FUNC-001, REQ-VER-001, REQ-RESET-001",
+      "reason": "The 2-bit core state enum explicitly covers all four encodings in the case table.",
+      "evidence": "Static exhaustive state-domain argument, RTL lines 168–173 and 669–682",
+      "alternative_coverage": "Retirement latency and reset checks on all four schedules."
+    }
+  ],
+  "line_raw": {
+    "covered": 67,
+    "coverable": 71,
+    "percent": 94.37,
+    "target_met": false
+  },
+  "line_adjusted": {
+    "covered": 67,
+    "coverable": 67,
+    "percent": 100.0,
+    "target_met": true
+  },
+  "functional": {
+    "covered": 33,
+    "coverable": 33,
+    "percent": 100.0,
+    "target_met": true
+  },
+  "branch": {
+    "covered": 133,
+    "coverable": 136,
+    "percent": 97.79,
+    "target_met": true
+  },
+  "g6_signoff": "pending"
+}

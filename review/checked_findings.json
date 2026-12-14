@@ -1,0 +1,133 @@
+{
+  "report": "review\\vlsit_impl_2026-12-13.md",
+  "findings": [
+    {
+      "id": "F-001",
+      "severity": "Major",
+      "label": "FACT",
+      "locator": "§Interrupt Logic; rtl/m_vlsit_mrv_cpu_ctrl.sv:58",
+      "cells": [
+        "F-001",
+        "Major",
+        "FACT",
+        "functions",
+        "Interrupt edge is lost during BIU stall",
+        "§Interrupt Logic; rtl/m_vlsit_mrv_cpu_ctrl.sv:58"
+      ],
+      "engineer_confirmation": "Pending",
+      "engineer": "",
+      "date": "",
+      "resolution": ""
+    },
+    {
+      "id": "F-002",
+      "severity": "Major",
+      "label": "FACT",
+      "locator": "§Supported Instructions; rtl/m_vlsit_mrv_cpu.sv:83-85",
+      "cells": [
+        "F-002",
+        "Major",
+        "FACT",
+        "functions",
+        "JALR target low bits are not cleared",
+        "§Supported Instructions; rtl/m_vlsit_mrv_cpu.sv:83-85"
+      ],
+      "engineer_confirmation": "Pending",
+      "engineer": "",
+      "date": "",
+      "resolution": ""
+    },
+    {
+      "id": "F-003",
+      "severity": "Major",
+      "label": "FACT",
+      "locator": "§Stall Logic; rtl/m_vlsit_mrv_cpu_ctrl.sv:64",
+      "cells": [
+        "F-003",
+        "Major",
+        "FACT",
+        "functions",
+        "Register writes are not disabled during stall",
+        "§Stall Logic; rtl/m_vlsit_mrv_cpu_ctrl.sv:64"
+      ],
+      "engineer_confirmation": "Pending",
+      "engineer": "",
+      "date": "",
+      "resolution": ""
+    },
+    {
+      "id": "F-004",
+      "severity": "Major",
+      "label": "FACT",
+      "locator": "§Architecture; rtl/m_vlsit_mrv_cpu.sv:65,95",
+      "cells": [
+        "F-004",
+        "Major",
+        "FACT",
+        "clock_reset_cdc",
+        "RTL reset is asynchronous against synchronous-reset spec",
+        "§Architecture; rtl/m_vlsit_mrv_cpu.sv:65,95"
+      ],
+      "engineer_confirmation": "Pending",
+      "engineer": "",
+      "date": "",
+      "resolution": ""
+    },
+    {
+      "id": "F-005",
+      "severity": "Minor",
+      "label": "FACT",
+      "locator": "sim/tests/instructions_test/tb.sv line 280-295",
+      "cells": [
+        "F-005",
+        "Minor",
+        "FACT",
+        "verification_quality",
+        "Testbench failure does not force a nonzero exit",
+        "sim/tests/instructions_test/tb.sv line 280-295"
+      ],
+      "engineer_confirmation": "Pending",
+      "engineer": "",
+      "date": "",
+      "resolution": ""
+    },
+    {
+      "id": "F-006",
+      "severity": "Minor",
+      "label": "FACT",
+      "locator": "§Hardware Components; rtl/m_vlsit_mrv_cpu.sv:10-33",
+      "cells": [
+        "F-006",
+        "Minor",
+        "FACT",
+        "interfaces",
+        "CPU top-level ports and parameters are undocumented",
+        "§Hardware Components; rtl/m_vlsit_mrv_cpu.sv:10-33"
+      ],
+      "engineer_confirmation": "Pending",
+      "engineer": "",
+      "date": "",
+      "resolution": ""
+    },
+    {
+      "id": "F-007",
+      "severity": "Observation",
+      "label": "FACT",
+      "locator": "README.md; review/artifacts.json line 1",
+      "cells": [
+        "F-007",
+        "Observation",
+        "FACT",
+        "asic_feasibility",
+        "Synthesis, SDC and implementation evidence are absent",
+        "README.md; review/artifacts.json line 1"
+      ],
+      "engineer_confirmation": "Pending",
+      "engineer": "",
+      "date": "",
+      "resolution": ""
+    }
+  ],
+  "matrix_rows": 58,
+  "matrix_non_match": 36
+}

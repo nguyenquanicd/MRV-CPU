@@ -1,0 +1,154 @@
+{
+  "spec": "docs/MRV-CPU-SPEC.md",
+  "rtl": "review/rtl_inventory.json",
+  "spec_ports": 0,
+  "rtl_ports": 12,
+  "spec_parameters": 0,
+  "rtl_parameters": 2,
+  "mismatches": [
+    {
+      "kind": "extra_in_rtl",
+      "object": "i_clk",
+      "spec": null,
+      "rtl": {
+        "direction": "input",
+        "width": "1",
+        "file": "C:\\HQuan\\102_MyGithub\\MRV-CPU\\rtl\\m_vlsit_mrv_cpu.sv",
+        "line": 15,
+        "module": "m_vlsit_mrv_cpu"
+      }
+    },
+    {
+      "kind": "extra_in_rtl",
+      "object": "i_imem_data",
+      "spec": null,
+      "rtl": {
+        "direction": "input",
+        "width": "32",
+        "file": "C:\\HQuan\\102_MyGithub\\MRV-CPU\\rtl\\m_vlsit_mrv_cpu.sv",
+        "line": 23,
+        "module": "m_vlsit_mrv_cpu"
+      }
+    },
+    {
+      "kind": "extra_in_rtl",
+      "object": "i_interrupt",
+      "spec": null,
+      "rtl": {
+        "direction": "input",
+        "width": "1",
+        "file": "C:\\HQuan\\102_MyGithub\\MRV-CPU\\rtl\\m_vlsit_mrv_cpu.sv",
+        "line": 19,
+        "module": "m_vlsit_mrv_cpu"
+      }
+    },
+    {
+      "kind": "extra_in_rtl",
+      "object": "i_prdata",
+      "spec": null,
+      "rtl": {
+        "direction": "input",
+        "width": "32",
+        "file": "C:\\HQuan\\102_MyGithub\\MRV-CPU\\rtl\\m_vlsit_mrv_cpu.sv",
+        "line": 28,
+        "module": "m_vlsit_mrv_cpu"
+      }
+    },
+    {
+      "kind": "extra_in_rtl",
+      "object": "i_pready",
+      "spec": null,
+      "rtl": {
+        "direction": "input",
+        "width": "1",
+        "file": "C:\\HQuan\\102_MyGithub\\MRV-CPU\\rtl\\m_vlsit_mrv_cpu.sv",
+        "line": 32,
+        "module": "m_vlsit_mrv_cpu"
+      }
+    },
+    {
+      "kind": "extra_in_rtl",
+      "object": "i_rst_n",
+      "spec": null,
+      "rtl": {
+        "direction": "input",
+        "width": "1",
+        "file": "C:\\HQuan\\102_MyGithub\\MRV-CPU\\rtl\\m_vlsit_mrv_cpu.sv",
+        "line": 16,
+        "module": "m_vlsit_mrv_cpu"
+      }
+    },
+    {
+      "kind": "extra_in_rtl",
+      "object": "o_imem_addr",
+      "spec": null,
+      "rtl": {
+        "direction": "output",
+        "width": "32",
+        "file": "C:\\HQuan\\102_MyGithub\\MRV-CPU\\rtl\\m_vlsit_mrv_cpu.sv",
+        "line": 22,
+        "module": "m_vlsit_mrv_cpu"
+      }
+    },
+    {
+      "kind": "extra_in_rtl",
+      "object": "o_paddr",
+      "spec": null,
+      "rtl": {
+        "direction": "output",
+        "width": "32",
+        "file": "C:\\HQuan\\102_MyGithub\\MRV-CPU\\rtl\\m_vlsit_mrv_cpu.sv",
+        "line": 26,
+        "module": "m_vlsit_mrv_cpu"
+      }
+    },
+    {
+      "kind": "extra_in_rtl",
+      "object": "o_penable",
+      "spec": null,
+      "rtl": {
+        "direction": "output",
+        "width": "1",
+        "file": "C:\\HQuan\\102_MyGithub\\MRV-CPU\\rtl\\m_vlsit_mrv_cpu.sv",
+        "line": 31,
+        "module": "m_vlsit_mrv_cpu"
+      }
+    },
+    {
+      "kind": "extra_in_rtl",
+      "object": "o_psel",
+      "spec": null,
+      "rtl": {
+        "direction": "output",
+        "width": "1",
+        "file": "C:\\HQuan\\102_MyGithub\\MRV-CPU\\rtl\\m_vlsit_mrv_cpu.sv",
+        "line": 30,
+        "module": "m_vlsit_mrv_cpu"
+      }
+    },
+    {
+      "kind": "extra_in_rtl",
+      "object": "o_pwdata",
+      "spec": null,
+      "rtl": {
+        "direction": "output",
+        "width": "32",
+        "file": "C:\\HQuan\\102_MyGithub\\MRV-CPU\\rtl\\m_vlsit_mrv_cpu.sv",
+        "line": 27,
+        "module": "m_vlsit_mrv_cpu"
+      }
+    },
+    {
+      "kind": "extra_in_rtl",
+      "object": "o_pwrite",
+      "spec": null,
+      "rtl": {
+        "direction": "output",
+        "width": "1",
+        "file": "C:\\HQuan\\102_MyGithub\\MRV-CPU\\rtl\\m_vlsit_mrv_cpu.sv",
+        "line": 29,
+        "module": "m_vlsit_mrv_cpu"
+      }
+    }
+  ]
+}

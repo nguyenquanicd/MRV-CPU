@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1411" height="488" viewBox="0 0 1411 488">
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#526c80"/></marker></defs>
+<rect width="1411" height="488" fill="#fff"/>
+<g transform="translate(0 32)">
+<path d="M 240,76.0 C 256.5,76.0 256.5,71.5 273,71.5" fill="none" stroke="#526c80" stroke-width="1.3" marker-end="url(#arrow)"/>
+<circle cx="256.5" cy="73.75" r="8" fill="#fff" stroke="#526c80"/><text x="256.5" y="77.75" text-anchor="middle" font-family="sans-serif" font-size="10">1</text>
+<path d="M 240,88.0 C 268.5,88.0 268.5,180.5 273,180.5" fill="none" stroke="#526c80" stroke-width="1.3" marker-end="url(#arrow)"/>
+<circle cx="256.5" cy="134.25" r="8" fill="#fff" stroke="#526c80"/><text x="256.5" y="138.25" text-anchor="middle" font-family="sans-serif" font-size="10">2</text>
+<path d="M 490,64.0 C 519.5,64.0 519.5,109.5 573,109.5" fill="none" stroke="#526c80" stroke-width="1.3" marker-end="url(#arrow)"/>
+<circle cx="531.5" cy="86.75" r="8" fill="#fff" stroke="#526c80"/><text x="531.5" y="90.75" text-anchor="middle" font-family="sans-serif" font-size="10">3</text>
+<path d="M 575,96.0 C 533.5,96.0 533.5,62.5 492,62.5" fill="none" stroke="#526c80" stroke-width="1.3" marker-end="url(#arrow)"/>
+<circle cx="533.5" cy="79.25" r="8" fill="#fff" stroke="#526c80"/><text x="533.5" y="83.25" text-anchor="middle" font-family="sans-serif" font-size="10">4</text>
+<path d="M 490,188.0 C 543.5,188.0 543.5,91.5 573,91.5" fill="none" stroke="#526c80" stroke-width="1.3" marker-end="url(#arrow)"/>
+<circle cx="531.5" cy="139.75" r="8" fill="#fff" stroke="#526c80"/><text x="531.5" y="143.75" text-anchor="middle" font-family="sans-serif" font-size="10">5</text>
+<path d="M 575,84.0 C 521.5,84.0 521.5,180.5 492,180.5" fill="none" stroke="#526c80" stroke-width="1.3" marker-end="url(#arrow)"/>
+<circle cx="533.5" cy="132.25" r="8" fill="#fff" stroke="#526c80"/><text x="533.5" y="136.25" text-anchor="middle" font-family="sans-serif" font-size="10">6</text>
+<path d="M 790,96.0 C 824.0,96.0 824.0,59.5 858,59.5" fill="none" stroke="#526c80" stroke-width="1.3" marker-end="url(#arrow)"/>
+<circle cx="824.0" cy="77.75" r="8" fill="#fff" stroke="#526c80"/><text x="824.0" y="81.75" text-anchor="middle" font-family="sans-serif" font-size="10">7</text>
+<path d="M 790,108.0 C 836.0,108.0 836.0,122.5 858,122.5" fill="none" stroke="#526c80" stroke-width="1.3" marker-end="url(#arrow)"/>
+<circle cx="824.0" cy="115.25" r="8" fill="#fff" stroke="#526c80"/><text x="824.0" y="119.25" text-anchor="middle" font-family="sans-serif" font-size="10">8</text>
+<path d="M 1075,34.0 C 1104.5,34.0 1104.5,41.5 1158,41.5" fill="none" stroke="#526c80" stroke-width="1.3" marker-end="url(#arrow)"/>
+<circle cx="1116.5" cy="37.75" r="8" fill="#fff" stroke="#526c80"/><text x="1116.5" y="41.75" text-anchor="middle" font-family="sans-serif" font-size="10">9</text>
+<path d="M 1075,46.0 C 1116.5,46.0 1116.5,140.5 1158,140.5" fill="none" stroke="#526c80" stroke-width="1.3" marker-end="url(#arrow)"/>
+<circle cx="1116.5" cy="93.25" r="8" fill="#fff" stroke="#526c80"/><text x="1116.5" y="97.25" text-anchor="middle" font-family="sans-serif" font-size="10">10</text>
+<path d="M 1075,148.0 C 1128.5,148.0 1128.5,149.5 1158,149.5" fill="none" stroke="#526c80" stroke-width="1.3" marker-end="url(#arrow)"/>
+<circle cx="1116.5" cy="148.75" r="8" fill="#fff" stroke="#526c80"/><text x="1116.5" y="152.75" text-anchor="middle" font-family="sans-serif" font-size="10">11</text>
+<path d="M 1075,219.0 C 1104.5,219.0 1104.5,122.5 1158,122.5" fill="none" stroke="#526c80" stroke-width="1.3" marker-end="url(#arrow)"/>
+<circle cx="1116.5" cy="170.75" r="8" fill="#fff" stroke="#526c80"/><text x="1116.5" y="174.75" text-anchor="middle" font-family="sans-serif" font-size="10">12</text>
+<rect x="25" y="50" rx="8" width="215" height="52" fill="#d5e8d4" stroke="#32495b"/>
+<text x="132.5" y="81.0" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#142838">cpp_test_runner • planned</text>
+<rect x="275" y="50" rx="8" width="215" height="52" fill="#d5e8d4" stroke="#32495b"/>
+<text x="382.5" y="81.0" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#142838">cpp_rom_driver • host ROM driver</text>
+<rect x="275" y="150" rx="8" width="215" height="52" fill="#d5e8d4" stroke="#32495b"/>
+<text x="382.5" y="181.0" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#142838">cpp_apb_driver • planned</text>
+<rect x="575" y="70" rx="8" width="215" height="52" fill="#ffe6b3" stroke="#32495b"/>
+<text x="682.5" y="101.0" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#142838">m_vlsit_mrv_cpu • DUT</text>
+<rect x="860" y="20" rx="8" width="215" height="52" fill="#b7d9ef" stroke="#32495b"/>
+<text x="967.5" y="51.0" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#142838">cpp_pin_sampler • planned</text>
+<rect x="860" y="110" rx="8" width="215" height="52" fill="#b7d9ef" stroke="#32495b"/>
+<text x="967.5" y="141.0" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#142838">cpp_apb_checker • planned</text>
+<rect x="1160" y="20" rx="8" width="215" height="52" fill="#b7d9ef" stroke="#32495b"/>
+<text x="1267.5" y="51.0" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#142838">coverage_writer • planned</text>
+<rect x="1160" y="110" rx="8" width="215" height="52" fill="#b7d9ef" stroke="#32495b"/>
+<text x="1267.5" y="141.0" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#142838">cpp_scoreboard • planned</text>
+<rect x="860" y="205" rx="8" width="215" height="52" fill="#b7d9ef" stroke="#32495b"/>
+<text x="967.5" y="236.0" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#142838">isa_model • Python planned</text>
+</g>
+<text x="25.0" y="332" font-family="sans-serif" font-size="13" fill="#142838">1. cpp_test_runner → cpp_rom_driver · cycle stimulus</text>
+<text x="730.5" y="332" font-family="sans-serif" font-size="13" fill="#142838">2. cpp_test_runner → cpp_apb_driver · wait/error script</text>
+<text x="25.0" y="356" font-family="sans-serif" font-size="13" fill="#142838">3. cpp_rom_driver → dut · i_imem_data</text>
+<text x="730.5" y="356" font-family="sans-serif" font-size="13" fill="#142838">4. dut → cpp_rom_driver · request/address</text>
+<text x="25.0" y="380" font-family="sans-serif" font-size="13" fill="#142838">5. cpp_apb_driver → dut · ready/data/error</text>
+<text x="730.5" y="380" font-family="sans-serif" font-size="13" fill="#142838">6. dut → cpp_apb_driver · APB command</text>
+<text x="25.0" y="404" font-family="sans-serif" font-size="13" fill="#142838">7. dut → cpp_pin_sampler · Verilator port reads</text>
+<text x="730.5" y="404" font-family="sans-serif" font-size="13" fill="#142838">8. dut → cpp_apb_checker · APB + reset pins</text>
+<text x="25.0" y="428" font-family="sans-serif" font-size="13" fill="#142838">9. cpp_pin_sampler → coverage_writer · sampled events</text>
+<text x="730.5" y="428" font-family="sans-serif" font-size="13" fill="#142838">10. cpp_pin_sampler → cpp_scoreboard · actual trace</text>
+<text x="25.0" y="452" font-family="sans-serif" font-size="13" fill="#142838">11. cpp_apb_checker → cpp_scoreboard · checker counters</text>
+<text x="730.5" y="452" font-family="sans-serif" font-size="13" fill="#142838">12. isa_model → cpp_scoreboard · expected trace</text>
+</svg>

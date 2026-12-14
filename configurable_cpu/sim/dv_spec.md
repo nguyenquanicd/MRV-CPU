@@ -17,6 +17,7 @@ flowchart LR
 | T04–T07 | REQ-ISA-001, REQ-ROM-001 | No side effects on illegal register, misaligned control target, invalid local register write and fetch outside ROM. Verify cause, epc and trap value. |
 | T08–T09 | REQ-INT-001/002, REQ-TMR-001 | Timer mask, divider, WFI wake, cancel, two interrupt levels, vectored entry, window state, both returns, final PC and no APB traffic for local CSR access |
 | T10–T12 | REQ-ROM-002, REQ-FETCH-001, REQ-RESET-001 | Reset at macro response, reset with PREADY and PSLVERR, accepted IRQ coincident with a macro response, discard and forward progress |
+| T13–T14 | REQ-FUNC-001, REQ-INT-001 | Full-width arithmetic carry and wrap, reuse of the operand read port by branch and store, and a vectored interrupt whose address crosses an upper-address carry boundary |
 
 Run `python scripts/regression.py --out <output-directory> --waves` from the repository root. The suite builds all 14 legal schedule/route/ROM combinations. Separate elaboration cases require rejection of both S1+macro configurations and invalid multi-cycle counts. The legacy tests and directed hazard bench run against their own filelists. Output directory paths are listed by test label. A simulator or elaboration failure fails the run. The bench uses deterministic programs and edge offsets, so there is no random seed to reproduce.
 

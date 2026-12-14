@@ -1,14 +1,23 @@
 # MRV-CPU
 
-Three independently buildable CPU variants for comparison and integration.
+MRV-CPU is a minimal 32-bit control CPU for ROM-based power, clock and reset sequencing at chip startup and during operation. Firmware configures SoC control registers through APB. The configurable variant adds an internal timer for delay and timeout routines, programmable interrupt nesting, and a 16-instruction RISC-V subset tailored to compact control firmware.
 
-| Directory | Design | Source |
-|---|---|---|
-| [single_cycle](single_cycle/) | Historical single-cycle design with reviewed APB, interrupt and JALR fixes | `eea0028` |
-| [multi_cycle](multi_cycle/) | Historical four-stage design with reviewed APB and JALR fixes | `8a8eda6` |
-| [configurable_cpu](configurable_cpu/) | New single-core configurable design with ROM-only fetch, APB4, nested interrupts and internal timer | [HDS v0.8](docs/VLSIT_MRV_CPU_HDS/VLSIT_MRV_CPU_HDS.md) |
+## Variants, latency and size
 
-The variants share the top module name `m_vlsit_mrv_cpu` and have independent filelists. Elaborate one variant per build. The older merged implementation is available in Git at `19ceee0`; its generic measurements are recorded in [timing-modes.md](docs/timing-modes.md).
+| Variant | Instruction ROM | Non-memory cycles | External `LW`/`SW` cycles, zero wait | Generic cells / logic levels |
+|---|---|---:|---:|---:|
+| [single_cycle](single_cycle/) | Combinational | 1 | 4 | 5,164 / 85 |
+| [multi_cycle](multi_cycle/) | Combinational | 4 | 7 | 5,279 / 71 |
+| [configurable_cpu](configurable_cpu/) S1 | Combinational | 1 | 4 | 5,295 / 30 |
+| Configurable M2 | Combinational / macro | 2 / 3 | 5 / 6 | 4,855 / 29 · 4,858 / 29 |
+| Configurable M3 | Combinational / macro | 3 / 4 | 6 / 7 | 4,978 / 25 · 4,979 / 25 |
+| Configurable M4 | Combinational / macro | 4 / 5 | 7 / 8 | 5,141 / 21 · 5,144 / 21 |
+
+Each APB wait edge adds one cycle. Configurable builds have the same cycle counts and generic synthesis results for direct ROM and BIU instruction fetch. ROM macro timing adds one fetch cycle and is supported in M2–M4. Every instruction, including interrupt handlers, uses the selected ROM path.
+
+The [overall specification](docs/MRV-CPU-OVERALL-SPEC.md) gives the cycle count for each instruction, local timer/IRQ register accesses, exception entry, IRQ entry and return, and external APB fault halt. The [configurable implementation HDS](docs/VLSIT_MRV_CPU_HDS/VLSIT_MRV_CPU_HDS.md) provides the interface, FSM and waveform details.
+
+The variants share the top module name `m_vlsit_mrv_cpu` and have independent filelists. Elaborate one variant per build. The reviewed historical cores derive from `eea0028` and `8a8eda6`. Measurements for the earlier merged reference at `19ceee0` are in [timing-modes.md](docs/timing-modes.md).
 
 ## Regression
 
@@ -28,4 +37,4 @@ Enter a historical variant directory before sourcing its own `source_me.sh` or u
 python scripts/measure.py --out build/metrics
 ```
 
-The synthesis script requires Yosys, its slang frontend and ABC. It reports technology-independent generic cell counts and topological depth under matching options. The 800 MHz product target requires post-integration static timing analysis with the actual SoC constraints, characterized ROM and target libraries.
+The synthesis script requires Yosys, its slang frontend and ABC. Generic cell counts include combinational and sequential logic in the CPU and exclude instruction ROM storage and APB peripherals. They express mapped cell count, with physical area and NAND2 gate equivalents still to be measured. M2 has the fewest multi-cycle instruction cycles and the lowest measured cell count. M4 has the shallowest measured multi-cycle path at 21 levels. The 25-level S1, 20-level multi-cycle and 30% cell-reduction targets remain open. The 800 MHz target remains unverified. It requires integrated static timing analysis at 1.25 ns with the characterized ROM, target library and SoC constraints.

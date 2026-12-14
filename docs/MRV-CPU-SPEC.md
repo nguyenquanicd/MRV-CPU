@@ -1,5 +1,7 @@
 # Mini RISC-V CPU Specification
 
+This document describes the historical merged reference. For the three active repository variants, see the [MRV-CPU Overall Specification](MRV-CPU-OVERALL-SPEC.md).
+
 ## Overview
 
 This document specifies a small RISC-V CPU with selectable single-cycle and multi-cycle instruction timing, a shared datapath, and one external interrupt input.

@@ -1,0 +1,14 @@
+{
+  "folder": "C:\\HQuan\\102_MyGithub\\MRV-CPU",
+  "newest_code": "2026-12-13T04:48:14",
+  "artefacts": [],
+  "kinds": {},
+  "missing": [
+    "lint",
+    "cdc",
+    "rdc",
+    "sdc",
+    "synthesis",
+    "verification"
+  ]
+}

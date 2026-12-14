@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "status": "approved",
+  "campaign_id": "mrv_configurable_coverage_95",
+  "measured_at": "2026-12-14T07:35:54+07:00",
+  "host": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "ram_total_bytes": 16357158912,
+    "ram_available_bytes": 3023798272,
+    "ram_status": "measured",
+    "ram_measurement_reason": null,
+    "disk_path_or_volume": "C:",
+    "disk_free_bytes": 10463297536,
+    "disk_status": "measured",
+    "disk_measurement_reason": null,
+    "measurement_method": "Windows GlobalMemoryStatusEx and Python shutil.disk_usage"
+  },
+  "limits": {
+    "reserved_host_ram_bytes": 1073741824,
+    "simulation_ram_budget_bytes": null,
+    "max_concurrent_jobs": 1,
+    "disk_stop_free_bytes": 1073741824,
+    "expected_max_run_output_bytes": 134217728,
+    "output_estimation_method": "Proposed bounded coverage/wave pilot limit of 128 MiB; largest retained prior non-instrumented build was 2975739 bytes, not a measurement of coverage output. Record pilot peak RAM and output before deriving campaign limits."
+  },
+  "waveform_policy": {
+    "default_capture": "only_when_required_by_test_or_review",
+    "planned_signal_scope": "ROM request, address and data; APB command/response; interrupt, fault and architectural checkpoint signals",
+    "planned_time_windows": "Risk-ranked reset, APB, interrupt, timer and control event windows from the verification plan",
+    "failure_diagnostic": "rerun_same_configuration_and_seed_with_targeted_capture"
+  },
+  "compression": {
+    "method": "gzip when needed",
+    "round_trip_hash_required": true
+  },
+  "review": {
+    "reviewer": "User (project owner; name not supplied)",
+    "decision": "approved",
+    "record": "G1 chat “Duey6t5”, interpreted as approval of the recommended serial pilot"
+  },
+  "campaign": {
+    "decision": "approved",
+    "max_concurrent_jobs": 1,
+    "max_output_bytes": 2147483648,
+    "disk_stop_free_bytes": 1073741824,
+    "reserved_host_ram_bytes": 1073741824,
+    "record": "G3 and serial campaign budget approved in chat, 2026-12-14"
+  }
+}

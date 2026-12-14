@@ -1,0 +1,74 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net">
+  <diagram id="environment" name="Option B native Verilator harness">
+    <mxGraphModel page="1" pageWidth="1520" pageHeight="440" grid="1" gridSize="5">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="cpp_test_runner" value="cpp_test_runner • planned" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#32495b;" vertex="1" parent="1">
+          <mxGeometry x="25" y="50" width="215" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="cpp_rom_driver" value="cpp_rom_driver • host ROM driver" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#32495b;" vertex="1" parent="1">
+          <mxGeometry x="275" y="50" width="215" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="cpp_apb_driver" value="cpp_apb_driver • planned" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#32495b;" vertex="1" parent="1">
+          <mxGeometry x="275" y="150" width="215" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="dut" value="m_vlsit_mrv_cpu • DUT" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6b3;strokeColor=#32495b;" vertex="1" parent="1">
+          <mxGeometry x="575" y="70" width="215" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="cpp_pin_sampler" value="cpp_pin_sampler • planned" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#b7d9ef;strokeColor=#32495b;" vertex="1" parent="1">
+          <mxGeometry x="860" y="20" width="215" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="cpp_apb_checker" value="cpp_apb_checker • planned" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#b7d9ef;strokeColor=#32495b;" vertex="1" parent="1">
+          <mxGeometry x="860" y="110" width="215" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="coverage_writer" value="coverage_writer • planned" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#b7d9ef;strokeColor=#32495b;" vertex="1" parent="1">
+          <mxGeometry x="1160" y="20" width="215" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="cpp_scoreboard" value="cpp_scoreboard • planned" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#b7d9ef;strokeColor=#32495b;" vertex="1" parent="1">
+          <mxGeometry x="1160" y="110" width="215" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="isa_model" value="isa_model • Python planned" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#b7d9ef;strokeColor=#32495b;" vertex="1" parent="1">
+          <mxGeometry x="860" y="205" width="215" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="e0" value="cycle stimulus" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;strokeColor=#37536a;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="cpp_test_runner" target="cpp_rom_driver">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" value="wait/error script" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;strokeColor=#37536a;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="cpp_test_runner" target="cpp_apb_driver">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" value="i_imem_data" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;strokeColor=#37536a;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="cpp_rom_driver" target="dut">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" value="request/address" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;strokeColor=#37536a;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="dut" target="cpp_rom_driver">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" value="ready/data/error" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;strokeColor=#37536a;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="cpp_apb_driver" target="dut">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" value="APB command" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;strokeColor=#37536a;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="dut" target="cpp_apb_driver">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" value="Verilator port reads" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;strokeColor=#37536a;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="dut" target="cpp_pin_sampler">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" value="APB + reset pins" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;strokeColor=#37536a;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="dut" target="cpp_apb_checker">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" value="sampled events" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;strokeColor=#37536a;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="cpp_pin_sampler" target="coverage_writer">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" value="actual trace" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;strokeColor=#37536a;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="cpp_pin_sampler" target="cpp_scoreboard">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" value="checker counters" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;strokeColor=#37536a;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="cpp_apb_checker" target="cpp_scoreboard">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e11" value="expected trace" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;strokeColor=#37536a;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="isa_model" target="cpp_scoreboard">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

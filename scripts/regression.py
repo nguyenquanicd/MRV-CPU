@@ -153,7 +153,8 @@ def illegal_profile(label, parameters, output, env):
     work.mkdir(parents=True, exist_ok=True)
     status, result = run(work / "elaboration.log",
                          ["slang", "--top", TOP, *parameters, *rtl_files(directory)], work, env)
-    passed = status == 1 and "MRV-CPU: ROM macro requires multi-cycle" in result
+    passed = status == 1 and ("m_mrv_cpu_invalid_schedule" in result or
+                              "MRV-CPU: ROM macro requires multi-cycle" in result)
     return label, passed, work / "elaboration.log"
 
 

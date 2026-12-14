@@ -1,0 +1,23 @@
+{
+  "status": "PASS",
+  "reasons": [],
+  "warnings": [
+    "11 finding(s) wait for the engineer decision (Pending)"
+  ],
+  "counts": {
+    "Critical": 0,
+    "High": 6,
+    "Medium": 4,
+    "Low": 1
+  },
+  "findings": 11,
+  "waived": 0,
+  "fixed": 11,
+  "waiver_budget": 10,
+  "waiver_usage": "0/10",
+  "open_critical": 0,
+  "sampling": 0.182,
+  "closure_rate": 1.0,
+  "engineer_confirmed": 0,
+  "pending_confirmation": 11
+}

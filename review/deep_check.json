@@ -1,0 +1,52 @@
+{
+  "files": [
+    "m_vlsit_mrv_cpu.sv",
+    "m_vlsit_mrv_cpu_alu.sv",
+    "m_vlsit_mrv_cpu_biu.sv",
+    "m_vlsit_mrv_cpu_brcomp.sv",
+    "m_vlsit_mrv_cpu_ctrl.sv",
+    "m_vlsit_mrv_cpu_immgen.sv",
+    "m_vlsit_mrv_cpu_regfile.sv"
+  ],
+  "counts": {
+    "Critical": 0,
+    "High": 0,
+    "Medium": 3,
+    "Low": 0
+  },
+  "findings": [
+    {
+      "severity": "Medium",
+      "rule": "DEEP-08",
+      "file": "m_vlsit_mrv_cpu.sv",
+      "line": 169,
+      "message": "reset i_rst_n drives flops without a visible two-flop synchroniser",
+      "fix": "add a reset synchroniser in the destination clock domain (async assert, sync deassert)",
+      "engineer_confirmation": "Pending",
+      "engineer": "",
+      "date": ""
+    },
+    {
+      "severity": "Medium",
+      "rule": "DEEP-08",
+      "file": "m_vlsit_mrv_cpu_biu.sv",
+      "line": 155,
+      "message": "reset i_rst_n drives flops without a visible two-flop synchroniser",
+      "fix": "add a reset synchroniser in the destination clock domain (async assert, sync deassert)",
+      "engineer_confirmation": "Pending",
+      "engineer": "",
+      "date": ""
+    },
+    {
+      "severity": "Medium",
+      "rule": "DEEP-08",
+      "file": "m_vlsit_mrv_cpu_regfile.sv",
+      "line": 38,
+      "message": "reset i_rst_n drives flops without a visible two-flop synchroniser",
+      "fix": "add a reset synchroniser in the destination clock domain (async assert, sync deassert)",
+      "engineer_confirmation": "Pending",
+      "engineer": "",
+      "date": ""
+    }
+  ]
+}

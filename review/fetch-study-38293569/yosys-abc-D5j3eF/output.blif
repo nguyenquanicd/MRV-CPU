@@ -1,0 +1,15 @@
+# Benchmark "netlist" written by ABC on Sun Dec 13 20:15:11 2026
+.model netlist
+.inputs ys__n0 ys__n3 ys__n4 ys__n5 ys__n7 ys__n11 ys__n14 ys__n15 ys__n16 \
+ ys__n17
+.outputs ys__n2 ys__n6 ys__n8 ys__n12 ys__n13
+.gate NOT  A=ys__n11 Y=new_n16
+.gate OR   A=ys__n16 B=ys__n17 Y=ys__n13
+.gate OR   A=ys__n14 B=ys__n15 Y=ys__n12
+.gate AND  A=ys__n0 B=new_n16 Y=new_n19
+.gate OR   A=ys__n13 B=ys__n12 Y=new_n20
+.gate NOT  A=new_n20 Y=new_n21
+.gate AND  A=new_n19 B=new_n21 Y=ys__n2
+.gate MUX  A=ys__n3 B=ys__n4 S=ys__n5 Y=ys__n6
+.gate MUX  A=ys__n3 B=ys__n4 S=ys__n7 Y=ys__n8
+.end

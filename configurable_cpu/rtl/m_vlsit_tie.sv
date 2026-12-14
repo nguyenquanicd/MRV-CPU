@@ -12,13 +12,14 @@ module m_vlsit_tie #(
     // Parameter Description: Tie output width.
     // Parameter values: Positive.
     // Parameter unit: bits.
-    parameter int unsigned PARA_W = 1,
+    parameter logic [31:0] PARA_W = 32'd1,
     // Parameter Description: Tie output value.
     // Parameter values: Any representable bit vector.
     // Parameter unit: none.
-    parameter logic [PARA_W-1:0] PARA_VALUE = '0
+    parameter logic [31:0] PARA_VALUE = '0
 ) (
-    output logic  [PARA_W-1:0] o_tie
+  // Constant output
+  output logic [PARA_W-1:0] o_tie
 );
-  assign o_tie = PARA_VALUE;
+  assign o_tie = PARA_VALUE[0+:PARA_W];
 endmodule

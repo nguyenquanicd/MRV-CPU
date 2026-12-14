@@ -1,0 +1,71 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net">
+  <diagram id="testbench" name="MRV-CPU testbench structure">
+    <mxGraphModel page="1" pageWidth="1520" pageHeight="440" grid="1" gridSize="5">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="tb" value="tb • SystemVerilog top" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#32495b;" vertex="1" parent="1">
+          <mxGeometry x="20" y="115" width="215" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="clk_rst" value="clock/reset/IRQ drivers" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#32495b;" vertex="1" parent="1">
+          <mxGeometry x="280" y="15" width="215" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="scenario_library" value="scenario_library • planned" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#32495b;" vertex="1" parent="1">
+          <mxGeometry x="280" y="105" width="215" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="dut" value="m_vlsit_mrv_cpu • dut" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6b3;strokeColor=#32495b;" vertex="1" parent="1">
+          <mxGeometry x="560" y="15" width="215" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="mrv_rom_model" value="mrv_rom_model • rom" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#32495b;" vertex="1" parent="1">
+          <mxGeometry x="560" y="105" width="215" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="apb_bfm" value="apb_bfm • planned" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#32495b;" vertex="1" parent="1">
+          <mxGeometry x="560" y="195" width="215" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="pin_monitor" value="pin_monitor • planned" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#b7d9ef;strokeColor=#32495b;" vertex="1" parent="1">
+          <mxGeometry x="850" y="15" width="215" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="apb_checker" value="apb_checker • planned" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#b7d9ef;strokeColor=#32495b;" vertex="1" parent="1">
+          <mxGeometry x="850" y="105" width="215" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="scoreboard" value="scoreboard • planned" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#b7d9ef;strokeColor=#32495b;" vertex="1" parent="1">
+          <mxGeometry x="850" y="195" width="215" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="e0" value="DRIVE tasks" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;strokeColor=#37536a;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="tb" target="clk_rst">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" value="test/config/seed" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;strokeColor=#37536a;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="tb" target="scenario_library">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" value="clock, reset, IRQ" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;strokeColor=#37536a;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="clk_rst" target="dut">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" value="load image" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;strokeColor=#37536a;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="scenario_library" target="mrv_rom_model">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" value="program response" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;strokeColor=#37536a;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="scenario_library" target="apb_bfm">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" value="ROM data" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;strokeColor=#37536a;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="mrv_rom_model" target="dut">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" value="APB response" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;strokeColor=#37536a;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="apb_bfm" target="dut">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" value="read-only samples" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;strokeColor=#37536a;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="dut" target="pin_monitor">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" value="bind/equivalent" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;strokeColor=#37536a;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="dut" target="apb_checker">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" value="actual records" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;strokeColor=#37536a;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="pin_monitor" target="scoreboard">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" value="independent verdict" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;strokeColor=#37536a;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="apb_checker" target="scoreboard">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

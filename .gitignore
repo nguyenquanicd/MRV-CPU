@@ -1,7 +1,30 @@
 **/.DS_Store
-/build/
+# Build output at any depth
+build/
+_build/
+cmake-build-*/
+*.o
+*.obj
+*.a
+*.lib
+*.so
+*.so.*
+*.dll
+*.dylib
+*.exe
+*.elf
+
+# Generated logs at any depth
+*.log
+*.log.*
+
+# Simulator and verification output
+**/sim/runs/
 csrc/
 simv.daidir/
+simv.d/
+DVEfiles/
+AN.DB/
 novas*
 ucli*
 simv
@@ -10,10 +33,15 @@ verdiLog/
 tb_verilator/
 core
 obj_dir/
+*.vvp
+*.vcd
+*.fst
+*.fsdb
+*.vpd
+*.wlf
+coverage.dat
 
 # VCS/sim artifacts
-sim/*.log
-sim/*.vcd
 sim/imem.hex
 sim/tb.sv
 

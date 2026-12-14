@@ -1,0 +1,241 @@
+{
+  "spec": "docs/MRV-CPU-SPEC.md",
+  "front_matter": {},
+  "sections": [
+    {
+      "level": 2,
+      "title": "Overview",
+      "chars": 168,
+      "tables": 0,
+      "req_ids": [],
+      "tests": [],
+      "properties": [],
+      "quantified": []
+    },
+    {
+      "level": 2,
+      "title": "Architecture",
+      "chars": 415,
+      "tables": 0,
+      "req_ids": [],
+      "tests": [],
+      "properties": [],
+      "quantified": []
+    },
+    {
+      "level": 2,
+      "title": "Hardware Components",
+      "chars": 0,
+      "tables": 0,
+      "req_ids": [],
+      "tests": [],
+      "properties": [],
+      "quantified": []
+    },
+    {
+      "level": 3,
+      "title": "IMEM (Instruction Memory - ROM) (external)",
+      "chars": 202,
+      "tables": 1,
+      "req_ids": [],
+      "tests": [],
+      "properties": [],
+      "quantified": []
+    },
+    {
+      "level": 3,
+      "title": "BIU (Bus Interface Unit)",
+      "chars": 2625,
+      "tables": 5,
+      "req_ids": [],
+      "tests": [],
+      "properties": [],
+      "quantified": [
+        "1 cycle"
+      ]
+    },
+    {
+      "level": 3,
+      "title": "Registers",
+      "chars": 332,
+      "tables": 0,
+      "req_ids": [],
+      "tests": [],
+      "properties": [],
+      "quantified": []
+    },
+    {
+      "level": 3,
+      "title": "ALU (Arithmetic Logic Unit)",
+      "chars": 628,
+      "tables": 3,
+      "req_ids": [],
+      "tests": [],
+      "properties": [],
+      "quantified": []
+    },
+    {
+      "level": 3,
+      "title": "ImmGen (Immediate Generator)",
+      "chars": 489,
+      "tables": 3,
+      "req_ids": [],
+      "tests": [],
+      "properties": [],
+      "quantified": []
+    },
+    {
+      "level": 3,
+      "title": "BranchComp (Branch Comparator)",
+      "chars": 306,
+      "tables": 2,
+      "req_ids": [],
+      "tests": [],
+      "properties": [],
+      "quantified": []
+    },
+    {
+      "level": 3,
+      "title": "Interrupt Logic",
+      "chars": 577,
+      "tables": 0,
+      "req_ids": [],
+      "tests": [],
+      "properties": [],
+      "quantified": []
+    },
+    {
+      "level": 2,
+      "title": "Control Signals",
+      "chars": 532,
+      "tables": 1,
+      "req_ids": [],
+      "tests": [],
+      "properties": [],
+      "quantified": []
+    },
+    {
+      "level": 3,
+      "title": "WBSel Encoding",
+      "chars": 129,
+      "tables": 1,
+      "req_ids": [],
+      "tests": [],
+      "properties": [],
+      "quantified": []
+    },
+    {
+      "level": 2,
+      "title": "Supported Instructions",
+      "chars": 937,
+      "tables": 1,
+      "req_ids": [],
+      "tests": [],
+      "properties": [],
+      "quantified": []
+    },
+    {
+      "level": 2,
+      "title": "Instruction Encodings",
+      "chars": 0,
+      "tables": 0,
+      "req_ids": [],
+      "tests": [],
+      "properties": [],
+      "quantified": []
+    },
+    {
+      "level": 3,
+      "title": "R-Format (add, sub, and, or)",
+      "chars": 589,
+      "tables": 1,
+      "req_ids": [],
+      "tests": [],
+      "properties": [],
+      "quantified": []
+    },
+    {
+      "level": 3,
+      "title": "I-Format (addi, andi, ori, jalr, lw)",
+      "chars": 668,
+      "tables": 1,
+      "req_ids": [],
+      "tests": [],
+      "properties": [],
+      "quantified": []
+    },
+    {
+      "level": 3,
+      "title": "S-Format (sw)",
+      "chars": 453,
+      "tables": 1,
+      "req_ids": [],
+      "tests": [],
+      "properties": [],
+      "quantified": []
+    },
+    {
+      "level": 3,
+      "title": "J-Format (jal)",
+      "chars": 352,
+      "tables": 1,
+      "req_ids": [],
+      "tests": [],
+      "properties": [],
+      "quantified": []
+    },
+    {
+      "level": 3,
+      "title": "B-Format (beq)",
+      "chars": 454,
+      "tables": 1,
+      "req_ids": [],
+      "tests": [],
+      "properties": [],
+      "quantified": []
+    },
+    {
+      "level": 3,
+      "title": "U-Format (lui)",
+      "chars": 316,
+      "tables": 1,
+      "req_ids": [],
+      "tests": [],
+      "properties": [],
+      "quantified": []
+    },
+    {
+      "level": 2,
+      "title": "Control Signal Table",
+      "chars": 1518,
+      "tables": 1,
+      "req_ids": [],
+      "tests": [],
+      "properties": [],
+      "quantified": []
+    }
+  ],
+  "requirements": {},
+  "traceability": {},
+  "requirement_areas": {},
+  "open_items": [],
+  "decisions": [],
+  "tests": [],
+  "properties": [],
+  "quantified_claims": [
+    "1 cycle"
+  ],
+  "coverage": {
+    "requirements": 0,
+    "tests": 0,
+    "properties": 0,
+    "requirements_without_test": [],
+    "requirements_without_verification": []
+  },
+  "counts": {
+    "sections": 21,
+    "tables": 24,
+    "open_items": 0,
+    "decisions": 0
+  }
+}

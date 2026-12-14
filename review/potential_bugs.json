@@ -1,0 +1,65 @@
+{
+  "review": "m_vlsit_mrv_cpu",
+  "potential_bugs": [
+    {
+      "id": "PB-01",
+      "severity": "High",
+      "root_cause": "stall-vs-interrupt priority",
+      "location": "rtl/m_vlsit_mrv_cpu.sv:63,83-93; rtl/m_vlsit_mrv_cpu_ctrl.sv:58,64-65",
+      "trigger": "Raise i_interrupt so its synchronized rising-edge pulse coincides with an APB load or store in SETUP/ACCESS while PREADY is low.",
+      "behaviour": "At the edge, the synthetic interrupt instruction selects x1 and PC writeback, but the controller forces PCSel=2'b10 because i_biu_stall is high. The PC stays at the current memory instruction, the pulse is not stored, and the next cycle returns to the real instruction. The handler vector is never entered; x1 can still be written with the old PC.",
+      "expected": "Retain the edge during the busy interval and service it once at a documented safe boundary, with precise return-PC and in-flight memory-operation semantics.",
+      "impact": "The interrupt is silently dropped and software can miss a required service event; the return register may be modified without vector entry.",
+      "confidence": "FACT",
+      "confirm": "Directed simulation with PREADY held low across the interrupt edge; check that one vector entry occurs, x1 contains the defined return PC, and the APB request completes exactly once.",
+      "verdict": "fix",
+      "fix": "Latch a pending interrupt and arbitrate it at the BIU completion boundary; suppress duplicate instruction side effects.",
+      "why": "A retained event cannot disappear when the PC hold overrides the one-cycle pulse."
+    },
+    {
+      "id": "PB-02",
+      "severity": "High",
+      "root_cause": "JALR target alignment",
+      "location": "rtl/m_vlsit_mrv_cpu.sv:77-85; rtl/m_vlsit_mrv_cpu_ctrl.sv:53,58",
+      "trigger": "Execute JALR with (rs1 + imm) ending in 01, 10 or 11 in address bits [1:0].",
+      "behaviour": "The ALU computes the full 32-bit sum and the PC mux forwards that sum without checking the opcode or clearing its low bits. The next instruction-memory access therefore uses the misaligned value. Aligned target tests do not trigger this path difference.",
+      "expected": "For JALR, clear target bits [1:0] before loading PC, exactly as the specification states; retain the link value PC+4.",
+      "impact": "Control flow can fetch from a non-word boundary in the word-only design and diverges from the specified JALR result.",
+      "confidence": "FACT",
+      "confirm": "Directed test the four low-bit patterns of rs1+imm and assert target PC[1:0]==0 plus correct link register contents.",
+      "verdict": "fix",
+      "fix": "Add a JALR-only low-two-bit mask on the PC target path.",
+      "why": "The mask implements the explicit target equation without changing the link writeback."
+    },
+    {
+      "id": "PB-03",
+      "severity": "Medium",
+      "root_cause": "stall register-write gating",
+      "location": "rtl/m_vlsit_mrv_cpu_ctrl.sv:58,64-65; rtl/m_vlsit_mrv_cpu_regfile.sv:24-30",
+      "trigger": "Run LW while PREADY remains low for one or more ACCESS cycles and sample the destination register on each stalled edge.",
+      "behaviour": "PCSel holds the PC while stalled, but RegWEn remains high for the load decode. The register-file sequential block writes the registered BIU read-data value on each clock; before completion that value is stale. A later DONE cycle supplies the correct final value, but the in-flight state has already been modified contrary to the stall contract.",
+      "expected": "Do not commit a destination register write until the load completes and the core leaves the stall; keep x0 protected.",
+      "impact": "Transient architectural state changes during a non-retiring instruction, and the behavior becomes unsafe when combined with interrupt injection or future observation/retiming logic.",
+      "confidence": "FACT",
+      "confirm": "Use a load with at least two PREADY-low ACCESS cycles and assert no register-file write occurs while BIU_stall is high, followed by exactly one correct write on completion.",
+      "verdict": "fix",
+      "fix": "Gate RegWEn with !i_biu_stall and verify final-cycle writeback.",
+      "why": "Stall gating prevents premature state updates and matches the specification table."
+    },
+    {
+      "id": "PB-04",
+      "severity": "Medium",
+      "root_cause": "reset synchronization contract",
+      "location": "rtl/m_vlsit_mrv_cpu.sv:65-75,95-100; rtl/m_vlsit_mrv_cpu_biu.sv:44-54; rtl/m_vlsit_mrv_cpu_regfile.sv:24-32",
+      "trigger": "Deassert active-low reset between clock edges or close enough to a clock edge to violate recovery/removal at one or more state elements.",
+      "behaviour": "Each listed always_ff block has an asynchronous negedge reset and samples ordinary data only on posedge i_clk. No reset synchronizer or integration timing contract is present in the RTL/specification pair. A release close to the edge can cause different resettable blocks to leave reset inconsistently; the review has no RDC/STA evidence to establish the actual risk.",
+      "expected": "Either use the specified synchronous reset or define a safe asynchronous-assert/synchronous-release architecture and constrain/check reset release for every state element.",
+      "impact": "Potential metastability or split reset release can corrupt PC, BIU handshake state or register-file state at startup/recovery.",
+      "confidence": "INFERENCE",
+      "confirm": "Run RDC analysis and reset recovery/removal timing checks; use phase-swept reset deassertion simulation as supplemental evidence.",
+      "verdict": "fix",
+      "fix": "Align all state reset style with the selected contract and synchronize release where required.",
+      "why": "A single, checked release policy prevents state elements from resuming on different cycles."
+    }
+  ]
+}

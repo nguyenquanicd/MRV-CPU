@@ -1,0 +1,41 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net">
+  <diagram id="predictor" name="Trace producer and independent scoreboard">
+    <mxGraphModel page="1" pageWidth="1520" pageHeight="440" grid="1" gridSize="5">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="scenario_library" value="scenario_library • vectors" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#32495b;" vertex="1" parent="1">
+          <mxGeometry x="25" y="70" width="215" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="isa_model" value="isa_model • ISA Python" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#b7d9ef;strokeColor=#32495b;" vertex="1" parent="1">
+          <mxGeometry x="315" y="15" width="215" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="pin_monitor" value="pin_monitor • actual" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#b7d9ef;strokeColor=#32495b;" vertex="1" parent="1">
+          <mxGeometry x="315" y="125" width="215" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="scoreboard" value="scoreboard • compare" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#b7d9ef;strokeColor=#32495b;" vertex="1" parent="1">
+          <mxGeometry x="640" y="70" width="215" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="coverage_sink" value="coverage_sink • checked bins" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#b7d9ef;strokeColor=#32495b;" vertex="1" parent="1">
+          <mxGeometry x="955" y="70" width="215" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="e0" value="ROM + event script" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;strokeColor=#37536a;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="scenario_library" target="isa_model">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" value="config/epoch" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;strokeColor=#37536a;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="scenario_library" target="pin_monitor">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" value="expected ordered records" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;strokeColor=#37536a;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="isa_model" target="scoreboard">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" value="actual ordered records" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;strokeColor=#37536a;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="pin_monitor" target="scoreboard">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" value="reconciled checkpoints" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;strokeColor=#37536a;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="scoreboard" target="coverage_sink">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

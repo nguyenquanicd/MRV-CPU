@@ -4,7 +4,9 @@
 module tb #(
     parameter int SCHEDULE = 1,
     parameter bit VIA_BIU = 1,
-    parameter bit ROM_SYNC = 0
+    parameter bit ROM_SYNC = 0,
+    parameter int TIMER_WIDTH = 3,
+    parameter int TIMER_DIV = 2
 );
   localparam int LATENCY = SCHEDULE + int'(ROM_SYNC);
   logic clk = 0;
@@ -27,24 +29,26 @@ module tb #(
   int first_irq_edge = -1;
   bit irq_macro_collision = 0;
   bit last_req = 0;
+  int endpoint_waits = 2;
+  bit early_slverr = 0;
 
   m_vlsit_mrv_cpu #(
       .PARA_MULTI_CYCLE(SCHEDULE != 1), .PARA_MULTI_CYCLES(SCHEDULE),
       .PARA_FETCH_VIA_BIU(VIA_BIU), .PARA_ROM_SYNC(ROM_SYNC),
-      .PARA_TIMER_W(3), .PARA_TIMER_DIV(2)
+      .PARA_TIMER_W(TIMER_WIDTH), .PARA_TIMER_DIV(TIMER_DIV)
   ) dut (
-      .i_clk(clk), .i_rst_n(rst_n), .i_interrupt(irq),
+      .i_clk_core(clk), .i_rst_n_core(rst_n), .i_int_ext(irq),
       .o_imem_addr(pc), .o_imem_req(req), .i_imem_data(word_data),
-      .o_paddr(paddr), .o_pwdata(pwdata), .o_pstrb(pstrb), .o_pprot(pprot),
-      .o_pwrite(pwrite), .o_psel(psel), .o_penable(penable),
-      .i_prdata(prdata), .i_pready(pready), .i_pslverr(pslverr), .o_fault(fault)
+      .o_apb_paddr(paddr), .o_apb_pwdata(pwdata), .o_apb_pstrb(pstrb), .o_apb_pprot(pprot),
+      .o_apb_pwrite(pwrite), .o_apb_psel(psel), .o_apb_penable(penable),
+      .i_apb_prdata(prdata), .i_apb_pready(pready), .i_apb_pslverr(pslverr), .o_sts_fault(fault)
   );
   mrv_rom_model #(.PARA_SYNC(ROM_SYNC)) rom (
       .i_clk(clk), .i_req(req), .i_addr(pc), .o_data(word_data)
   );
 
-  assign pready = psel && penable && (wait_count == 2);
-  assign pslverr = inject_error && pready;
+  assign pready = psel && penable && (wait_count == endpoint_waits);
+  assign pslverr = (inject_error && pready) || (early_slverr && psel && penable && !pready);
   assign prdata = data_word;
 
   always @(posedge clk) begin
@@ -57,7 +61,7 @@ module tb #(
       trap_entries <= 0;
       first_irq_edge <= -1;
     end else begin
-      if (dut.u_core.w_irq_take) begin
+      if (dut.w_irq_take) begin
         if (trap_entries == 0) first_irq_edge <= cycle;
         trap_entries <= trap_entries + 1;
       end
@@ -134,13 +138,19 @@ module tb #(
     @(negedge clk);
     rst_n = 0;
     inject_error = 0;
+    early_slverr = 0;
+    endpoint_waits = 2;
     irq = '0;
     for (int idx = 0; idx < 2048; idx++) rom.words[idx] = 32'b0;
     tick();
     tick();
-    if (pc !== 'h1000 || fault || psel || req || dut.u_core.reg_irq_pending != 0)
+    if (pc !== 'h1000 || fault || psel || req || dut.reg_irq_pending != 0)
       $fatal(1, "Reset state");
   endtask
+
+`ifdef MRV_DV_CAMPAIGN
+  `include "campaign_checks.svh"
+`endif
 
   task automatic start_program;
     @(negedge clk);
@@ -148,10 +158,14 @@ module tb #(
   endtask
 
   task automatic reg_eq(int idx, logic [31:0] expected);
-    if (dut.u_core.u_regfile.reg_words[idx] !== expected ||
-        !dut.u_core.u_regfile.reg_valid[idx])
+    if (dut.gen_regfile.w_words[idx] !== expected)
       $fatal(1, "x%0d expected %08x got %08x at PC %08x",
-             idx, expected, dut.u_core.u_regfile.reg_words[idx], pc);
+             idx, expected, dut.gen_regfile.w_words[idx], pc);
+  endtask
+
+  task automatic check_reset_registers;
+    for (int idx = 0; idx < 16; idx++)
+      reg_eq(idx, 32'b0);
   endtask
 
   task automatic wait_pc(logic [31:0] expected);
@@ -164,11 +178,11 @@ module tb #(
 
   task automatic wait_park;
     for (int n = 0; n < 220; n++) begin
-      if (dut.u_core.reg_parked) return;
+      if (dut.reg_parked) return;
       tick();
     end
     $fatal(1, "WFI timeout at PC %08x cause=%08x epc=%08x tval=%08x",
-           pc, dut.u_core.reg_mcause, dut.u_core.reg_mepc, dut.u_core.reg_mtval);
+           pc, dut.reg_mcause, dut.reg_mepc, dut.reg_mtval);
   endtask
 
   task automatic pulse_irq(int idx);
@@ -217,7 +231,12 @@ module tb #(
     put('h1040, csr(2,10,'h340,4));
     put('h1044, csr(3,11,'h340,4));
     put('h1048, csr(2,12,'h340,0));
-    put('h104c, 'h10500073);
+    // The encoded branch target is misaligned, but equal operands make BNE fall through.
+    put('h104c, branch(1,6,3,2));
+    put('h1050, 'h10500073);
+    `ifdef MRV_DV_CAMPAIGN
+    dv_trace_case = 2;
+    `endif
     start_program();
     wait_park();
     reg_eq(2,39);
@@ -231,6 +250,10 @@ module tb #(
     reg_eq(11,37);
     reg_eq(12,36);
     if (transfers != 2 || fault || data_word != 37) $fatal(1, "APB instruction mix");
+    `ifdef MRV_DV_CAMPAIGN
+    dv_trace_case = 0;
+    dv_hit("chk_reference_equivalence_csr_old_value");
+    `endif
   endtask
 
   // T03: sticky PSLVERR and no younger retirement after fault.
@@ -250,9 +273,12 @@ module tb #(
     if (pc != 'h1008 || !fault || transfers != 1 || trap_entries != 0)
       $fatal(1, "Fault resumed without reset");
     reset_program();
+    `ifdef MRV_DV_CAMPAIGN
+    dv_hit("chk_reset_collision_clear_fault");
+    `endif
   endtask
 
-  // T04–T07: precise illegal, misaligned control, local access and ROM bounds traps.
+  // T04â€“T07: precise illegal, misaligned control, local access and ROM bounds traps.
   task automatic check_trap(int case_id, logic [31:0] expected_cause,
                             logic [31:0] expected_epc, logic [31:0] expected_value);
     reset_program();
@@ -269,11 +295,11 @@ module tb #(
     endcase
     start_program();
     wait_park();
-    if (dut.u_core.reg_mcause != expected_cause || dut.u_core.reg_mepc != expected_epc ||
-        dut.u_core.reg_mtval != expected_value || fault || transfers != 0 ||
-        (case_id == 5 && dut.u_core.u_regfile.reg_valid[3]))
+    if (dut.reg_mcause != expected_cause || dut.reg_mepc != expected_epc ||
+        dut.reg_mtval != expected_value || fault || transfers != 0 ||
+        (case_id == 5 && dut.gen_regfile.reg_words[3] !== 32'b0))
       $fatal(1, "Trap case %0d got cause %08x epc %08x tval %08x", case_id,
-             dut.u_core.reg_mcause, dut.u_core.reg_mepc, dut.u_core.reg_mtval);
+             dut.reg_mcause, dut.reg_mepc, dut.reg_mtval);
   endtask
 
   // T08: timer truncation, local routing, WFI wake with global MIE clear and cancel.
@@ -293,7 +319,7 @@ module tb #(
     wait_pc('h1024);
     reg_eq(3,1);
     reg_eq(4,0);
-    if (fault || transfers != 0 || trap_entries != 0 || dut.u_biu.o_timer_expired)
+    if (fault || transfers != 0 || trap_entries != 0 || dut.reg_timer_expired)
       $fatal(1, "Timer wake/cancel or local routing");
   endtask
 
@@ -328,14 +354,14 @@ module tb #(
     pulse_irq(1);
     wait_pc('h214);
     wait_park();
-    if (dut.u_biu.o_irq_depth != 1 || dut.u_biu.o_irq_floor != 4 || trap_entries != 1)
+    if (dut.w_irq_depth != 1 || dut.w_irq_floor != 4 || trap_entries != 1)
       $fatal(1, "Nested window or low-priority interrupt");
     pulse_irq(0);
     wait_pc('h1024);
     reg_eq(11,9);
     reg_eq(12,42);
     reg_eq(6,'h1020);
-    if (trap_entries != 2 || dut.u_biu.o_irq_depth != 0 || fault || transfers != 0)
+    if (trap_entries != 2 || dut.w_irq_depth != 0 || fault || transfers != 0)
       $fatal(1, "Nested unwind");
   endtask
 
@@ -349,8 +375,9 @@ module tb #(
     @(negedge clk);
     rst_n = 0;
     tick();
-    if (pc != 'h1000 || dut.u_core.u_regfile.reg_valid != 0 || fault || req)
+    if (pc != 'h1000 || fault || req)
       $fatal(1, "Reset/ROM response collision");
+    check_reset_registers();
     start_program();
     wait_pc('h1008);
     reg_eq(2,78);
@@ -369,8 +396,9 @@ module tb #(
     @(negedge clk);
     rst_n = 0;
     tick();
-    if (pc != 'h1000 || psel || fault || dut.u_core.u_regfile.reg_valid != 0)
+    if (pc != 'h1000 || psel || fault)
       $fatal(1, "Reset/APB response collision");
+    check_reset_registers();
   endtask
 
   // T12: a synchronized IRQ reaching the boundary can cancel a live macro slot.
@@ -390,12 +418,23 @@ module tb #(
       repeat (offset) tick();
       pulse_irq(0);
       wait_park();
-      if (trap_entries != 1 || dut.u_core.reg_mcause != 'h80000010 || first_irq_edge < 0)
+      if (trap_entries != 1 || dut.reg_mcause != 'h80000010 || first_irq_edge < 0)
         $fatal(1, "IRQ stimulus did not trap");
       // With a fixed-latency macro, the request edge is the first cycle of a
       // sequential instruction interval. The subsequent edge is its response.
-      if (ROM_SYNC && (dut.u_core.reg_mepc >= 'h1020) && irq_macro_collision)
+      if (ROM_SYNC && (dut.reg_mepc >= 'h1020) && irq_macro_collision) begin
         found = 1;
+        `ifdef MRV_DV_CAMPAIGN
+        if (!dv_handler_fetch || dv_fetched_pc != 'h100 || pc != 'h104 ||
+            dut.reg_mepc != dv_irq_oldpc || cycle - first_irq_edge != LATENCY + 1)
+          $fatal(1,"Macro IRQ handler fetch, return PC or retirement latency wrong");
+        dv_hit("chk_macro_irq_fetch_route");
+        dv_hit("chk_macro_irq_old_word_discard");
+        dv_hit("chk_macro_irq_saved_pc");
+        dv_hit("chk_macro_irq_entry_vector");
+        dv_hit("chk_macro_irq_handler_result");
+        `endif
+      end
     end
     if (ROM_SYNC && !found) $fatal(1, "No macro response/IRQ collision was exercised");
   endtask
@@ -406,23 +445,77 @@ module tb #(
       irq_macro_collision <= 0;
     end else begin
       last_req <= req;
-      if (ROM_SYNC && last_req && dut.u_core.w_irq_take) begin
-        if (dut.w_inst_valid || req || dut.u_core.w_commit)
+      if (ROM_SYNC && last_req && dut.w_irq_take) begin
+        if (dut.w_inst_valid || req || dut.w_commit)
           $fatal(1, "IRQ failed to discard coincident macro response");
         irq_macro_collision <= 1;
       end
     end
   end
 
+  // T13: carry across adder groups and consecutive writes that feed both operands.
+  task automatic check_carry_and_operands;
+    reset_program();
+    put('h1000, lui(1,'hfffff));
+    put('h1004, addi(1,1,-1));  // 0xffffefff
+    put('h1008, addi(1,1,1));   // 0xfffff000
+    put('h100c, addi(2,0,-1));
+    put('h1010, addi(2,2,1));   // 32-bit wrap
+    put('h1014, addi(3,0,1));
+    put('h1018, addi(4,3,1));
+    put('h101c, branch(1,3,4,8));
+    put('h1024, lui(5,'h20000));
+    put('h1028, sw(4,5,0));
+    put('h102c, lw(6,5,0));
+    put('h1030, 'h10500073);
+    start_program();
+    wait_park();
+    reg_eq(1, 'hfffff000);
+    reg_eq(2, 0);
+    reg_eq(6, 2);
+    if (transfers != 2 || fault) $fatal(1, "Shared read or carry regression");
+  endtask
+
+  // T14: vectored IRQ cause crosses a word-address block boundary in mtvec.
+  task automatic check_vector_carry;
+    reset_program();
+    put('h1000, lui(3,1));
+    put('h1004, addi(3,3,-3));  // mtvec = 0x0ffc | 1
+    put('h1008, csr(1,0,'h305,3));
+    put('h100c, lui(4,'h10));   // enable IRQ cause 16
+    put('h1010, csr(1,0,'h304,4));
+    put('h1014, addi(2,0,8));
+    put('h1018, csr(2,0,'h300,2));
+    put('h101c, 'h10500073);
+    put('h1020, addi(8,7,1));
+    put('h1024, 'h10500073);
+    put('h103c, addi(7,0,42));  // 0x0ffc + 4*16
+    put('h1040, 'h30200073);
+    `ifdef MRV_DV_CAMPAIGN
+    dv_trace_case = 14;
+    `endif
+    start_program();
+    wait_park();
+    pulse_irq(0);
+    wait_pc('h1024);
+    reg_eq(7, 42);
+    reg_eq(8, 43);
+    if (trap_entries != 1 || dut.reg_mepc != 'h1020 || fault)
+      $fatal(1, "Vectored interrupt carry regression");
+    `ifdef MRV_DV_CAMPAIGN
+    dv_trace_case = 0;
+    `endif
+  endtask
+
   initial begin
     if ($test$plusargs("trace")) begin
       forever begin
         @(posedge clk);
-        if (rst_n && (dut.u_core.w_fetch_accept || dut.u_core.w_commit ||
-                      dut.u_core.w_exec_trap || dut.u_core.w_local_trap))
+        if (rst_n && (dut.w_fetch_accept || dut.w_commit ||
+                      dut.w_exec_trap || dut.w_local_trap))
           $display("edge=%0d pc=%08x word=%08x op=%0d commit=%0b trap=%0b value=%08x",
-                   cycle, pc, word_data, dut.u_core.w_ex.op, dut.u_core.w_commit,
-                   dut.u_core.w_exec_trap, dut.u_core.w_ex.value);
+                   cycle, pc, word_data, dut.w_ex[dut.LPARA_EX_OP+:4], dut.w_commit,
+                   dut.w_exec_trap, dut.w_ex[dut.LPARA_EX_VALUE+:32]);
       end
     end
   end
@@ -432,23 +525,70 @@ module tb #(
       $dumpfile("fetch_regression.vcd");
       $dumpvars(0, tb);
     end
+    `ifdef MRV_DV_CAMPAIGN
+    dv_open_trace();
+    if ($test$plusargs("timer_boundary")) begin
+      dv_timer_boundary();
+      dv_close_trace();
+      $display("DV TIMER PASS W=%0d DIV=%0d", TIMER_WIDTH, TIMER_DIV);
+      $finish;
+    end
+    `endif
     check_schedule();
+    `ifdef MRV_DV_CAMPAIGN
+    dv_hit("chk_control_flow_cycle_count");
+    dv_hit("chk_configuration_accepted_profile");
+    `endif
     check_instruction_mix();
     check_apb_error();
+    `ifdef MRV_DV_CAMPAIGN
+    dv_hit("chk_error_halt_matched_error");
+    dv_hit("chk_error_halt_faulting_pc");
+    dv_hit("chk_error_halt_no_writeback");
+    dv_hit("chk_error_halt_no_irq_until_reset");
+    `endif
     check_trap(4, 2, 'h1000, addi(16,0,1));
+    `ifdef MRV_DV_CAMPAIGN
+    dv_hit("chk_isa_faults_bad_rd_trap");
+    `endif
     check_trap(5, 0, 'h1000, 'h1002);
     check_trap(6, 7, 'h1004, 'h40000000);
     check_trap(7, 1, 'h2000, 'h2000);
     check_timer();
+    `ifdef MRV_DV_CAMPAIGN
+    dv_hit("chk_timer_wfi_write_cancel");
+    dv_hit("chk_timer_wfi_wfi_resume");
+    dv_hit("chk_timer_wfi_local_isolation");
+    `endif
     check_nested();
+    `ifdef MRV_DV_CAMPAIGN
+    dv_hit("chk_nested_irq_return_context");
+    `endif
     check_rom_reset();
+    `ifdef MRV_DV_CAMPAIGN
+    dv_hit("chk_reset_collision_restart_pc");
+    if (ROM_SYNC) dv_hit("chk_reset_collision_cancel_word");
+    `endif
     check_apb_reset();
+    `ifdef MRV_DV_CAMPAIGN
+    dv_hit("chk_reset_collision_no_apb_retire");
+    `endif
     check_irq_rom_collision();
-    $display("HDS PASS schedule=%0d via_biu=%0d macro=%0d (12 cases)", SCHEDULE,VIA_BIU,ROM_SYNC);
+    check_carry_and_operands();
+    check_vector_carry();
+    `ifdef MRV_DV_CAMPAIGN
+    dv_control_and_bus();
+    dv_extra_traps();
+    dv_nested_cap();
+    dv_irq_reset();
+    dv_timer_boundary();
+    dv_close_trace();
+    `endif
+    $display("HDS PASS schedule=%0d via_biu=%0d macro=%0d (14 cases)", SCHEDULE,VIA_BIU,ROM_SYNC);
     $finish;
   end
   initial begin
-    #80000;
+    #250000;
     $fatal(1, "HDS regression watchdog");
   end
 endmodule

@@ -1,0 +1,42 @@
+.model netlist
+.inputs ys__n0 ys__n3 ys__n4 ys__n5 ys__n7 ys__n11 ys__n12 ys__n14 ys__n16
+.outputs ys__n2 ys__n6 ys__n8 ys__n13 ys__n15
+# ys__n0     \i_reg_wen
+# ys__n1     $99y
+# ys__n2     \g_register[10].w_write
+# ys__n3     \reg_valid [9]
+# ys__n4     \reg_valid [10]
+# ys__n5     \i_rs_r1 [0]
+# ys__n6     $auto$simplemap.cc:346:simplemap_bmux$2956 [5]
+# ys__n7     \i_rs_r2 [0]
+# ys__n8     $auto$simplemap.cc:346:simplemap_bmux$3016 [5]
+# ys__n9     $auto$simplemap.cc:277:simplemap_eqne$2738
+# ys__n10    $auto$simplemap.cc:148:simplemap_reduce$2743
+# ys__n11    \i_rs_w [4]
+# ys__n12    $auto$simplemap.cc:148:simplemap_reduce$2608 [0]
+# ys__n13    $auto$simplemap.cc:148:simplemap_reduce$2629 [1]
+# ys__n14    \i_rs_w [2]
+# ys__n15    $auto$rtlil.cc:3471:NotGate$7686
+# ys__n16    \i_rs_w [3]
+.names ys__n9 ys__n1
+0 1
+.names ys__n0 ys__n1 ys__n2
+11 1
+.names ys__n3 ys__n4 ys__n5 ys__n6
+1-0 1
+-11 1
+.names ys__n3 ys__n4 ys__n7 ys__n8
+1-0 1
+-11 1
+.names ys__n10 ys__n11 ys__n9
+-1 1
+1- 1
+.names ys__n12 ys__n13 ys__n10
+-1 1
+1- 1
+.names ys__n14 ys__n15 ys__n13
+-1 1
+1- 1
+.names ys__n16 ys__n15
+0 1
+.end
