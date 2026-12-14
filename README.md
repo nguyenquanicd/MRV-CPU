@@ -19,6 +19,17 @@ The [overall specification](docs/MRV-CPU-OVERALL-SPEC.md) gives the cycle count 
 
 The variants share the top module name `m_vlsit_mrv_cpu` and have independent filelists. Elaborate one variant per build. The reviewed historical cores derive from `eea0028` and `8a8eda6`. Measurements for the earlier merged reference at `19ceee0` are in [timing-modes.md](docs/timing-modes.md).
 
+## ROM firmware skill
+
+Use `vlsit-mrv-rom-firmware` to design compact RISC-V assembly for MRV-CPU power, clock and reset sequencing. The skill asks which CPU to target before starting if the request leaves it unspecified. It writes a ROM Software Specification with a flowchart, then assembles and links the firmware with a bare-metal GNU RISC-V toolchain. The builder checks every linked instruction, register operands, ROM bounds and vector placement against the chosen CPU profile.
+
+The build produces an ELF, map, disassembly, binary, RTL `imem.hex`, and a manifest that records executable size, binary span and ROM depth. Configurable M2–M4 can also emit a dense `rom-macro-model.hex` for the synchronous model. Production macro export requires the chosen vendor's compiler format.
+
+- [Codex skill](.agents/skills/vlsit-mrv-rom-firmware/SKILL.md)
+- [Claude skill](.claude/skills/vlsit-mrv-rom-firmware/SKILL.md)
+- [DSH skill](.dsh/skills/vlsit-mrv-rom-firmware/SKILL.md)
+- [CPU profiles and ROM image layout](.agents/skills/vlsit-mrv-rom-firmware/reference/vlsit_mrv_cpu_profiles.md)
+
 ## Regression
 
 Use Python 3, Icarus Verilog and slang. The runner can use the native Verilator backend and a C++20 compiler as an alternative. Add tools to PATH or pass the OSS CAD Suite `bin` directory with `--tool-bin`.
