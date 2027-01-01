@@ -215,7 +215,10 @@ module m_vlsit_mrv_cpu #(
       (PARA_RESET_VECTOR[1:0] != 2'b00) || (PARA_INT_VECTOR[1:0] != 2'b00) ||
       (PARA_RESET_VECTOR < PARA_ROM_BASE) ||
       ((PARA_RESET_VECTOR - PARA_ROM_BASE) >= PARA_ROM_BYTES) ||
-      (PARA_INT_VECTOR[31:12] != 20'b0) || (PARA_APB_PPROT > 32'd3)) begin : gen_bad_map
+      (PARA_INT_VECTOR[31:12] != 20'b0) ||
+      (PARA_INT_VECTOR < PARA_ROM_BASE) ||
+      ((PARA_INT_VECTOR - PARA_ROM_BASE) >= PARA_ROM_BYTES) ||
+      (PARA_APB_PPROT > 32'd3)) begin : gen_bad_map
     m_mrv_cpu_invalid_address_map u_mrv_cpu_invalid_address_map ();
   end
 

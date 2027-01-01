@@ -147,14 +147,14 @@ def new_profile(schedule, via_biu, macro, output, env, waves, simulator):
     return label, status == 0 and "HDS PASS" in result, work / "sim.log"
 
 
-def illegal_profile(label, parameters, output, env):
+def illegal_profile(label, parameters, output, env, diagnostics=(
+        "m_mrv_cpu_invalid_schedule", "MRV-CPU: ROM macro requires multi-cycle")):
     directory = ROOT / "configurable_cpu"
     work = output / directory.name / label
     work.mkdir(parents=True, exist_ok=True)
     status, result = run(work / "elaboration.log",
                          ["slang", "--top", TOP, *parameters, *rtl_files(directory)], work, env)
-    passed = status == 1 and ("m_mrv_cpu_invalid_schedule" in result or
-                              "MRV-CPU: ROM macro requires multi-cycle" in result)
+    passed = status == 1 and any(diagnostic in result for diagnostic in diagnostics)
     return label, passed, work / "elaboration.log"
 
 
@@ -178,6 +178,13 @@ def execute(options, output, env):
             label = f"illegal-M{schedule}"
             jobs[label] = (illegal_profile, (label, ["-GPARA_MULTI_CYCLE=1",
                             f"-GPARA_MULTI_CYCLES={schedule}"], output, env))
+        for label, parameters in (
+            ("illegal-trap-below-rom", ["-GPARA_ROM_BASE=4096", "-GPARA_ROM_BYTES=4096"]),
+            ("illegal-trap-at-rom-end", ["-GPARA_ROM_BYTES=1024",
+                                         "-GPARA_RESET_VECTOR=256", "-GPARA_INT_VECTOR=1024"]),
+        ):
+            jobs[label] = (illegal_profile, (label, parameters, output, env,
+                                            ("m_mrv_cpu_invalid_address_map",)))
     unknown = set(options.only) - jobs.keys()
     if unknown:
         raise SystemExit(f"Unknown regression labels: {', '.join(sorted(unknown))}")
