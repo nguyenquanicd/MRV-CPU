@@ -147,6 +147,20 @@ def new_profile(schedule, via_biu, macro, output, env, waves, simulator):
     return label, status == 0 and "HDS PASS" in result, work / "sim.log"
 
 
+def m2_boot_rom_job(output, env, waves, simulator):
+    directory = ROOT / "configurable_cpu"
+    label = "m2-boot-rom"
+    fixture = directory / "sim/tests/m2_boot_rom"
+    work = output / directory.name / label
+    work.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(fixture / "imem.hex", work / "imem.hex")
+    files = rtl_files(directory) + [directory / "sim/mrv_rom_model.sv", fixture / "tb.sv"]
+    status, result = simulate(work, files, [], [], env, waves, simulator)
+    log = work / "sim.log"
+    log.write_text(result, encoding="utf-8")
+    return label, status == 0 and "M2 BOOT ROM PASS" in result, log
+
+
 def illegal_profile(label, parameters, output, env, diagnostics=(
         "m_mrv_cpu_invalid_schedule", "MRV-CPU: ROM macro requires multi-cycle")):
     directory = ROOT / "configurable_cpu"
@@ -170,6 +184,7 @@ def execute(options, output, env):
                                     options.simulator))
                      for schedule in (1, 2, 3, 4) for via_biu in (0, 1) for macro in (0, 1)
                      if schedule != 1 or macro == 0})
+        jobs["m2-boot-rom"] = (m2_boot_rom_job, (output, env, options.waves, options.simulator))
         for via_biu in (0, 1):
             label = f"illegal-S1-B{via_biu}-R1"
             jobs[label] = (illegal_profile, (label, ["-GPARA_ROM_SYNC=1",

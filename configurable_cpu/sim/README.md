@@ -21,6 +21,26 @@ The pilot runs the existing deterministic HDS bench, adds a passive APB pin reco
 
 Pilot dùng bench HDS có sẵn, ghi mẫu chân APB thụ động và lưu coverage gốc từ Verilator. Bench này dùng chương trình cố định. Mô hình Python đã được đối chiếu với giao dịch APB quan sát được ở T01–T03. Phần đối chiếu toàn bộ luồng thực thi của DUT vẫn đang chờ.
 
+## M2 boot ROM regression
+
+The default regression and `--suite hds` run [the M2 boot ROM test](tests/m2_boot_rom/tb.sv) with combinational BIU fetch. The bench uses the checked-in [image](tests/m2_boot_rom/imem.hex) and the functional ROM model. It checks normal boot, five APB wait cycles before acknowledgement, sticky halt after an APB error, reboot after reset, and a completed read with an invalid acknowledgement. The APB registers model a test peripheral.
+
+Run just this test from the repository root. Add `--waves` to capture `boot_rom.vcd`.
+
+```sh
+python scripts/regression.py --suite hds --only m2-boot-rom --out build/m2-boot-test
+```
+
+The test loads the checked-in image directly. To regenerate it from [boot.S](tests/m2_boot_rom/boot.S), use GNU RISC-V GCC and binutils with the firmware builder and a fresh output directory.
+
+```sh
+python .agents/skills/vlsit-mrv-rom-firmware/scripts/vlsit_mrv_rom_firmware.py build \
+  --cpu configurable_cpu --schedule 2 --rom rtl --rom-base 0 --rom-bytes 8192 \
+  --reset-vector 0x1000 --trap-vector 0x100 --max-code-bytes 64 \
+  --out build/m2-boot-image configurable_cpu/sim/tests/m2_boot_rom/boot.S
+git diff --no-index --ignore-cr-at-eol configurable_cpu/sim/tests/m2_boot_rom/imem.hex build/m2-boot-image/imem.hex
+```
+
 ## Serial campaign / Campaign tuần tự
 
 From the repository root, use the campaign runner for all 14 legal schedule/route/ROM profiles. It uses one verification job, freezes the source set and retains the pass/fail results separately for each seed. The grader reconciles the architectural events from T02 and T14, the ordered APB responses and the 33 planned functional bins.
