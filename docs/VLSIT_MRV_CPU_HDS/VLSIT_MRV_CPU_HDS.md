@@ -391,7 +391,7 @@ The CPU, boot ROM and bridge completion path remain powered while controlled dom
 | Parameter | Type | Default | Legal values and effect |
 |---|---|---|---|
 | `PARA_RESET_VECTOR` | 32-bit unsigned | 0x00001000 | Word-aligned mapped boot entry |
-| `PARA_INT_VECTOR` | 12-bit unsigned | 0x100 | Legacy parameter name; initializes the aligned mtvec base, with standard direct-mode reset |
+| `PARA_INT_VECTOR` | 12-bit unsigned | 0x100 | Word-aligned entry in the configured ROM window. Initializes the mtvec base in direct mode at reset. |
 | `PARA_MULTI_CYCLE` | 1 bit | 0 | Select single-cycle or multi-cycle |
 | `PARA_MULTI_CYCLES` | 32-bit unsigned | 4 | 2, 3 or 4 when enabled |
 | `PARA_FETCH_VIA_BIU` | 1 bit | 1 | `1` selects the dedicated BIU instruction lane. `0` connects the Core directly to the ROM adapter at the top. The unused route is omitted at elaboration. |
