@@ -14,6 +14,8 @@
 
 **How to read this document.** Sections 1–4 define scope, interfaces and choices. Sections 5–8 define the proposed environment and how it judges a test. Sections 9–14 give the inventory, evidence status and approvals. References identified as repository paths and lines were read on 2026-12-14. Planned components and commands are explicitly distinguished from existing assets. The existing RTL and HDS bench are unchanged. New verification-only tools and qualification checkers are listed in §4.3.
 
+The results and approval history in §§9–14 describe the 2026-12-14 baseline. For the current `8cf2a6b` results and pending G5 and G6 decisions, see the [verification report](../verification_report.md) and [gate record](signoff.md).
+
 ## 1. Introduction
 
 ### 1.1 Purpose

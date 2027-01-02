@@ -43,6 +43,8 @@ git diff --no-index --ignore-cr-at-eol configurable_cpu/sim/tests/m2_boot_rom/im
 
 ## Serial campaign / Campaign tuần tự
 
+Use native Verilator with support for `--coverage-branch`. The runner requests separate line and branch counters. It checks the pinned production RTL hash using LF line endings and retains byte-exact hashes of the frozen inputs for replay. The [verification report](docs/verification_report.md) identifies the measured baseline and archived evidence.
+
 From the repository root, use the campaign runner for all 14 legal schedule/route/ROM profiles. It uses one verification job, freezes the source set and retains the pass/fail results separately for each seed. The grader reconciles the architectural events from T02 and T14, the ordered APB responses and the 33 planned functional bins.
 
 Chạy từ thư mục gốc repo. Runner dùng một job, giữ bản chụp nguồn và kết quả theo từng seed. Khi guard tài nguyên dừng, dùng `--resume` với cùng thư mục để giữ nguyên bằng chứng đã pass.
