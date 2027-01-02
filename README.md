@@ -9,7 +9,7 @@ MRV-CPU is a minimal 32-bit control CPU for ROM-based power, clock and reset seq
 | [single_cycle](single_cycle/) | Combinational | 1 | 4 | 5,164 / 85 |
 | [multi_cycle](multi_cycle/) | Combinational | 4 | 7 | 5,279 / 71 |
 | [configurable_cpu](configurable_cpu/) S1 | Combinational | 1 | 4 | 5,295 / 30 |
-| Configurable M2 | Combinational / macro | 2 / 3 | 5 / 6 | 4,855 / 29 · 4,858 / 29 |
+| Configurable M2 | Combinational / macro | 2 / 3 | 5 / 6 | 4,895 / 29 · 4,899 / 28 |
 | Configurable M3 | Combinational / macro | 3 / 4 | 6 / 7 | 4,978 / 25 · 4,979 / 25 |
 | Configurable M4 | Combinational / macro | 4 / 5 | 7 / 8 | 5,141 / 21 · 5,144 / 21 |
 
@@ -48,4 +48,4 @@ Enter a historical variant directory before sourcing its own `source_me.sh` or u
 python scripts/measure.py --out build/metrics
 ```
 
-The synthesis script requires Yosys, its slang frontend and ABC. Generic cell counts include combinational and sequential logic in the CPU and exclude instruction ROM storage and APB peripherals. They express mapped cell count, with physical area and NAND2 gate equivalents still to be measured. M2 has the fewest multi-cycle instruction cycles and the lowest measured cell count. M4 has the shallowest measured multi-cycle path at 21 levels. The 25-level S1, 20-level multi-cycle and 30% cell-reduction targets remain open. The 800 MHz target remains unverified. It requires integrated static timing analysis at 1.25 ns with the characterized ROM, target library and SoC constraints.
+The synthesis script requires Yosys, its slang frontend and ABC. Generic cell counts include combinational and sequential logic in the CPU and exclude instruction ROM storage and APB peripherals. They express mapped cell count, with physical area and NAND2 gate equivalents still to be measured. M2 has the fewest multi-cycle instruction cycles and the lowest measured cell count. M4 has the shallowest measured multi-cycle path at 21 levels. The 25-level S1, 20-level multi-cycle and 30% cell-reduction targets remain open. The [M2 synthesis rerun](docs/M2-SYNTHESIS-REPORT.md) records all four M2 configurations at `0c87529`. The 800 MHz target requires integrated static timing analysis at 1.25 ns. See the [ASIC sign-off input checklist](docs/ASIC-800MHZ-SIGNOFF-INPUTS.md).
