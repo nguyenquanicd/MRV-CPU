@@ -25,23 +25,25 @@ These results use the reviewed legacy RTL and the optimized three-file configura
 | Legacy single-cycle | Combinational | Direct | 1 | 1 | 5,164 | 85 |
 | Legacy multi-cycle | Combinational | Direct | 1 | 4 | 5,279 | 71 |
 | S1 | Combinational | Direct or BIU | 1 | 1 | 5,295 | 30 |
-| M2 | Combinational | Direct or BIU | 1 | 2 | 4,855 | 29 |
-| M2 | Macro | Direct or BIU | 2 | 3 | 4,858 | 29 |
+| M2 | Combinational | Direct or BIU | 1 | 2 | 4,895 | 29 |
+| M2 | Macro | Direct or BIU | 2 | 3 | 4,899 | 28 |
 | M3 | Combinational | Direct or BIU | 1 | 3 | 4,978 | 25 |
 | M3 | Macro | Direct or BIU | 2 | 4 | 4,979 | 25 |
 | M4 | Combinational | Direct or BIU | 1 | 4 | 5,141 | 21 |
 | M4 | Macro | Direct or BIU | 2 | 5 | 5,144 | 21 |
 
-Each “Direct or BIU” row represents two separately synthesized profiles with identical reported counts and depth. Direct and BIU paths have the same cycle count. The external ROM and its routing contribute to the integrated fetch path.
+Each “Direct or BIU” row represents two separately synthesized profiles with identical reported counts and depth. Direct and BIU paths have the same cycle count. The external ROM and its routing contribute to the integrated fetch path. The M2 rows use the [rerun at `0c87529`](M2-SYNTHESIS-REPORT.md), which verified the deepest mapped path from core state Q through register-file read, branch comparison and commit logic to core state D. The other rows retain their published measurements.
 
-| Schedule | Before this optimization, cells / levels | Current, cells / levels | Cell change |
+The comparison below retains the historical v3 and optimized reference measurements and their original cell-change percentages.
+
+| Schedule | v3 reference, cells / levels | Optimized reference, cells / levels | Cell change |
 |---|---:|---:|---:|
 | S1 C | 5,412 / 53 | 5,295 / 30 | −2.2% |
 | M2 C / M | 4,931 / 37 · 4,918 / 38 | 4,855 / 29 · 4,858 / 29 | −1.5% / −1.2% |
 | M3 C / M | 5,071 / 36 · 5,077 / 37 | 4,978 / 25 · 4,979 / 25 | −1.8% / −1.9% |
 | M4 C / M | 4,932 / 31 · 4,931 / 31 | 5,141 / 21 · 5,144 / 21 | +4.2% / +4.3% |
 
-S1 drops from 53 to 30 levels (43.4%) against the preceding v3 implementation and from 51 to 30 (41.2%) against the HDS compact reference. The HDS limit is 25. M4 is one level above the 20-level multi-cycle limit. M2 gives the minimum multi-cycle latency and uses 4,855 cells with combinational ROM. No current multi-cycle schedule meets the depth limit. The HDS cell ceilings are 2,590 for S1 and 2,664 for multi-cycle, based on a 30% reduction from their matching compact references. Those ceilings remain unmet. The **800 MHz (1.25 ns)** target requires signed-off ASIC static timing analysis with the target library, characterized ROM and SoC constraints. See the [previous v3 measurements](../review/mrv_cpu_v3_results.md) and the [compact reference measurements](timing-modes.md).
+S1 drops from 53 to 30 levels (43.4%) against the preceding v3 implementation and from 51 to 30 (41.2%) against the HDS compact reference. The HDS limit is 25. M4 is one level above the 20-level multi-cycle limit. M2 gives the minimum multi-cycle latency and uses 4,895 generic cells at 29 levels with combinational ROM or 4,899 generic cells at 28 levels with synchronous macro timing. No current multi-cycle schedule meets the depth limit. The HDS cell ceilings are 2,590 for S1 and 2,664 for multi-cycle, based on a 30% reduction from their matching compact references. Those ceilings remain unmet. The **800 MHz (1.25 ns)** target requires signed-off ASIC static timing analysis with the target library, characterized ROM and SoC constraints. The [ASIC sign-off input checklist](ASIC-800MHZ-SIGNOFF-INPUTS.md) specifies the required views, constraints and extracted-design inputs. See the [previous v3 measurements](../review/mrv_cpu_v3_results.md) and the [compact reference measurements](timing-modes.md).
 
 RTL changes include direct instruction enables, short independent alignment checks, grouped carry lookahead, and IRQ vector offsets calculated in parallel with priority selection. The register file clears its data on sampled reset, removing validity selection from the read path. M3 and M4 read the first operand at instruction acceptance and the second during decode. M4 stores byte comparisons and resolves the branch in Commit. The instruction, APB and IRQ cycle counts below still apply.
 
