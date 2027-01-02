@@ -11,9 +11,9 @@
 | Oracles | Mandatory checkpoints all passed. Independent T02/T14 and APB command comparisons reconciled. |
 | Reachability | Induction passed across all 14 legal profiles. |
 | Separate regression evidence | M2 boot and both out-of-ROM trap-vector checks passed. |
-| Review status | G5 coverage decision, named waveform review and G6 approval are pending. See the [sign-off record](00_plan/signoff.md). |
+| Review status | G5 coverage, priority waveform review and G6 sign-off were approved by the project owner on 2027-01-02 for `8cf2a6b`. See the [sign-off record](00_plan/signoff.md). |
 
-The [evidence bundle](evidence/8cf2a6b/g6-evidence.zip) retains the frozen source hashes, stage commands, native merged points, per-profile and per-instance metrics, checkpoint receipts, proof summaries and sampled waveforms. Its SHA-256 is `165d3d7c79dfdc5df3aa3c967fd1a4f8cc7ba2ce7a6b6b7d32d0da657f669d1a`. See the [consolidated DV specification](00_plan/dv_spec.md) for the campaign design and [replay instructions](../README.md#serial-campaign--campaign-tuần-tự) for the commands.
+The [evidence bundle](evidence/8cf2a6b/g6-evidence.zip) retains the frozen source hashes, stage commands, native merged points, per-profile and per-instance metrics, checkpoint receipts, frozen checker sources and results, proof summaries and sampled waveforms. Its SHA-256 is `4c08336cea30f19d76835e899c98acf634d53f0fb619698cc4dbc9eb68231e48`. See the [consolidated DV specification](00_plan/dv_spec.md) for the campaign design and [replay instructions](../README.md#serial-campaign--campaign-tuần-tự) for the commands.
 
 ## Raw coverage
 
@@ -44,6 +44,18 @@ CSR points refer to [the CSR RTL](../../rtl/csr/m_vlsit_csr_mrv_cpu.sv). CPU poi
 
 ## Priority waveforms
 
-Ten priority windows and five supplemental slices were reviewed at rising-edge resolution for `S4-B1-R1`, seed 11. All 1,452 sampled rows matched between Windows and WSL. The traces show reset winning at coincident APB completion and ROM response, sticky fault halt and reset recovery, IRQ admission after the stalled load retires, pending IRQ retention at the nesting limit, and WFI wakeup on timer expiry. The bundle includes the per-window review and the sampled signal data. The verification lead's named disposition is pending.
+Ten priority windows and five supplemental slices were reviewed at rising-edge resolution for `S4-B1-R1`, seed 11. All 1,452 sampled rows matched between Windows and WSL. The traces show reset winning at coincident APB completion and ROM response, sticky fault halt and reset recovery, IRQ admission after the stalled load retires, pending IRQ retention at the nesting limit, and WFI wakeup on timer expiry. The bundle includes the per-window review and the sampled signal data. The project owner approved the waveform review on 2027-01-02.
 
-The [G5 and G6 records](00_plan/signoff.md) list the requested decisions and residual risks.
+## Checkers
+
+The evidence bundle includes the exact checker sources, a SHA-256 manifest, APB samples and checker results under `checkers/`.
+
+| Checker | Scope and evidence |
+|---|---|
+| [HDS testbench and campaign checks](../tb.sv) | Checks reset, ROM fetch, APB faults, IRQs, timer behavior and instruction effects. All mandatory checkpoints passed. The [campaign checks](../env/campaign_checks.svh) and per-run receipts are included. |
+| [Passive APB monitor](../env/apb_monitor.sv) and [Python protocol checker](../models/apb_checker.py) | Checks setup, stable ACCESS waits, strobes, qualified completion and reset cancellation. All 48 simulation receipts show zero errors. The 42 primary runs contain 504 monitored completions. The priority replay has its own passing receipt. |
+| [Architectural model and scoreboard](../models/isa_model.py) | The [campaign grader](../scripts/grade_coverage_campaign.py) reconciled 1,218 architectural events in T02/T14 and 126 independently projected APB transfers across 42 primary runs. The scoreboard, trace qualifier and receipts are included. |
+| [Reachability properties](../env/coverage_hole_properties.sv) | Induction passed on all 14 profiles for the retained properties. |
+| [Priority sampler](../env/priority_wave_samples.sv) and replay checkers | The retained VCDs match the sampled signal records. Windows and WSL agreed on all 1,452 sampled rows. |
+
+The [G5 and G6 records](00_plan/signoff.md) document the project owner's decisions and the approved scope.
