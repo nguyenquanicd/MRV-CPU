@@ -1,34 +1,49 @@
-# MRV-CPU verification report — G3 campaign
+# MRV-CPU verification report
 
-| Item | Measurement |
+## Current coverage baseline
+
+| Item | Result |
 |---|---|
-| Block | configurable_cpu; production RTL SHA-256 64e2102c9b84c5407ede789a6df19defdfa58a191c309d211fda8b0f0a366ba6 |
-| Execution | 14/14 profiles, 42 passing primary runs in one job, 6 timer boundary runs |
-| Gates | G3 approved. G5 approval recorded for the four line exclusions. G6 sign-off pending. |
-| Canonical environment and evidence tables | [Consolidated as-built DV specification](00_plan/dv_spec.md) |
-| Verdict | The three campaign targets pass with the four approved line exclusions applied. Raw line coverage remains 94.37%. |
-| Reproduction and replay evidence | build/dv-g3-campaign-v1/steps.json and checkpoint_receipts.json |
+| Source | `configurable_cpu` at `8cf2a6ba9c466ad8a923ea286cd885851d5cafac` |
+| Production RTL SHA-256 | `f4f5a172ab078fcee566da6b9089be6578453025162c54e081dcfaceb94ae01c` using committed LF line endings |
+| Producer | Verilator 5.055 development revision `v5.054-704-g11755defc` in WSL |
+| Serial campaign | 42/42 primary simulations across 14 legal profiles and seeds 11, 29 and 73. Six timer boundary simulations passed. All six invalid configurations were rejected for the expected reasons. |
+| Oracles | Mandatory checkpoints all passed. Independent T02/T14 and APB command comparisons reconciled. |
+| Reachability | Induction passed across all 14 legal profiles. |
+| Separate regression evidence | M2 boot and both out-of-ROM trap-vector checks passed. |
+| Review status | G5 coverage decision, named waveform review and G6 approval are pending. See the [sign-off record](00_plan/signoff.md). |
+
+The [evidence bundle](evidence/8cf2a6b/g6-evidence.zip) retains the frozen source hashes, stage commands, native merged points, per-profile and per-instance metrics, checkpoint receipts, proof summaries and sampled waveforms. Its SHA-256 is `165d3d7c79dfdc5df3aa3c967fd1a4f8cc7ba2ce7a6b6b7d32d0da657f669d1a`. See the [consolidated DV specification](00_plan/dv_spec.md) for the campaign design and [replay instructions](../README.md#serial-campaign--campaign-tuần-tự) for the commands.
+
+## Raw coverage
 
 | Metric | Hit / total | Coverage | Status |
 |---|---:|---:|---|
-| Functional | 33/33 | 100.00% | PASS |
-| Line, raw | 67/71 | 94.37% | Below 95% (retained for audit) |
-| Line, after four G5 exclusions | 67/67 | 100.00% | PASS |
-| Branch | 133/136 | 97.79% | PASS |
-| expr | 4393/4821 | 91.12% | Reporting only |
-| toggle | 13773/18536 | 74.30% | Reporting only |
+| Functional | 33/33 | 100.00% | Pass |
+| Line | 155/159 | 97.48% | Pass |
+| Branch | 163/170 | 95.88% | Pass |
+| Expression | 20,033/22,087 | 90.70% | Reporting only |
+| Toggle | 60,147/81,532 | 73.77% | Reporting only |
+| FSM state | 78/90 | 86.67% | Reporting only |
+| FSM arc | 82/120 | 68.33% | Reporting only |
 
-The report preserves all measured native points in the raw results and shows the G5-adjusted line result separately. Reachability induction passed in 14/14 profiles. See build/dv-g3-coverage-proofs/proof_summary.json. G5 approved exactly four line-point exclusions. Raw coverage data remains available unchanged.
+All three 95% targets passed with zero exclusions. The first Windows execution passed simulation. The final WSL execution enabled Verilator's separate branch instrumentation. The current and historical campaigns use different native counter sets. The December [G5 approval record](../coverage/approved_line_exclusions.json) applies to its frozen RTL snapshot, and the current denominators include every point.
 
-| Approved line point | Requirement | Why unreachable after reset | Evidence | Alternative coverage |
-|---|---|---|---|---|
-| rtl/csr/m_vlsit_csr_mrv_cpu.sv:385 | REQ-APB-001, REQ-TMR-001 | The captured CSR address is in 0x0/0x4/0x8/0xc, which the read mux enumerates. | p_csr_address | T08 and timer boundary runs cover mapped local transactions. |
-| rtl/m_vlsit_mrv_cpu.sv:917 | REQ-ISA-001, REQ-APB-001 | Every saved bus address is word-aligned. The local guard enumerates all four aligned low nibbles. | p_word_request and p_apb_address | Misaligned-word trap and local-MMIO access checks. |
-| rtl/m_vlsit_mrv_cpu.sv:948 | REQ-APB-001/002/003, REQ-RESET-001 | The APB FSM resets to IDLE and does not enter its unused encoding. | p_apb_state | APB checker covers setup, waits, completion and cancellation at reset. |
-| rtl/m_vlsit_mrv_cpu.sv:682 | REQ-FUNC-001, REQ-VER-001, REQ-RESET-001 | The 2-bit core state enum explicitly covers all four encodings in the case table. | Static exhaustive state-domain argument, RTL lines 168–173 and 669–682 | Retirement latency and reset checks on all four schedules. |
+## Uncovered line and branch points
 
-The project owner approved these four line points on 2026-12-14. The block verification lead owns the exclusion record. Approval expires if the frozen RTL, profile set, point identity or reset/coverage assumptions change. See the [G5 exclusion record](../coverage/approved_line_exclusions.json). No other metric or point was excluded.
+| RTL point | Metrics | Technical disposition |
+|---|---|---|
+| CSR `103`, `104` | Branch | The CPU instantiates the CSR with `PARA_ASYNCHRONOUS=0`. |
+| CSR `110` | Branch | The CPU ties CSR protection off, also confirmed by `p_protection`. |
+| CSR `385` | Line and branch | `p_csr_address` proves the captured offset has an explicit read case. |
+| CPU `685` | Line and branch | The case enumerates all four encodings of the two-bit core state. |
+| CPU `920` | Line and branch | `p_word_request` and `p_apb_address` establish word alignment. The local guard covers every aligned offset. |
+| CPU `951` | Line and branch | `p_apb_state` proves the unused APB state is unreachable after reset. |
 
-Captured 10 sampled priority windows. See build/dv-g3-priority-waves/wave_index.json. Named waveform review remains pending.
+CSR points refer to [the CSR RTL](../../rtl/csr/m_vlsit_csr_mrv_cpu.sv). CPU points refer to [the CPU RTL](../../rtl/m_vlsit_mrv_cpu.sv).
 
-Defects are held separately under the verification skill. This campaign's interrupted compiler launches were resource guards, with evidence retained. A passing tool run does not stand in for named engineering review. The consolidated DV specification records limitations and individual profile status.
+## Priority waveforms
+
+Ten priority windows and five supplemental slices were reviewed at rising-edge resolution for `S4-B1-R1`, seed 11. All 1,452 sampled rows matched between Windows and WSL. The traces show reset winning at coincident APB completion and ROM response, sticky fault halt and reset recovery, IRQ admission after the stalled load retires, pending IRQ retention at the nesting limit, and WFI wakeup on timer expiry. The bundle includes the per-window review and the sampled signal data. The verification lead's named disposition is pending.
+
+The [G5 and G6 records](00_plan/signoff.md) list the requested decisions and residual risks.

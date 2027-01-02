@@ -27,7 +27,12 @@ INPUTS = SOURCES + [PREFIX + path for path in (
     "scripts/grade_coverage_campaign.py",
     "docs/00_plan/checkpoints.csv", "docs/00_plan/vplan.csv",
 )] + ["docs/VLSIT_MRV_CPU_HDS/VLSIT_MRV_CPU_HDS.md"]
-TOP_SHA = "64e2102c9b84c5407ede789a6df19defdfa58a191c309d211fda8b0f0a366ba6"
+TOP_SHA = "f4f5a172ab078fcee566da6b9089be6578453025162c54e081dcfaceb94ae01c"
+
+
+def top_digest(path):
+    """Identify the pinned RTL content across LF and CRLF checkouts."""
+    return hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
 
 
 def windows_memory(root):
@@ -121,7 +126,7 @@ class Campaign:
                       "-I", self.include/"vltstd"]
 
     def freeze(self):
-        if digest(ROOT/RTL[-1]) != TOP_SHA:
+        if top_digest(ROOT/RTL[-1]) != TOP_SHA:
             raise RuntimeError("Frozen CPU source SHA-256 changed")
         self.root.mkdir(exist_ok=False)
         retained = {}
@@ -137,7 +142,7 @@ class Campaign:
         for relative, sha in retained.items():
             if digest(self.input/relative)!=sha:
                 raise ValueError(f"Retained source changed: {relative}")
-        if retained[RTL[-1]]!=TOP_SHA or digest(ROOT/RTL[-1])!=TOP_SHA:
+        if top_digest(self.input/RTL[-1]) != TOP_SHA or top_digest(ROOT/RTL[-1]) != TOP_SHA:
             raise ValueError("Frozen CPU source changed")
         self.steps=json.loads((self.root/"steps.json").read_text())
         self.objects=sorted(self.runtime_dir.glob("*.o"))
@@ -233,7 +238,7 @@ class Campaign:
         if not ready:
             self.execute(case,"verilator",[
                 self.verilator,"--cc","--timing","--top-module","tb","--Mdir",generated,
-                "--coverage-line","--coverage-expr","--coverage-toggle","--coverage-fsm",
+                "--coverage-line","--coverage-branch","--coverage-expr","--coverage-toggle","--coverage-fsm",
                 "-Wno-fatal","-DMRV_DV_CAMPAIGN","-I"+str(self.input/PREFIX/"env"),
                 *parameters,*self.sources],90)
             self.execute(case,"link",[
@@ -323,7 +328,7 @@ def main():
         status="pass"
     finally:
         save_json(campaign.root/"campaign_result.json",{"status":status,"serial_jobs":1,
-                  "out_bytes":total_size(campaign.root),"latest_rtl_sha256":digest(ROOT/RTL[-1]),
+                  "out_bytes":total_size(campaign.root),"latest_rtl_sha256":top_digest(ROOT/RTL[-1]),
                   "steps":len(campaign.steps),"run_results":len(list(campaign.root.rglob("run_result.json")))})
 
 
